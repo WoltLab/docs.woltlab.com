@@ -265,6 +265,8 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\data\core\object\CoreObjectEditor`, use `wcf\data\core\object\CoreObjectBuilder` instead
 - `wcf\data\event\listener\EventListenerAction`, use `wcf\data\event\listener\EventListenerBuilder` instead
 - `wcf\data\event\listener\EventListenerEditor`, use `wcf\data\event\listener\EventListenerBuilder` instead
+- `wcf\data\package\installation\queue\PackageInstallationQueueAction`, use `wcf\data\package\installation\queue\PackageInstallationQueueBuilder` instead
+- `wcf\data\package\installation\queue\PackageInstallationQueueEditor`, use `wcf\data\package\installation\queue\PackageInstallationQueueBuilder` instead
 
 #### Methods
 
