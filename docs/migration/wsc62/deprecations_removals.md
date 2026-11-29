@@ -261,6 +261,8 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\data\user\group\application\UserGroupApplicationAction`, use `wcf\data\user\group\application\UserGroupApplicationBuilder` and commands instead
 - `wcf\data\user\group\application\UserGroupApplicationEditor`, use `wcf\data\user\group\application\UserGroupApplicationBuilder` instead
 - `wcf\data\user\group\ModeratedUserGroupAction`, use `wcf\command\user\AddUserToGroups` or the `POST /core/users/groups/{id}/members` RPC endpoint instead
+- `wcf\data\core\object\CoreObjectAction`, use `wcf\data\core\object\CoreObjectBuilder` instead
+- `wcf\data\core\object\CoreObjectEditor`, use `wcf\data\core\object\CoreObjectBuilder` instead
 
 #### Methods
 
