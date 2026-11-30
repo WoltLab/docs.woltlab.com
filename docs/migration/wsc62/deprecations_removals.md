@@ -267,6 +267,8 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\data\event\listener\EventListenerEditor`, use `wcf\data\event\listener\EventListenerBuilder` instead
 - `wcf\data\package\installation\queue\PackageInstallationQueueAction`, use `wcf\data\package\installation\queue\PackageInstallationQueueBuilder` instead
 - `wcf\data\package\installation\queue\PackageInstallationQueueEditor`, use `wcf\data\package\installation\queue\PackageInstallationQueueBuilder` instead
+- `wcf\data\stat\daily\StatDailyAction`, use `wcf\data\stat\daily\StatDailyBuilder` instead
+- `wcf\data\stat\daily\StatDailyEditor`, use `wcf\data\stat\daily\StatDailyBuilder` instead
 
 #### Methods
 
