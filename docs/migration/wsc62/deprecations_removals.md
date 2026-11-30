@@ -271,6 +271,8 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\data\stat\daily\StatDailyEditor`, use `wcf\data\stat\daily\StatDailyBuilder` instead
 - `wcf\data\template\listener\TemplateListenerAction`, use `wcf\data\template\listener\TemplateListenerBuilder` instead
 - `wcf\data\template\listener\TemplateListenerEditor`, use `wcf\data\template\listener\TemplateListenerBuilder` instead
+- `wcf\data\user\profile\menu\item\UserProfileMenuItemAction`, use `wcf\data\user\profile\menu\item\UserProfileMenuItemBuilder` and the `wcf\command\user\profile\menu\item\SetUserProfileMenuItemShowOrder` command instead
+- `wcf\data\user\profile\menu\item\UserProfileMenuItemEditor`, use `wcf\data\user\profile\menu\item\UserProfileMenuItemBuilder` instead
 
 #### Methods
 
