@@ -4877,6 +4877,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#user-notifications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        User Notifications
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -7667,6 +7678,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#user-notifications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        User Notifications
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -9710,6 +9732,16 @@ Package servers can provide the same element inside the <code>&lt;version&gt;</c
 <p><a href="../../../package/package-xml/#optionalpackages"><code>&lt;optionalpackages&gt;</code></a> is deprecated, use <code>&lt;suggestedpackages&gt;</code> instead.
 Optional packages continue to work unchanged.
 WoltLab Suite 6.2 ignores <code>&lt;suggestedpackages&gt;</code>, so the element can also be used in packages that still support it.</p>
+<h2 id="user-notifications">User Notifications<a class="headerlink" href="#user-notifications" title="Permanent link">#</a></h2>
+<p><code>wcf\system\user\notification\UserNotificationHandler</code> creates and deletes notifications through <code>wcf\data\user\notification\UserNotificationBuilder</code> and the commands <code>CreateUserNotifications</code>, <code>CreateStackableUserNotifications</code> and <code>DeleteUserNotifications</code> in <code>wcf\command\user\notification</code> instead of <code>wcf\data\user\notification\UserNotificationAction</code>.
+Event listeners for the <code>initializeAction</code> and <code>finalizeAction</code> events of <code>UserNotificationAction</code> are no longer executed for the actions <code>createDefault</code>, <code>createStackable</code> and <code>delete</code>.
+The user menu and the notification list use RPC endpoints instead of the actions <code>getNotificationData</code>, <code>markAsConfirmed</code> and <code>markAllAsConfirmed</code>, so listeners for those actions are no longer executed either.</p>
+<p>Listeners that process newly created notifications listen to the <code>createdNotification</code> event of <code>UserNotificationHandler</code> instead.
+Its parameter <code>notifications</code> holds the same data as the return value of the former actions, keyed by the id of the recipient, and <code>recipients</code> holds the recipients:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="sd">/** @var array&lt;int, array{isNew: bool, object: \wcf\data\user\notification\UserNotification}&gt; $notifications */</span>
+<span class="nv">$notifications</span> <span class="o">=</span> <span class="nv">$parameters</span><span class="p">[</span><span class="s1">'notifications'</span><span class="p">];</span>
+</code></pre></div></td></tr></table></div>
 
 
 
@@ -9730,7 +9762,7 @@ WoltLab Suite 6.2 ignores <code>&lt;suggestedpackages&gt;</code>, so the element
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    2026-11-26
+    2026-12-01
   </span>
 
     
