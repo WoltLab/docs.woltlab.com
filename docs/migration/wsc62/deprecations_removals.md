@@ -273,6 +273,8 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\data\template\listener\TemplateListenerEditor`, use `wcf\data\template\listener\TemplateListenerBuilder` instead
 - `wcf\data\user\profile\menu\item\UserProfileMenuItemAction`, use `wcf\data\user\profile\menu\item\UserProfileMenuItemBuilder` and the `wcf\command\user\profile\menu\item\SetUserProfileMenuItemShowOrder` command instead
 - `wcf\data\user\profile\menu\item\UserProfileMenuItemEditor`, use `wcf\data\user\profile\menu\item\UserProfileMenuItemBuilder` instead
+- `wcf\data\user\notification\UserNotificationAction`, use `wcf\data\user\notification\UserNotificationBuilder`, the commands and the RPC endpoints instead
+- `wcf\data\user\notification\UserNotificationEditor`, use `wcf\data\user\notification\UserNotificationBuilder` instead
 
 #### Methods
 
@@ -519,6 +521,11 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\system\package\PackageInstallationDispatcher::promptOptionalPackages()`
 - `wcf\system\package\PackageInstallationDispatcher::selectOptionalPackages()`
 - `wcf\system\package\PackageInstallationNodeBuilder::buildOptionalNodes()`
+- `wcf\data\user\notification\UserNotificationAction::createDefault()`, use `wcf\command\user\notification\CreateUserNotifications` instead
+- `wcf\data\user\notification\UserNotificationAction::createStackable()`, use `wcf\command\user\notification\CreateStackableUserNotifications` instead
+- `wcf\data\user\notification\UserNotificationAction::getNotificationData()`, use the RPC endpoint `GET /core/users/notifications/user-menu-items` instead
+- `wcf\data\user\notification\UserNotificationAction::markAsConfirmed()`, use the RPC endpoint `POST /core/users/notifications/{id}/mark-as-read` or `wcf\system\user\notification\UserNotificationHandler::markAsConfirmedByIDs()` instead
+- `wcf\data\user\notification\UserNotificationAction::markAllAsConfirmed()`, use the RPC endpoint `POST /core/users/notifications/mark-all-as-read` or `wcf\command\user\notification\MarkAllUserNotificationsAsConfirmed` instead
 
 #### Properties
 

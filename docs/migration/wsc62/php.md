@@ -1575,3 +1575,17 @@ Package servers can provide the same element inside the `<version>` of a package
 [`<optionalpackages>`](../../package/package-xml.md#optionalpackages) is deprecated, use `<suggestedpackages>` instead.
 Optional packages continue to work unchanged.
 WoltLab Suite 6.2 ignores `<suggestedpackages>`, so the element can also be used in packages that still support it.
+
+## User Notifications
+
+`wcf\system\user\notification\UserNotificationHandler` creates and deletes notifications through `wcf\data\user\notification\UserNotificationBuilder` and the commands `CreateUserNotifications`, `CreateStackableUserNotifications` and `DeleteUserNotifications` in `wcf\command\user\notification` instead of `wcf\data\user\notification\UserNotificationAction`.
+Event listeners for the `initializeAction` and `finalizeAction` events of `UserNotificationAction` are no longer executed for the actions `createDefault`, `createStackable` and `delete`.
+The user menu and the notification list use RPC endpoints instead of the actions `getNotificationData`, `markAsConfirmed` and `markAllAsConfirmed`, so listeners for those actions are no longer executed either.
+
+Listeners that process newly created notifications listen to the `createdNotification` event of `UserNotificationHandler` instead.
+Its parameter `notifications` holds the same data as the return value of the former actions, keyed by the id of the recipient, and `recipients` holds the recipients:
+
+```php
+/** @var array<int, array{isNew: bool, object: \wcf\data\user\notification\UserNotification}> $notifications */
+$notifications = $parameters['notifications'];
+```
