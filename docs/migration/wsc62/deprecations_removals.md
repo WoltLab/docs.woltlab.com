@@ -45,7 +45,7 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\command\wsdb\record\SetRecordContent`
 - `wcf\command\wsdb\record\SetRecordLabels`
 - `wcf\data\wsdb\record\content\RecordContentAction`
-- `wcf\data\wsdb\record\content\RecordContentAction`
+- `wcf\data\wsdb\record\content\RecordContentEditor`
 - `wcf\data\wsdb\review\ReviewAction`
 - `wcf\data\wsdb\review\ReviewEditor`
 - `wcf\data\wsdb\review\response\ReviewResponseAction`
@@ -203,7 +203,6 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\data\paid\subscription\user\PaidSubscriptionUserAction`
 - `wcf\data\paid\subscription\user\PaidSubscriptionUserEditor`
 - `wcf\data\trophy\TrophyAction`
-- `wcf\data\trophy\TrophyEditor`
 - `wcf\data\contact\recipient\ContactRecipientAction`
 - `wcf\data\contact\recipient\ContactRecipientEditor`
 - `wcf\data\cronjob\CronjobEditor`
@@ -283,42 +282,8 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `gallery\data\image\ImageList::enableCategoryLoading()`
 - `gallery\data\image\ImageList::enableAlbumLoading()`
 - `gallery\data\image\ImageList::enableMarkerLoading()`
-- `blog\data\entry\EntryAction::triggerPublication()`
-- `blog\data\entry\EntryAction::markAsRead()`
-- `blog\data\entry\EntryAction::enable()`
-- `blog\data\entry\EntryAction::disable()`
-- `blog\data\entry\EntryAction::publish()`
-- `blog\data\entry\EntryAction::restore()`
-- `blog\data\entry\EntryAction::trash()`
-- `blog\data\entry\EntryAction::removeModeratedContent()`
-- `blog\data\entry\EntryAction::loadEntries()`
-- `blog\data\entry\EntryAction::validateLoadEntriesByMonth()`
-- `blog\data\entry\EntryAction::loadEntriesByMonth()`
-- `wcf\data\user\profile\UserProfileVisitorAction::registerVisitor()`
-- `wcf\data\style\Style\StyleAction::validateChangeStyle()`
-- `wcf\data\style\Style\StyleAction::changeStyle()`
-- `wcf\data\style\Style\StyleAction::validateToggle()`
-- `wcf\data\style\Style\StyleAction::toggle()`
-- `wcf\data\article\ArticleAction::validateTrash()`
-- `wcf\data\article\ArticleAction::trash()`
-- `wcf\data\article\ArticleAction::validateRestore()`
-- `wcf\data\article\ArticleAction::restore()`
-- `wcf\data\article\ArticleAction::validateToggleI18n()`
-- `wcf\data\article\ArticleAction::toggleI18n()`
-- `wcf\data\article\ArticleAction::markAsRead()`
-- `wcf\data\article\ArticleAction::markAllAsRead()`
-- `wcf\data\article\ArticleAction::validateMarkAllAsRead()`
-- `wcf\data\article\ArticleAction::validateSetCategory()`
-- `wcf\data\article\ArticleAction::setCategory()`
-- `wcf\data\article\ArticleAction::validatePublish()`
-- `wcf\data\article\ArticleAction::publish()`
-- `wcf\data\article\ArticleAction::validateUnpublish()`
-- `wcf\data\article\ArticleAction::unpublish()`
-- `wcf\data\email\log\entry\EmailLogEntryAction::prune()`
-- `wcf\data\notice\NoticeAction::validateDismiss()`
-- `wcf\data\notice\NoticeAction::dismiss()`
-- `wcf\data\ad\AdActiom::toggle()`
-- `wcf\data\ad\AdActiom::validateToggle()`
+- `wcf\data\style\StyleAction::validateChangeStyle()`
+- `wcf\data\style\StyleAction::changeStyle()`
 - `wcf\data\bbcode\media\provider\BBCodeMediaProviderAction::toggle()`
 - `wcf\data\bbcode\media\provider\BBCodeMediaProviderAction::validateToggle()`
 - `wcf\data\box\BoxAction::toggle()`
@@ -329,16 +294,12 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\data\contact\option\ContactOptionAction::validateToggle()`
 - `wcf\data\language\LanguageAction::toggle()`
 - `wcf\data\language\LanguageAction::validateToggle()`
-- `wcf\data\notice\NoticeAction::toggle()`
-- `wcf\data\notice\NoticeAction::validateToggle()`
 - `wcf\data\package\update\server\PackageUpdateServerAction::toggle()`
 - `wcf\data\package\update\server\PackageUpdateServerAction::validateToggle()`
 - `wcf\data\page\PageAction::toggle()`
 - `wcf\data\page\PageAction::validateToggle()`
 - `wcf\data\style\StyleAction::toggle()`
 - `wcf\data\style\StyleAction::validateToggle()`
-- `wcf\data\user\group\assignment\UserGroupAssignmentAction::toggle()`
-- `wcf\data\user\group\assignment\UserGroupAssignmentAction::validateToggle()`
 - `wcf\data\moderation\queue\ModerationQueueAction::validateGetModerationQueueData()`
 - `wcf\data\moderation\queue\ModerationQueueAction::getModerationQueueData()`
 - `wcf\data\moderation\queue\ModerationQueueAction::markAsRead()`
@@ -365,78 +326,14 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\data\moderation\queue\ModerationQueueReportAction::changeJustifiedStatus()`
 - `wcf\data\moderation\queue\ModerationQueueReportAction::validateRemoveReportContent()`
 - `wcf\data\moderation\queue\ModerationQueueReportAction::removeReportContent()`
-- `wcf\data\attachment\AttachmentAction::copy()`
-- `wcf\data\application\ApplicationAction::rebuild()`
-- `wcf\data\application\ApplicationAction::markAsTainted()`
 - `wbb\data\thread\Thread::getSimilarThreads()`
 - `wcf\data\like\ViewableLike::setObjectTypeDescription()`
 - `wcf\data\like\ViewableLike::getObjectTypeDescription()`
-- `filebase\data\file\FileAction::validateMarkAsRead()`
-- `filebase\data\file\FileAction::markAsRead()`
-- `filebase\data\file\FileAction::validateAssignLabel()`
-- `filebase\data\file\FileAction::assignLabel()`
-- `filebase\data\file\FileAction::triggerPublication()`
 - `filebase\data\file\version\review\FileVersionReview::getViewableFile()`
 - `filebase\data\file\version\FileVersion::getViewableFile()`
-- `filebase\data\file\version\FileVersionAction::triggerPublication()`
-- `filebase\data\file\FileAction::validateEnable()`
-- `filebase\data\file\FileAction::enable()`
-- `filebase\data\file\version\FileVersionAction::validateEnable()`
-- `filebase\data\file\version\FileVersionAction::enable()`
-- `filebase\data\file\FileAction::validateDisable()`
-- `filebase\data\file\FileAction::disable()`
-- `filebase\data\file\version\FileVersionAction::validateDisable()`
-- `filebase\data\file\version\FileVersionAction::disable()`
-- `filebase\data\file\FileAction::validateTrash()`
-- `filebase\data\file\FileAction::trash()`
-- `filebase\data\file\version\FileVersionAction::validateTrash()`
-- `filebase\data\file\version\FileVersionAction::trash()`
-- `filebase\data\file\FileAction::validateRestore()`
-- `filebase\data\file\FileAction::restore()`
-- `filebase\data\file\version\FileVersionAction::validateRestore()`
-- `filebase\data\file\version\FileVersionAction::restore()`
-- `filebase\data\file\FileAction::trashVersions()`
-- `filebase\data\file\FileAction::restoreVersions()`
-- `filebase\data\file\FileAction::validateSetAsFeatured()`
-- `filebase\data\file\FileAction::validateUnsetAsFeatured()`
-- `filebase\data\file\FileAction::setAsFeatured()`
-- `filebase\data\file\FileAction::unsetAsFeatured()`
-- `filebase\data\file\FileAction::unmarkItems()`
-- `filebase\data\file\FileAction::addFileData()`
-- `filebase\data\file\FileAction::getFileData()`
-- `filebase\data\file\FileAction::removeActivityEvents()`
-- `filebase\data\file\FileAction::validateDelete()`
-- `filebase\data\file\FileAction::delete()`
-- `filebase\data\file\version\FileVersionAction::prepareObjects()`
-- `filebase\data\file\version\FileVersionAction::validateDelete()`
-- `filebase\data\file\version\FileVersionAction::delete()`
-- `filebase\data\file\version\FileVersionAction::addVersionData()`
-- `filebase\data\file\version\FileVersionAction::addFileData()`
-- `filebase\data\file\version\FileVersionAction::getVersionData()`
-- `filebase\data\file\version\FileVersionAction::removeModeratedContent()`
-- `filebase\data\file\version\FileVersionAction::getDetailedVersionStats()`
-- `filebase\data\file\version\FileVersionAction::unmarkItems()`
-- `filebase\data\file\version\review\response\FileVersionReviewResponseAction::validateDelete()`
-- `filebase\data\file\version\review\response\FileVersionReviewResponseAction::delete()`
-- `filebase\data\file\version\review\FileVersionReviewAction::toggle()`
-- `filebase\data\file\version\review\FileVersionReviewAction::validateToggle()`
-- `filebase\data\file\version\review\FileVersionReviewAction::delete()`
-- `filebase\data\file\version\review\FileVersionReviewAction::validateDelete()`
-- `filebase\data\file\version\review\FileVersionReviewAction::triggerPublication()`
-- `filebase\data\file\version\review\FileVersionReviewAction::untriggerPublication()`
 - `wcf\system\reaction\ReactionHandler::react()`
 - `wcf\system\reaction\ReactionHandler::revertReact()`
 - `wcf\system\reaction\ReactionHandler::removeReactions()`
-- `filebase\data\file\FileAction::markVersionNotificationsAsConfirmed()`
-- `filebase\data\file\FileAction::markModerationNotificationsAsConfirmed()`
-- `filebase\data\file\FileAction::markReactionNotificationsAsConfirmed()`
-- `filebase\data\file\FileAction::markCommentNotificationsAsConfirmed()`
-- `filebase\data\file\FileAction::validateStopWatching()`
-- `filebase\data\file\FileAction::stopWatching()`
-- `filebase\data\file\option\FileOptionAction::toggle()`
-- `filebase\data\file\option\FileOptionAction::validateToggle()`
-- `filebase\data\file\option\FileOptionAction::validateUpdatePosition()`
-- `filebase\data\file\option\FileOptionAction::updatePosition()`
 - `filebase\data\file\version\review\FileVersionReview::getIpAddressByAuthor()`
 - `filebase\data\file\version\review\FileVersionReview::getAuthorByIpAddress()`
 - `wcf\system\user\notification\event\AbstractUserNotificationEvent::getComments()`
@@ -450,10 +347,6 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\system\wsdb\listView\user\ReviewListView::getResponseAttachments()`
 - `wcf\data\article\Article::hasLabels()`
 - `wcf\data\article\Article::getLanguageLinks()`
-- `wcf\data\user\profile\visitor\UserProfileVisitorAction::validateGetGroupedUserList()`
-- `wcf\data\user\profile\visitor\UserProfileVisitorAction::getGroupedUserList()`
-- `wbb\data\board\BoardAction::updatePosition()`
-- `wbb\data\board\BoardAction::validateUpdatePosition()`
 - `wcf\system\search\acp\ACPSearchHandler::getAbbreviations()`
 - `wcf\system\gridView\AbstractGridView::isAccessible()`
 - `wcf\system\listView\AbstractListView::isAccessible()`
@@ -466,8 +359,6 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\data\user\group\assignment\UserGroupAssignment::getConditions()`
 - `wcf\data\trophy\Trophy::getConditions()`
 - `wcf\system\trophy\condition\TrophyConditionHandler::getGroupedObjectTypes()`
-- `wcf\data\user\profile\menu\item\UserProfileMenuItemAction::validateGetContent()`
-- `wcf\data\user\profile\menu\item\UserProfileMenuItemAction::getContent()`
 - `wcf\data\user\UserProfile::setFileAvatar()`
 - `wcf\data\user\UserProfile::prepareSpecialTrophies()`, the special trophies are loaded for all users of a `wcf\data\user\UserCollection` at once
 - `wcf\system\view\user\profile\UserProfileHeaderView::isInAccessibleGroup()`
@@ -484,7 +375,6 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\system\form\builder\container\wysiwyg\WysiwygFormContainer::pollObjectType()`, use standalone polls that are embedded through the `[poll]` BBCode instead
 - `wcf\data\search\SearchAction::validateGetSearchResults()`, the search results are paginated by `wcf\system\listView\user\SearchResultListView`
 - `wcf\data\search\SearchAction::getSearchResults()`, the search results are paginated by `wcf\system\listView\user\SearchResultListView`
-- `wcf\data\stat\daily\StatDailyAction::getData()`, use the RPC endpoint `wcf\system\endpoint\controller\core\stats\GetStats` instead ([WoltLab/WCF#6753](https://github.com/WoltLab/WCF/pull/6753))
 - `wcf\data\language\Language::getPageDirection()`, right-to-left languages are no longer supported and the page direction is always `ltr`
 - `wbb\data\thread\Thread::setBoard()`, the board is loaded on demand by `wbb\data\thread\Thread::getBoard()`
 - `wbb\data\thread\Thread::setFirstPost()`, the first post is loaded on demand by `wbb\data\thread\Thread::getFirstPost()`
@@ -505,27 +395,10 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wbb\data\post\Post::getPoll()`, use standalone polls that are embedded through the `[poll]` BBCode instead
 - `wbb\data\post\Post::setPoll()`, the poll is loaded on demand by `wbb\data\post\Post::getPoll()`
 - `wbb\data\post\Post::canVote()`, use standalone polls that are embedded through the `[poll]` BBCode instead
-- `wbb\data\post\ViewablePost::setLogEntry()`, the deletion data is loaded on demand by `wbb\data\post\Post::getLogEntry()`
-- `wbb\data\post\ViewablePostList::readAttachments()`, use `wbb\data\post\Post::getAttachments()` instead
-- `wbb\data\post\ViewablePostList::getAttachmentList()`, use `wbb\data\post\Post::getAttachments()` instead
-- `wbb\data\post\ViewablePostList::enableAttachmentLoading()`, use `wbb\data\post\Post::getAttachments()` instead
-- `wbb\data\post\ViewablePostList::readEmbeddedObjects()`, embedded objects are loaded on demand by `wbb\data\post\Post::loadEmbeddedObjects()`
-- `wbb\data\post\ViewablePostList::enableEmbeddedObjectLoading()`, embedded objects are loaded on demand by `wbb\data\post\Post::loadEmbeddedObjects()`
-- `wbb\data\post\ViewablePostList::getLogList()`, use `wbb\data\post\Post::getLogEntry()` instead
-- `wbb\data\post\ViewablePostList::enableModificationLogLoading()`, the deletion data is loaded on demand by `wbb\data\post\Post::getLogEntry()`
-- `wbb\data\post\ViewablePostList::readPolls()`, the poll is loaded on demand by `wbb\data\post\Post::getPoll()`
-- `wbb\data\post\ViewablePostList::enablePollLoading()`, the poll is loaded on demand by `wbb\data\post\Post::getPoll()`
-- `wbb\data\post\ViewablePostList::readThreads()`, the thread is loaded on demand by `wbb\data\post\Post::getThread()`
-- `wbb\data\post\ViewablePostList::enableThreadLoading()`, the thread is loaded on demand by `wbb\data\post\Post::getThread()`
 - `wcf\system\package\PackageArchive::getOptionals()`, use `wcf\system\package\PackageArchive::getSuggestions()` instead
 - `wcf\system\package\PackageInstallationDispatcher::promptOptionalPackages()`
 - `wcf\system\package\PackageInstallationDispatcher::selectOptionalPackages()`
 - `wcf\system\package\PackageInstallationNodeBuilder::buildOptionalNodes()`
-- `wcf\data\user\notification\UserNotificationAction::createDefault()`, use `wcf\command\user\notification\CreateUserNotifications` instead
-- `wcf\data\user\notification\UserNotificationAction::createStackable()`, use `wcf\command\user\notification\CreateStackableUserNotifications` instead
-- `wcf\data\user\notification\UserNotificationAction::getNotificationData()`, use the RPC endpoint `GET /core/users/notifications/user-menu-items` instead
-- `wcf\data\user\notification\UserNotificationAction::markAsConfirmed()`, use the RPC endpoint `POST /core/users/notifications/{id}/mark-as-read` or `wcf\system\user\notification\UserNotificationHandler::markAsConfirmedByIDs()` instead
-- `wcf\data\user\notification\UserNotificationAction::markAllAsConfirmed()`, use the RPC endpoint `POST /core/users/notifications/mark-all-as-read` or `wcf\command\user\notification\MarkAllUserNotificationsAsConfirmed` instead
 
 #### Properties
 
@@ -547,16 +420,6 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `gallery\data\image\Image::$videoFileHash`, use `gallery\data\image\Image::getVideoFile()` instead
 - `wbb\data\post\Post::$poll`, use `wbb\data\post\Post::getPoll()` instead
 - `wbb\data\post\Post::$thread`, use `wbb\data\post\Post::getThread()` instead
-- `wbb\data\post\ViewablePost::$logEntry`, use `wbb\data\post\Post::getLogEntry()` instead
-- `wbb\data\post\ViewablePostList::$attachmentObjectIDs`, use `wbb\data\post\Post::getAttachments()` instead
-- `wbb\data\post\ViewablePostList::$attachmentList`, use `wbb\data\post\Post::getAttachments()` instead
-- `wbb\data\post\ViewablePostList::$attachmentLoading`, use `wbb\data\post\Post::getAttachments()` instead
-- `wbb\data\post\ViewablePostList::$embeddedObjectPostIDs`, embedded objects are loaded on demand by `wbb\data\post\Post::loadEmbeddedObjects()`
-- `wbb\data\post\ViewablePostList::$embeddedObjectLoading`, embedded objects are loaded on demand by `wbb\data\post\Post::loadEmbeddedObjects()`
-- `wbb\data\post\ViewablePostList::$logList`, use `wbb\data\post\Post::getLogEntry()` instead
-- `wbb\data\post\ViewablePostList::$modificationLogLoading`, the deletion data is loaded on demand by `wbb\data\post\Post::getLogEntry()`
-- `wbb\data\post\ViewablePostList::$pollLoading`, the poll is loaded on demand by `wbb\data\post\Post::getPoll()`
-- `wbb\data\post\ViewablePostList::$threadLoading`, the thread is loaded on demand by `wbb\data\post\Post::getThread()`
 - `wcf\system\package\PackageArchive::$optionals`
 
 #### Constants
@@ -696,6 +559,9 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `calendar\system\event\listener\CalendarUserMergeListener`
 - `calendar\system\event\listener\UserActionRenameListener`
 - `calendar\system\event\listener\PackageEnableUpgradeOverrideFormListener`
+- `blog\system\event\listener\BlogUserMergeListener`
+- `blog\system\event\listener\UserActionRenameListener`
+- `blog\system\event\listener\PackageEnableUpgradeOverrideFormListener`
 - `wcf\acp\action\UserQuickSearchAction`
 - `wcf\acp\form\UserAssignToGroupForm`
 - `wcf\acp\form\UserContentRevertChangesForm`
@@ -798,6 +664,15 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `gallery\data\image\ImageAction::moveToAlbum()`
 - `blog\data\blog\BlogAction::delete()`
 - `blog\data\entry\EntryAction::delete()`
+- `blog\data\blog\BlogCollection::getCoverPhoto()`, use `blog\data\blog\Blog::getCoverPhoto()` instead
+- `blog\data\entry\EntryCollection::getCoverPhoto()`, use `blog\data\entry\Entry::getCoverPhoto()` instead
+- `blog\data\entry\EntryCollection::getCachedReactions()`, use `blog\data\entry\Entry::getCachedReactions()` instead
+- `blog\data\entry\EntryCollection::loadEmbeddedObjects()`, use `blog\data\entry\Entry::loadEmbeddedObjects()` instead
+- `blog\data\entry\BlogEntryList::addLanguageFilter()`, `blog\data\entry\BlogEntryList` extends `blog\data\entry\AccessibleEntryList` which filters by language
+- `blog\form\EntryAddForm::canUsePoll()`, use standalone polls that are embedded through the `[poll]` BBCode instead
+- `blog\page\EntryPage::loadAttachments()`, use `blog\data\entry\Entry::getAttachments()` instead
+- `blog\page\EntryPage::loadReactions()`, use `blog\data\entry\Entry::getReactionData()` instead
+- `blog\system\event\listener\SubscriptionListener::execute()`, the listener reacts to the PSR-14 events `wcf\event\user\object\watch\ObjectSubscribed` and `wcf\event\user\object\watch\ObjectUnsubscribed`
 - `gallery\data\image\Image::getMasonryImageTag()`
 - `wbb\data\thread\ThreadAction::validateGetSimilarThreads()`
 - `wbb\data\thread\ThreadAction::getSimilarThreads()`
@@ -1149,7 +1024,7 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `Gallery.Image.Marker.TextPopover`
 - `Gallery.Image.AlbumNavigation`
 - `WoltLabSuite/Blog/Ui/Category/MarkAllAsRead`
-- `WoltLabSuite/Blog/Ui/Archive`
+- `WoltLabSuite/Blog/Ui/Blog/Archive`
 - `WoltLabSuite/Core/Ui/Article/MarkAllAsRead`
 - `WoltLabSuite/Core/Ui/Reaction/Profile/Loader`
 - `WoltLabSuite/Filebase/Ui/Category/MarkAllAsRead`
