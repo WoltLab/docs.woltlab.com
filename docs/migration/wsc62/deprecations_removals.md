@@ -136,6 +136,8 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `calendar\data\event\EventEditor`
 - `calendar\data\event\option\EventOptionAction`, use `calendar\data\event\option\EventOptionBuilder` with the commands in `calendar\command\event\option` instead
 - `calendar\data\event\option\EventOptionEditor`, use `calendar\data\event\option\EventOptionBuilder` instead
+- `calendar\page\CalendarPage`, only kept to redirect existing links, use `calendar\page\MonthlyPage` instead
+- `calendar\data\event\TaggedEventList`, use `calendar\system\listView\user\TaggedEventListView` instead
 - `wcf\data\user\group\assignment\UserGroupAssignmentAction`
 - `wcf\data\user\group\assignment\UserGroupAssignmentEditor`
 - `wcf\data\notice\NoticeAction`
@@ -446,8 +448,6 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\data\comment\response\CommentResponse::setComment()`
 - `wcf\system\view\CommentsView::getLikeData()`
 - `wcf\system\box\AbstractCommentListBoxController::applyObjectTypeFilters()`
-- `calendar\data\event\date\EventDateAction::getParticipantsForNotification()`
-- `calendar\data\event\date\EventDateEditor::rebuildParticipants()`
 - `wcf\data\notice\Notice::getConditions()`
 - `wcf\data\user\group\assignment\UserGroupAssignment::getConditions()`
 - `wcf\data\trophy\Trophy::getConditions()`
@@ -582,6 +582,7 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `WoltLabSuite/Forum/Ui/Thread/MarkAsRead`, use the RPC endpoint `wcf\system\endpoint\controller\forum\threads\MarkThreadAsRead` instead
 - `WoltLabSuite/Forum/Ui/Board/MarkAsRead`, use `WoltLabSuite/Forum/Component/Board/MarkAsRead` instead
 - `WoltLabSuite/Core/Controller/Style/Changer::showDialog()`, the style changer is a dropdown that is opened through its toggle button
+- `WoltLabSuite/Core/Ui/Acl/Simple`
 
 ### Templates
 
@@ -665,6 +666,12 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\data\acp\session\ACPSessionList`
 - `calendar\data\user\FollowingBirthdayAction`
 - `calendar\data\category\CalendarCategoryAction`
+- `calendar\data\event\UnreadEventList`, use the `unread` filter of `calendar\system\listView\user\UpcomingEventDateListView` instead
+- `calendar\data\event\date\ParticipationEventDateList`
+- `calendar\system\page\handler\CalendarPageHandler`, use `calendar\system\page\handler\UpcomingEventListPageHandler` instead
+- `calendar\system\event\listener\CalendarUserMergeListener`
+- `calendar\system\event\listener\UserActionRenameListener`
+- `calendar\system\event\listener\PackageEnableUpgradeOverrideFormListener`
 - `wcf\acp\action\UserQuickSearchAction`
 - `wcf\acp\form\UserAssignToGroupForm`
 - `wcf\acp\form\UserContentRevertChangesForm`
@@ -846,6 +853,14 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `calendar\data\event\date\participation\EventDateParticipationAction::removeParticipant()`
 - `calendar\data\event\date\participation\EventDateParticipationAction::invite()`
 - `calendar\acp\form\EventOptionAddForm::getEventOptions()`, the show order of event options is changed in the grid view of `calendar\acp\page\EventOptionListPage`
+- `calendar\data\event\Event::getOptionValue()`, use `calendar\data\event\Event::getOptionValues()` instead
+- `calendar\data\event\date\EventDate::isParticipant()`, use `calendar\data\event\date\participation\EventDateParticipation::getParticipation()` instead
+- `calendar\system\date\Month::getName()`, use `calendar\system\date\Month::getLocalizedFormatting()` instead
+- `calendar\system\moderation\DeletedEventProvider::getObjectList()`, use `calendar\system\moderation\DeletedEventProvider::getListView()` instead
+- `calendar\system\moderation\DeletedEventProvider::getTemplateName()`, use `calendar\system\moderation\DeletedEventProvider::getListView()` instead
+- `calendar\system\tagging\TaggableEvent::getObjectListFor()`, use `calendar\system\tagging\TaggableEvent::getListView()` instead
+- `calendar\system\tagging\TaggableEvent::getTemplateName()`, use `calendar\system\tagging\TaggableEvent::getListView()` instead
+- `calendar\system\box\EventDateListBoxController::getObjectList()`, use `calendar\system\listView\user\BoxEventDateListView` instead
 - `filebase\acp\form\FileOptionAddForm::getFileOptions()`, the show order of file options is changed in the grid view of `filebase\acp\page\FileOptionListPage`
 - `wcf\data\package\update\PackageUpdateAction::validateSearchForUpdates()`
 - `wcf\data\package\update\PackageUpdateAction::searchForUpdates()`
@@ -1084,6 +1099,7 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `com.woltlab.wbb.thread` (`com.woltlab.wcf.clipboardItem`), use the bulk interactions of `wbb\system\listView\user\ThreadListView` instead
 - `com.woltlab.wbb.post` (`com.woltlab.wcf.clipboardItem`), use the bulk interactions of `wbb\system\listView\user\ThreadPostListView` instead
 - `com.woltlab.wbb.post` (`com.woltlab.wcf.deletedContent`), use the event `wcf\event\moderation\DeletedContentProvidersCollecting` instead
+- `com.woltlab.calendar.event` (`com.woltlab.wcf.deletedContent`), use the event `wcf\event\moderation\DeletedContentProvidersCollecting` instead
 
 ### JavaScript
 
@@ -1136,6 +1152,10 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `WoltLabSuite/Calendar/Ui/Object/Action/RemoveParticipant`
 - `WCF.ACP.Package.Update.Search`
 - `WoltLabSuite/Calendar/Ui/Category/MarkAllAsRead`
+- `Calendar.Event.InlineEditor`
+- `WoltLabSuite/Calendar/Ui/CoverPhoto/Upload`
+- `WoltLabSuite/Calendar/Ui/Event/Date/ChangeTime`, use the dialog of `calendar\action\EventDateChangeTimeAction` instead
+- `WoltLabSuite/Calendar/Ui/Event/Date/Overlap::isFullDay()`
 - `WCF.ACP.Ad.LocationHandler`
 - `WoltLabSuite/Core/Acp/Component/Tag/SynonymsHandler`
 - `WoltLabSuite/Core/Acp/Controller/User/List`
