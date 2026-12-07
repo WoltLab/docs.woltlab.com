@@ -257,6 +257,7 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wbb\data\post\PostEditor`, use `wbb\data\post\PostBuilder` instead
 - `wbb\data\post\PostAction`, use `wbb\data\post\PostBuilder` and commands instead
 - `wbb\system\event\listener\AbstractObjectActionThreadListener`, use the commands `wbb\command\thread\CreateContentThread` and `wbb\command\thread\UpdateContentThread` in a PSR-14 event listener instead
+- `wbb\system\poll\PostPollHandler`, use standalone polls that are embedded through the `[poll]` BBCode instead
 - `gallery\data\image\ImageAction`, use `gallery\data\image\ImageBuilder` and commands instead
 - `gallery\data\image\ImageEditor`, use `gallery\data\image\ImageBuilder` instead
 - `wcf\data\user\group\application\UserGroupApplicationAction`, use `wcf\data\user\group\application\UserGroupApplicationBuilder` and commands instead
@@ -396,6 +397,7 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wbb\data\post\Post::getPoll()`, use standalone polls that are embedded through the `[poll]` BBCode instead
 - `wbb\data\post\Post::setPoll()`, the poll is loaded on demand by `wbb\data\post\Post::getPoll()`
 - `wbb\data\post\Post::canVote()`, use standalone polls that are embedded through the `[poll]` BBCode instead
+- `wbb\data\thread\Thread::canUsePoll()`, use standalone polls that are embedded through the `[poll]` BBCode instead
 - `wcf\system\package\PackageArchive::getOptionals()`, use `wcf\system\package\PackageArchive::getSuggestions()` instead
 - `wcf\system\package\PackageInstallationDispatcher::promptOptionalPackages()`
 - `wcf\system\package\PackageInstallationDispatcher::selectOptionalPackages()`
@@ -643,6 +645,9 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `gallery\system\upload\VideoThumbnailUploadFileValidationStrategy`, use `gallery\system\file\processor\VideoThumbnailFileProcessor` instead
 - `gallery\system\upload\WatermarkUploadFileValidationStrategy`
 - `wbb\system\event\listener\ArticleActionThreadListener`, the article threads are maintained by `wbb\system\event\listener\ArticleThreadListener` through the PSR-14 article events; changes made through `wcf\data\article\ArticleAction` are no longer synchronized
+- `wbb\system\event\listener\WBBUserMergeListener`
+- `wbb\system\event\listener\UserActionRenameListener`
+- `wbb\system\event\listener\ThreadConditionNoticeAddListener`
 - `blog\system\event\listener\EntryActionThreadListener`, the entry threads are maintained by `blog\system\event\listener\EntryThreadListener` through the PSR-14 entry events; changes made through `blog\data\entry\EntryAction` are no longer synchronized
 - `calendar\system\event\listener\EventActionEventThreadListener`, the event threads are maintained by `calendar\system\event\listener\EventThreadListener` through the PSR-14 event events; changes made through `calendar\data\event\EventAction` are no longer synchronized
 - `calendar\command\event\option\SetOptionI18nValues`, use `calendar\data\event\option\EventOptionBuilder::setTitle()` and `calendar\data\event\option\EventOptionBuilder::setDescription()` instead; the `optionTitle_i18n` and `optionDescription_i18n` parameters of `calendar\data\event\option\EventOptionAction` are no longer supported
@@ -955,6 +960,17 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wbb\system\moderation\DeletedPostProvider::getObjectList()`, use `wbb\system\moderation\DeletedPostProvider::getListView()` instead
 - `wbb\system\moderation\DeletedPostProvider::getTemplateName()`, use `wbb\system\moderation\DeletedPostProvider::getListView()` instead
 - `wbb\data\thread\ThreadAction::rebuildArticleThreads()`, use `wbb\command\thread\RebuildArticleThreads` instead
+- `wbb\system\moderation\DeletedThreadProvider::getObjectList()`, use `wbb\system\moderation\DeletedThreadProvider::getListView()` instead
+- `wbb\system\moderation\DeletedThreadProvider::getTemplateName()`, use `wbb\system\moderation\DeletedThreadProvider::getListView()` instead
+- `wbb\system\tagging\TaggableThread::getObjectListFor()`, use `wbb\system\tagging\TaggableThread::getListView()` instead
+- `wbb\system\tagging\TaggableThread::getTemplateName()`, use `wbb\system\tagging\TaggableThread::getListView()` instead
+- `wbb\form\ThreadAddForm::canUsePoll()`, use standalone polls that are embedded through the `[poll]` BBCode instead
+- `wbb\form\ThreadAddForm::validateType()` and `wbb\form\ThreadAddForm::validateLabelIDs()`, the form uses the form builder API
+- `wbb\acp\form\BoardAddForm::validateParentID()`, `wbb\acp\form\BoardAddForm::getIconData()` and `wbb\acp\form\BoardAddForm::saveI18nValue()`, the form uses the form builder API
+- `wbb\acp\form\ThreadFormAddForm::readThreadFormOptions()` and `wbb\acp\form\ThreadFormAddForm::validateBoardIDs()`, the form uses the form builder API
+- `wbb\data\board\BoardAction::validateCollapsibleContentAction()`
+- `wbb\data\board\RealtimeBoardNodeList::getBoard()`
+- `wbb\data\post\ViewablePostList::getMaxPostTime()`
 - `filebase\data\license\LicenseAction::getI18nSaveTypes()`, `filebase\data\license\LicenseAction::getLanguageCategory()` and `filebase\data\license\LicenseAction::getPackageID()`, the class no longer uses `wcf\data\TI18nDatabaseObjectAction`; use `filebase\data\license\LicenseBuilder::setText()` instead, the `licenseText_i18n` parameter of `filebase\data\license\LicenseAction` is no longer supported
 - `wcf\data\style\StyleAction::getStyleChooser()` and `wcf\data\style\StyleAction::validateGetStyleChooser()`, the style changer is a dropdown that is rendered with the page
 - `wcf\data\style\StyleAction::updateStylePreviewImage()`, see [Style Preview Images](php.md#style-preview-images)
@@ -1047,6 +1063,7 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `gallery\data\image\Image::MEDIUMORIGINALASPECTRATIO_THUMBNAIL_WIDTH`
 - `gallery\data\image\ImageList::PSEUDO_RANDOM_SORT`
 - `gallery\data\image\ImageList::PSEUDO_RANDOM_SORT_PRIME`
+- `wbb\data\thread\Thread::TYPE_ANNOUNCEMENT`
 
 #### Options
 
@@ -1066,6 +1083,8 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `com.woltlab.wbb.thread` (`com.woltlab.wcf.clipboardItem`), use the bulk interactions of `wbb\system\listView\user\ThreadListView` instead
 - `com.woltlab.wbb.post` (`com.woltlab.wcf.clipboardItem`), use the bulk interactions of `wbb\system\listView\user\ThreadPostListView` instead
 - `com.woltlab.wbb.post` (`com.woltlab.wcf.deletedContent`), use the event `wcf\event\moderation\DeletedContentProvidersCollecting` instead
+- `com.woltlab.wbb.thread` (`com.woltlab.wcf.deletedContent`), use the event `wcf\event\moderation\DeletedContentProvidersCollecting` instead
+- `com.woltlab.wbb.acpBoard` (`com.woltlab.wcf.collapsibleContent`)
 - `com.woltlab.calendar.event` (`com.woltlab.wcf.deletedContent`), use the event `wcf\event\moderation\DeletedContentProvidersCollecting` instead
 - `com.woltlab.filebase.file` (`com.woltlab.wcf.clipboardItem`), use the bulk interactions of `filebase\system\listView\user\FileListView` instead
 - `com.woltlab.filebase.version` (`com.woltlab.wcf.clipboardItem`), use the bulk interactions of `filebase\system\listView\user\FileVersionListView` instead
