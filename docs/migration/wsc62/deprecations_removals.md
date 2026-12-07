@@ -65,7 +65,7 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `filebase\data\file\version\review\FileVersionReviewAction`
 - `filebase\data\file\version\review\FileVersionReviewEditor`
 - `filebase\data\file\version\review\response\FileVersionReviewResponseAction`
-- `filebase\data\file\version\review\response\FileVersionReviewResponseBuilder`
+- `filebase\data\file\version\review\response\FileVersionReviewResponseEditor`
 - `filebase\data\file\option\FileOptionAction`, use `filebase\data\file\option\FileOptionBuilder` with the commands in `filebase\command\file\option` instead
 - `filebase\data\file\option\FileOptionEditor`, use `filebase\data\file\option\FileOptionBuilder` instead
 - `filebase\data\license\LicenseAction`, use `filebase\data\license\LicenseBuilder` with the commands in `filebase\command\license` instead
@@ -336,6 +336,7 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\system\reaction\ReactionHandler::removeReactions()`
 - `filebase\data\file\version\review\FileVersionReview::getIpAddressByAuthor()`
 - `filebase\data\file\version\review\FileVersionReview::getAuthorByIpAddress()`
+- `filebase\data\file\File::getLanguageLinks()`, use `filebase\data\file\File::getFileContents()` instead
 - `wcf\system\user\notification\event\AbstractUserNotificationEvent::getComments()`
 - `wcf\system\user\notification\event\AbstractUserNotificationEvent::getCategories()`
 - `wcf\page\TWsdbPage::canViewRecords()`
@@ -512,6 +513,7 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `gallery\system\clipboard\action\ImageClipboardAction`
 - `blog\data\category\BlogCategoryAction`
 - `filebase\page\AbstractFilePage`
+- `filebase\page\FileAmpPage`
 - `filebase\data\category\FilebaseCategoryAction`
 - `filebase\data\file\ViewableFile`
 - `filebase\data\file\ViewableFileList`
@@ -540,6 +542,8 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\page\ArticleFeedPage`
 - `wcf\page\NotificationFeedPage`
 - `wbb\page\BoardFeedPage`
+- `filebase\page\FileListFeedPage`
+- `filebase\page\CategoryFileListFeedPage`
 - `calendar\page\EventAmpPage`
 - `calendar\page\AbstractEventPage`
 - `wcf\page\ArticleAmpPage`
@@ -561,6 +565,9 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `calendar\system\event\listener\PackageEnableUpgradeOverrideFormListener`
 - `blog\system\event\listener\BlogUserMergeListener`
 - `blog\system\event\listener\UserActionRenameListener`
+- `filebase\system\event\listener\FilebaseUserMergeListener`
+- `filebase\system\event\listener\UserActionRenameListener`
+- `filebase\system\event\listener\CategoryConditionNoticeAddListener`
 - `blog\system\event\listener\PackageEnableUpgradeOverrideFormListener`
 - `wcf\acp\action\UserQuickSearchAction`
 - `wcf\acp\form\UserAssignToGroupForm`
@@ -713,6 +720,20 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `filebase\data\file\version\content\FileVersionContentAction::delete()`
 - `filebase\data\file\version\review\FileVersionReviewAction::markNotificationsAsConfirmed()`
 - `filebase\data\file\version\review\response\FileVersionReviewResponseAction::markNotificationsAsConfirmed()`
+- `filebase\data\file\File::getAttachments()`, use `filebase\data\file\content\FileContent::getAttachments()` instead
+- `filebase\data\file\version\FileVersion::setVersionContent()`
+- `filebase\data\file\version\FileVersion::setCoreFile()`
+- `filebase\data\file\version\content\FileVersionContentList::readObjects()`
+- `filebase\data\file\version\content\FileVersionContentList::enableEmbeddedObjectLoading()`
+- `filebase\data\file\version\review\FileVersionReview::setViewableFile()`
+- `filebase\data\file\version\review\FileVersionReview::setVersion()`
+- `filebase\data\file\version\review\response\FileVersionReviewResponse::setAttachments()`
+- `filebase\data\file\option\FileOption::isVisible()` and the methods inherited from `wcf\data\option\Option`, the class no longer extends `wcf\data\option\Option`
+- `filebase\data\modification\log\FileLogModificationLogList::setFile()`
+- `filebase\data\modification\log\ViewableFileModificationLog::getUserProfile()`
+- `filebase\data\modification\log\ViewableFileVersionModificationLog::getUserProfile()`
+- `filebase\system\attachment\FileAttachmentObjectType::cacheObjects()`
+- `filebase\system\attachment\VersionAttachmentObjectType::cacheObjects()`
 - `wcf\data\menu\item\MenuItemAction::validateUpdatePosition()`
 - `wcf\data\menu\item\MenuItemAction::updatePosition()`
 - `wbb\data\board\BoardAction::toggleContainer()`
@@ -761,6 +782,13 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `calendar\system\tagging\TaggableEvent::getTemplateName()`, use `calendar\system\tagging\TaggableEvent::getListView()` instead
 - `calendar\system\box\EventDateListBoxController::getObjectList()`, use `calendar\system\listView\user\BoxEventDateListView` instead
 - `filebase\acp\form\FileOptionAddForm::getFileOptions()`, the show order of file options is changed in the grid view of `filebase\acp\page\FileOptionListPage`
+- `filebase\system\moderation\DeletedFileProvider::getObjectList()`, use `filebase\system\moderation\DeletedFileProvider::getListView()` instead
+- `filebase\system\moderation\DeletedFileProvider::getTemplateName()`, use `filebase\system\moderation\DeletedFileProvider::getListView()` instead
+- `filebase\system\moderation\DeletedVersionProvider::getObjectList()`, use `filebase\system\moderation\DeletedVersionProvider::getListView()` instead
+- `filebase\system\moderation\DeletedVersionProvider::getTemplateName()`, use `filebase\system\moderation\DeletedVersionProvider::getListView()` instead
+- `filebase\system\tagging\TaggableFile::getObjectListFor()`, use `filebase\system\tagging\TaggableFile::getListView()` instead
+- `filebase\system\tagging\TaggableFile::getTemplateName()`, use `filebase\system\tagging\TaggableFile::getListView()` instead
+- `filebase\system\box\FileListBoxController::getObjectList()`, use `filebase\system\listView\user\FileListView` instead
 - `wcf\data\package\update\PackageUpdateAction::validateSearchForUpdates()`
 - `wcf\data\package\update\PackageUpdateAction::searchForUpdates()`
 - `wcf\data\user\UserAction::validatePrepareRemoveContent()`
@@ -999,6 +1027,10 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `com.woltlab.wbb.post` (`com.woltlab.wcf.clipboardItem`), use the bulk interactions of `wbb\system\listView\user\ThreadPostListView` instead
 - `com.woltlab.wbb.post` (`com.woltlab.wcf.deletedContent`), use the event `wcf\event\moderation\DeletedContentProvidersCollecting` instead
 - `com.woltlab.calendar.event` (`com.woltlab.wcf.deletedContent`), use the event `wcf\event\moderation\DeletedContentProvidersCollecting` instead
+- `com.woltlab.filebase.file` (`com.woltlab.wcf.clipboardItem`), use the bulk interactions of `filebase\system\listView\user\FileListView` instead
+- `com.woltlab.filebase.version` (`com.woltlab.wcf.clipboardItem`), use the bulk interactions of `filebase\system\listView\user\FileVersionListView` instead
+- `com.woltlab.filebase.file` (`com.woltlab.wcf.deletedContent`), use the event `wcf\event\moderation\DeletedContentProvidersCollecting` instead
+- `com.woltlab.filebase.version` (`com.woltlab.wcf.deletedContent`), use the event `wcf\event\moderation\DeletedContentProvidersCollecting` instead
 
 ### JavaScript
 
