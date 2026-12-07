@@ -263,6 +263,20 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\data\user\group\application\UserGroupApplicationAction`, use `wcf\data\user\group\application\UserGroupApplicationBuilder` and commands instead
 - `wcf\data\user\group\application\UserGroupApplicationEditor`, use `wcf\data\user\group\application\UserGroupApplicationBuilder` instead
 - `wcf\data\user\group\ModeratedUserGroupAction`, use `wcf\command\user\AddUserToGroups` or the `POST /core/users/groups/{id}/members` RPC endpoint instead
+- `wcf\data\core\object\CoreObjectAction`, use `wcf\data\core\object\CoreObjectBuilder` instead
+- `wcf\data\core\object\CoreObjectEditor`, use `wcf\data\core\object\CoreObjectBuilder` instead
+- `wcf\data\event\listener\EventListenerAction`, use `wcf\data\event\listener\EventListenerBuilder` instead
+- `wcf\data\event\listener\EventListenerEditor`, use `wcf\data\event\listener\EventListenerBuilder` instead
+- `wcf\data\package\installation\queue\PackageInstallationQueueAction`, use `wcf\data\package\installation\queue\PackageInstallationQueueBuilder` instead
+- `wcf\data\package\installation\queue\PackageInstallationQueueEditor`, use `wcf\data\package\installation\queue\PackageInstallationQueueBuilder` instead
+- `wcf\data\stat\daily\StatDailyAction`, use `wcf\data\stat\daily\StatDailyBuilder` instead
+- `wcf\data\stat\daily\StatDailyEditor`, use `wcf\data\stat\daily\StatDailyBuilder` instead
+- `wcf\data\template\listener\TemplateListenerAction`, use `wcf\data\template\listener\TemplateListenerBuilder` instead
+- `wcf\data\template\listener\TemplateListenerEditor`, use `wcf\data\template\listener\TemplateListenerBuilder` instead
+- `wcf\data\user\profile\menu\item\UserProfileMenuItemAction`, use `wcf\data\user\profile\menu\item\UserProfileMenuItemBuilder` and the `wcf\command\user\profile\menu\item\SetUserProfileMenuItemShowOrder` command instead
+- `wcf\data\user\profile\menu\item\UserProfileMenuItemEditor`, use `wcf\data\user\profile\menu\item\UserProfileMenuItemBuilder` instead
+- `wcf\data\user\notification\UserNotificationAction`, use `wcf\data\user\notification\UserNotificationBuilder`, the commands and the RPC endpoints instead
+- `wcf\data\user\notification\UserNotificationEditor`, use `wcf\data\user\notification\UserNotificationBuilder` instead
 
 #### Methods
 
@@ -503,6 +517,15 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wbb\data\post\ViewablePostList::enablePollLoading()`, the poll is loaded on demand by `wbb\data\post\Post::getPoll()`
 - `wbb\data\post\ViewablePostList::readThreads()`, the thread is loaded on demand by `wbb\data\post\Post::getThread()`
 - `wbb\data\post\ViewablePostList::enableThreadLoading()`, the thread is loaded on demand by `wbb\data\post\Post::getThread()`
+- `wcf\system\package\PackageArchive::getOptionals()`, use `wcf\system\package\PackageArchive::getSuggestions()` instead
+- `wcf\system\package\PackageInstallationDispatcher::promptOptionalPackages()`
+- `wcf\system\package\PackageInstallationDispatcher::selectOptionalPackages()`
+- `wcf\system\package\PackageInstallationNodeBuilder::buildOptionalNodes()`
+- `wcf\data\user\notification\UserNotificationAction::createDefault()`, use `wcf\command\user\notification\CreateUserNotifications` instead
+- `wcf\data\user\notification\UserNotificationAction::createStackable()`, use `wcf\command\user\notification\CreateStackableUserNotifications` instead
+- `wcf\data\user\notification\UserNotificationAction::getNotificationData()`, use the RPC endpoint `GET /core/users/notifications/user-menu-items` instead
+- `wcf\data\user\notification\UserNotificationAction::markAsConfirmed()`, use the RPC endpoint `POST /core/users/notifications/{id}/mark-as-read` or `wcf\system\user\notification\UserNotificationHandler::markAsConfirmedByIDs()` instead
+- `wcf\data\user\notification\UserNotificationAction::markAllAsConfirmed()`, use the RPC endpoint `POST /core/users/notifications/mark-all-as-read` or `wcf\command\user\notification\MarkAllUserNotificationsAsConfirmed` instead
 
 #### Properties
 
@@ -534,6 +557,7 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wbb\data\post\ViewablePostList::$modificationLogLoading`, the deletion data is loaded on demand by `wbb\data\post\Post::getLogEntry()`
 - `wbb\data\post\ViewablePostList::$pollLoading`, the poll is loaded on demand by `wbb\data\post\Post::getPoll()`
 - `wbb\data\post\ViewablePostList::$threadLoading`, the thread is loaded on demand by `wbb\data\post\Post::getThread()`
+- `wcf\system\package\PackageArchive::$optionals`
 
 #### Constants
 
@@ -1342,3 +1366,4 @@ With version 6.3, we have deprecated certain components and removed several othe
 - The template events of the posts in `userPostList` and the template event `javascriptInclude` of `thread`, see [Forum](forum.md#templates)
 - `eventOptionFieldList`
 - `styleChooser`, the style changer is a dropdown that is rendered with the page
+- The PHP function `spl_object_hash()` in templates, use `spl_object_id()` instead

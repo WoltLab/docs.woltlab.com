@@ -1557,3 +1557,35 @@ The existing preview images are deleted during the upgrade.
 
 The elements `<image>` and `<image2x>` of the `style.xml` are ignored when a style is imported and are no longer written when a style is exported.
 Style packages can remove them together with the referenced image files.
+
+## Suggested Packages
+
+The new element [`<suggestedpackages>`](../../package/package-xml.md#suggestedpackages) of the `package.xml` lists packages that are useful alongside a package.
+Suggested packages are not shipped with the package.
+After the installation, the suggested packages that can be installed from the configured package servers are offered for installation, the administrator may skip this step.
+Packages that are not available or cannot be installed are not listed.
+Package servers can provide the same element inside the `<version>` of a package.
+
+```xml title="package.xml"
+<suggestedpackages>
+	<suggestedpackage>com.example.bar</suggestedpackage>
+</suggestedpackages>
+```
+
+[`<optionalpackages>`](../../package/package-xml.md#optionalpackages) is deprecated, use `<suggestedpackages>` instead.
+Optional packages continue to work unchanged.
+WoltLab Suite 6.2 ignores `<suggestedpackages>`, so the element can also be used in packages that still support it.
+
+## User Notifications
+
+`wcf\system\user\notification\UserNotificationHandler` creates and deletes notifications through `wcf\data\user\notification\UserNotificationBuilder` and the commands `CreateUserNotifications`, `CreateStackableUserNotifications` and `DeleteUserNotifications` in `wcf\command\user\notification` instead of `wcf\data\user\notification\UserNotificationAction`.
+Event listeners for the `initializeAction` and `finalizeAction` events of `UserNotificationAction` are no longer executed for the actions `createDefault`, `createStackable` and `delete`.
+The user menu and the notification list use RPC endpoints instead of the actions `getNotificationData`, `markAsConfirmed` and `markAllAsConfirmed`, so listeners for those actions are no longer executed either.
+
+Listeners that process newly created notifications listen to the `createdNotification` event of `UserNotificationHandler` instead.
+Its parameter `notifications` holds the same data as the return value of the former actions, keyed by the id of the recipient, and `recipients` holds the recipients:
+
+```php
+/** @var array<int, array{isNew: bool, object: \wcf\data\user\notification\UserNotification}> $notifications */
+$notifications = $parameters['notifications'];
+```
