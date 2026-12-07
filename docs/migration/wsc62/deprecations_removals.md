@@ -257,8 +257,8 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wbb\data\post\PostEditor`, use `wbb\data\post\PostBuilder` instead
 - `wbb\data\post\PostAction`, use `wbb\data\post\PostBuilder` and commands instead
 - `wbb\system\event\listener\AbstractObjectActionThreadListener`, use the commands `wbb\command\thread\CreateContentThread` and `wbb\command\thread\UpdateContentThread` in a PSR-14 event listener instead
-- `gallery\data\image\marker\ImageAction`
-- `gallery\data\image\marker\ImageEditor`
+- `gallery\data\image\ImageAction`, use `gallery\data\image\ImageBuilder` and commands instead
+- `gallery\data\image\ImageEditor`, use `gallery\data\image\ImageBuilder` instead
 - `wcf\data\user\group\application\UserGroupApplicationAction`, use `wcf\data\user\group\application\UserGroupApplicationBuilder` and commands instead
 - `wcf\data\user\group\application\UserGroupApplicationEditor`, use `wcf\data\user\group\application\UserGroupApplicationBuilder` instead
 - `wcf\data\user\group\ModeratedUserGroupAction`, use `wcf\command\user\AddUserToGroups` or the `POST /core/users/groups/{id}/members` RPC endpoint instead
@@ -511,6 +511,12 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `gallery\data\image\UserImageAction`
 - `gallery\system\page\handler\UserVideoListPageHandler`
 - `gallery\system\clipboard\action\ImageClipboardAction`
+- `gallery\data\album\UnreadAlbumList`
+- `gallery\data\image\UnreadImageList`, use the `unread` filter of `gallery\system\listView\user\ImageListView` instead
+- `gallery\page\MyVideoListPage`
+- `gallery\system\event\listener\GalleryUserMergeListener`
+- `gallery\system\event\listener\UserActionRenameListener`
+- `gallery\system\event\listener\UserActionDeleteListener`
 - `blog\data\category\BlogCategoryAction`
 - `filebase\page\AbstractFilePage`
 - `filebase\page\FileAmpPage`
@@ -658,17 +664,31 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `gallery\data\album\Album::setCoverImage()`
 - `gallery\data\album\Album::setCoverImages()`
 - `gallery\data\album\Album::setUserProfile()`
+- `gallery\data\album\Album::getCoverImageIDs()`
+- `gallery\data\album\AlbumAction::validateLoadSortableImages()`
 - `gallery\data\album\AlbumAction::loadSortableImages()`
 - `gallery\data\album\AlbumAction::rebuildCoverImages()`
+- `gallery\data\album\AlbumAction::validateSortImages()`
 - `gallery\data\album\AlbumAction::sortImages()`
+- `gallery\data\image\ImageAction::validateUpdatePosition()`
 - `gallery\data\image\ImageAction::updatePosition()`
 - `gallery\data\image\marker\ImageMarkerList::enableUserProfileLoading()`
 - `gallery\data\image\Image::setAlbum()`
 - `gallery\data\image\Image::setMarkers()`
+- `gallery\data\image\Image::setUserProfile()`
+- `gallery\data\image\Image::setCategoryID()`, `gallery\data\image\Image::setCategoryIDs()`, `gallery\data\image\Image::getCategoryClassName()` and `gallery\data\image\Image::getCategoryMappingDatabaseTableName()`, the class no longer uses `wcf\data\TMultiCategoryObject`; the categories are loaded on demand through `gallery\data\image\ImageCollection`
 - `gallery\data\image\ImageEditor::updateVideoCounter()`
 - `gallery\data\image\Image::canMoveToAlbum()`
+- `gallery\data\image\ImageAction::validatePrepareMoveToAlbum()`
 - `gallery\data\image\ImageAction::prepareMoveToAlbum()`
+- `gallery\data\image\ImageAction::validateMoveToAlbum()`
 - `gallery\data\image\ImageAction::moveToAlbum()`
+- `gallery\data\image\DeletedImageList::getMarkedItems()`
+- `gallery\system\moderation\DeletedImageProvider::getObjectList()`, use `gallery\system\moderation\DeletedImageProvider::getListView()` instead
+- `gallery\system\moderation\DeletedImageProvider::getTemplateName()`, use `gallery\system\moderation\DeletedImageProvider::getListView()` instead
+- `gallery\system\tagging\TaggableImage::getObjectListFor()`, use `gallery\system\tagging\TaggableImage::getListView()` instead
+- `gallery\system\tagging\TaggableImage::getTemplateName()`, use `gallery\system\tagging\TaggableImage::getListView()` instead
+- `gallery\system\box\ImageListBoxController::getObjectList()`, use `gallery\system\listView\user\ImageListView` instead
 - `blog\data\blog\BlogAction::delete()`
 - `blog\data\entry\EntryAction::delete()`
 - `blog\data\blog\BlogCollection::getCoverPhoto()`, use `blog\data\blog\Blog::getCoverPhoto()` instead
@@ -747,6 +767,7 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `calendar\data\event\EventAction::getMapMarkers()`
 - `wcf\data\wsdb\record\RecordAction::validateGetMapMarkers()`
 - `wcf\data\wsdb\record\RecordAction::getMapMarkers()`
+- `gallery\data\image\ImageAction::validateGetMapMarkers()`
 - `gallery\data\image\ImageAction::getMapMarkers()`
 - `wcf\data\session\Session::supportsPersistentLogins()`
 - `wcf\data\user\User::checkCookiePassword()`
@@ -872,25 +893,36 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wbb\data\post\PostAction::prepareMerge()`, the legacy dialogs are no longer used
 - `wbb\data\post\PostAction::validateGetIpLog()`, the legacy dialogs are no longer used
 - `wbb\data\post\PostAction::getIpLog()`, the legacy dialogs are no longer used
+- `gallery\data\image\ImageAction::validateLoadPendingImages()`
 - `gallery\data\image\ImageAction::loadPendingImages()`
+- `gallery\data\image\ImageAction::validatePrepareEditLink()`
 - `gallery\data\image\ImageAction::prepareEditLink()`
+- `gallery\data\image\ImageAction::validateSaveImageData()`, use `gallery\command\image\CompleteImageUpload` or `gallery\command\image\UpdateImage` instead
 - `gallery\data\image\ImageAction::saveImageData()`, use `gallery\command\image\CompleteImageUpload` or `gallery\command\image\UpdateImage` instead
 - `gallery\page\ImageAddPage::readAlbums()`
 - `gallery\page\ImageAddPage::readPendingImages()`
 - `gallery\page\ImageAddPage::setLocation()`
 - `gallery\data\image\ImageAction::uploadImages()`
+- `gallery\data\image\ImageAction::validateUpload()`, use Core's file upload with the object type `com.woltlab.gallery.image` for images or `com.woltlab.gallery.video` for videos instead
 - `gallery\data\image\ImageAction::upload()`, use Core's file upload with the object type `com.woltlab.gallery.image` for images or `com.woltlab.gallery.video` for videos instead
 - `gallery\data\image\ImageAction::uploadVideo()`
+- `gallery\data\image\ImageAction::validateUploadVideoThumbnail()`, use Core's file upload with the object type `com.woltlab.gallery.video.thumbnail` instead
 - `gallery\data\image\ImageAction::uploadVideoThumbnail()`, use Core's file upload with the object type `com.woltlab.gallery.video.thumbnail` instead
+- `gallery\data\image\ImageAction::validateDeleteVideoThumbnail()`, use Core's file deletion (`DELETE /core/files/{id}`) instead
 - `gallery\data\image\ImageAction::deleteVideoThumbnail()`, use Core's file deletion (`DELETE /core/files/{id}`) instead
+- `gallery\data\image\ImageAction::validateCreateVideoLink()`, use the RPC endpoint `wcf\system\endpoint\controller\gallery\images\CreateVideoLink` instead
 - `gallery\data\image\ImageAction::createVideoLink()`, use the RPC endpoint `wcf\system\endpoint\controller\gallery\images\CreateVideoLink` instead
 - `gallery\data\image\ImageAction::fetchVideoData()`, use `gallery\command\image\FetchVideoLinkData` instead
+- `gallery\data\image\ImageAction::validateProcessImages()`
 - `gallery\data\image\ImageAction::processImages()`
 - `gallery\data\image\ImageAction::rotateImageByOrientation()`
+- `gallery\data\image\ImageAction::validateGenerateThumbnails()`, use `gallery\command\image\RegenerateImageThumbnails` instead
 - `gallery\data\image\ImageAction::generateThumbnails()`, use `gallery\command\image\RegenerateImageThumbnails` instead
 - `gallery\data\image\ImageAction::generateThumbnail()`
+- `gallery\data\image\ImageAction::validateRotateImage()`, use `gallery\command\image\RotateImage` or the RPC endpoint `wcf\system\endpoint\controller\gallery\images\RotateImage` instead
 - `gallery\data\image\ImageAction::rotateImage()`, use `gallery\command\image\RotateImage` or the RPC endpoint `wcf\system\endpoint\controller\gallery\images\RotateImage` instead
 - `gallery\data\image\ImageAction::addWatermark()`, use `gallery\command\image\ApplyImageWatermark` instead
+- `gallery\data\image\ImageAction::validateDeletePendingImages()`, use the RPC endpoint `wcf\system\endpoint\controller\gallery\images\DeletePendingImages` instead
 - `gallery\data\image\ImageAction::deletePendingImages()`, use the RPC endpoint `wcf\system\endpoint\controller\gallery\images\DeletePendingImages` instead
 - `gallery\data\image\ImageAction::removeModeratedContent()`
 - `gallery\data\image\ImageAction::updateUserCounters()`
@@ -1011,12 +1043,20 @@ With version 6.3, we have deprecated certain components and removed several othe
 
 - `wcf\data\style\Style::PREVIEW_IMAGE_MAX_HEIGHT`, see [Style Preview Images](php.md#style-preview-images)
 - `wcf\data\style\Style::PREVIEW_IMAGE_MAX_WIDTH`, see [Style Preview Images](php.md#style-preview-images)
+- `gallery\data\image\Image::MEDIUMORIGINALASPECTRATIO_THUMBNAIL_HEIGHT`
+- `gallery\data\image\Image::MEDIUMORIGINALASPECTRATIO_THUMBNAIL_WIDTH`
+- `gallery\data\image\ImageList::PSEUDO_RANDOM_SORT`
+- `gallery\data\image\ImageList::PSEUDO_RANDOM_SORT_PRIME`
 
 #### Options
 
 - `wbb_board_default_days_prune`
 - `wbb_thread_empty_recycle_bin_cycle`, use `message_empty_recycle_bin_cycle` instead, see [Pruning the Trash](php.md#pruning-the-trash)
 - `gallery_image_empty_recycle_bin_cycle`, use `message_empty_recycle_bin_cycle` instead, see [Pruning the Trash](php.md#pruning-the-trash)
+- `gallery_image_list_display_mode`
+- `gallery_images_in_motion_duration`
+- `gallery_message_sidebar_enable_user_videos`
+- `gallery_user_profile_enable_latest_user_videos`
 - `blog_entry_empty_recycle_bin_cycle`, use `message_empty_recycle_bin_cycle` instead, see [Pruning the Trash](php.md#pruning-the-trash)
 - `filebase_file_empty_recycle_bin_cycle`, use `message_empty_recycle_bin_cycle` instead, see [Pruning the Trash](php.md#pruning-the-trash)
 - `calendar_event_empty_recycle_bin_cycle`, use `message_empty_recycle_bin_cycle` instead, see [Pruning the Trash](php.md#pruning-the-trash)
@@ -1031,9 +1071,14 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `com.woltlab.filebase.version` (`com.woltlab.wcf.clipboardItem`), use the bulk interactions of `filebase\system\listView\user\FileVersionListView` instead
 - `com.woltlab.filebase.file` (`com.woltlab.wcf.deletedContent`), use the event `wcf\event\moderation\DeletedContentProvidersCollecting` instead
 - `com.woltlab.filebase.version` (`com.woltlab.wcf.deletedContent`), use the event `wcf\event\moderation\DeletedContentProvidersCollecting` instead
+- `com.woltlab.gallery.image` (`com.woltlab.wcf.deletedContent`), use the event `wcf\event\moderation\DeletedContentProvidersCollecting` instead
+- `com.woltlab.gallery.displayMode` (`com.woltlab.gallery.box.imageList.condition`)
+- `com.woltlab.gallery.activityPointEvent.video` and `com.woltlab.gallery.activityPointEvent.videoLink` (`com.woltlab.wcf.user.activityPointEvent`)
+- `com.woltlab.gallery.videos` (`com.woltlab.wcf.condition.userGroupAssignment`, `com.woltlab.wcf.condition.notice` and `com.woltlab.wcf.condition.userSearch`)
 
 ### JavaScript
 
+- `js/Gallery.js` together with the `Gallery` namespace and all of its classes
 - `WoltLabSuite/Gallery/Ui/Album/AutomaticSorting`
 - `Gallery.Album.InlineEditor`
 - `Gallery.Album.SortableImageList`
