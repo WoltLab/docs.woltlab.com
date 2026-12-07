@@ -6598,7 +6598,7 @@
 <li><code>filebase\data\file\version\review\FileVersionReviewAction</code></li>
 <li><code>filebase\data\file\version\review\FileVersionReviewEditor</code></li>
 <li><code>filebase\data\file\version\review\response\FileVersionReviewResponseAction</code></li>
-<li><code>filebase\data\file\version\review\response\FileVersionReviewResponseBuilder</code></li>
+<li><code>filebase\data\file\version\review\response\FileVersionReviewResponseEditor</code></li>
 <li><code>filebase\data\file\option\FileOptionAction</code>, use <code>filebase\data\file\option\FileOptionBuilder</code> with the commands in <code>filebase\command\file\option</code> instead</li>
 <li><code>filebase\data\file\option\FileOptionEditor</code>, use <code>filebase\data\file\option\FileOptionBuilder</code> instead</li>
 <li><code>filebase\data\license\LicenseAction</code>, use <code>filebase\data\license\LicenseBuilder</code> with the commands in <code>filebase\command\license</code> instead</li>
@@ -6869,6 +6869,7 @@
 <li><code>wcf\system\reaction\ReactionHandler::removeReactions()</code></li>
 <li><code>filebase\data\file\version\review\FileVersionReview::getIpAddressByAuthor()</code></li>
 <li><code>filebase\data\file\version\review\FileVersionReview::getAuthorByIpAddress()</code></li>
+<li><code>filebase\data\file\File::getLanguageLinks()</code>, use <code>filebase\data\file\File::getFileContents()</code> instead</li>
 <li><code>wcf\system\user\notification\event\AbstractUserNotificationEvent::getComments()</code></li>
 <li><code>wcf\system\user\notification\event\AbstractUserNotificationEvent::getCategories()</code></li>
 <li><code>wcf\page\TWsdbPage::canViewRecords()</code></li>
@@ -7043,6 +7044,7 @@
 <li><code>gallery\system\clipboard\action\ImageClipboardAction</code></li>
 <li><code>blog\data\category\BlogCategoryAction</code></li>
 <li><code>filebase\page\AbstractFilePage</code></li>
+<li><code>filebase\page\FileAmpPage</code></li>
 <li><code>filebase\data\category\FilebaseCategoryAction</code></li>
 <li><code>filebase\data\file\ViewableFile</code></li>
 <li><code>filebase\data\file\ViewableFileList</code></li>
@@ -7071,6 +7073,8 @@
 <li><code>wcf\page\ArticleFeedPage</code></li>
 <li><code>wcf\page\NotificationFeedPage</code></li>
 <li><code>wbb\page\BoardFeedPage</code></li>
+<li><code>filebase\page\FileListFeedPage</code></li>
+<li><code>filebase\page\CategoryFileListFeedPage</code></li>
 <li><code>calendar\page\EventAmpPage</code></li>
 <li><code>calendar\page\AbstractEventPage</code></li>
 <li><code>wcf\page\ArticleAmpPage</code></li>
@@ -7092,6 +7096,9 @@
 <li><code>calendar\system\event\listener\PackageEnableUpgradeOverrideFormListener</code></li>
 <li><code>blog\system\event\listener\BlogUserMergeListener</code></li>
 <li><code>blog\system\event\listener\UserActionRenameListener</code></li>
+<li><code>filebase\system\event\listener\FilebaseUserMergeListener</code></li>
+<li><code>filebase\system\event\listener\UserActionRenameListener</code></li>
+<li><code>filebase\system\event\listener\CategoryConditionNoticeAddListener</code></li>
 <li><code>blog\system\event\listener\PackageEnableUpgradeOverrideFormListener</code></li>
 <li><code>wcf\acp\action\UserQuickSearchAction</code></li>
 <li><code>wcf\acp\form\UserAssignToGroupForm</code></li>
@@ -7244,6 +7251,20 @@
 <li><code>filebase\data\file\version\content\FileVersionContentAction::delete()</code></li>
 <li><code>filebase\data\file\version\review\FileVersionReviewAction::markNotificationsAsConfirmed()</code></li>
 <li><code>filebase\data\file\version\review\response\FileVersionReviewResponseAction::markNotificationsAsConfirmed()</code></li>
+<li><code>filebase\data\file\File::getAttachments()</code>, use <code>filebase\data\file\content\FileContent::getAttachments()</code> instead</li>
+<li><code>filebase\data\file\version\FileVersion::setVersionContent()</code></li>
+<li><code>filebase\data\file\version\FileVersion::setCoreFile()</code></li>
+<li><code>filebase\data\file\version\content\FileVersionContentList::readObjects()</code></li>
+<li><code>filebase\data\file\version\content\FileVersionContentList::enableEmbeddedObjectLoading()</code></li>
+<li><code>filebase\data\file\version\review\FileVersionReview::setViewableFile()</code></li>
+<li><code>filebase\data\file\version\review\FileVersionReview::setVersion()</code></li>
+<li><code>filebase\data\file\version\review\response\FileVersionReviewResponse::setAttachments()</code></li>
+<li><code>filebase\data\file\option\FileOption::isVisible()</code> and the methods inherited from <code>wcf\data\option\Option</code>, the class no longer extends <code>wcf\data\option\Option</code></li>
+<li><code>filebase\data\modification\log\FileLogModificationLogList::setFile()</code></li>
+<li><code>filebase\data\modification\log\ViewableFileModificationLog::getUserProfile()</code></li>
+<li><code>filebase\data\modification\log\ViewableFileVersionModificationLog::getUserProfile()</code></li>
+<li><code>filebase\system\attachment\FileAttachmentObjectType::cacheObjects()</code></li>
+<li><code>filebase\system\attachment\VersionAttachmentObjectType::cacheObjects()</code></li>
 <li><code>wcf\data\menu\item\MenuItemAction::validateUpdatePosition()</code></li>
 <li><code>wcf\data\menu\item\MenuItemAction::updatePosition()</code></li>
 <li><code>wbb\data\board\BoardAction::toggleContainer()</code></li>
@@ -7292,6 +7313,13 @@
 <li><code>calendar\system\tagging\TaggableEvent::getTemplateName()</code>, use <code>calendar\system\tagging\TaggableEvent::getListView()</code> instead</li>
 <li><code>calendar\system\box\EventDateListBoxController::getObjectList()</code>, use <code>calendar\system\listView\user\BoxEventDateListView</code> instead</li>
 <li><code>filebase\acp\form\FileOptionAddForm::getFileOptions()</code>, the show order of file options is changed in the grid view of <code>filebase\acp\page\FileOptionListPage</code></li>
+<li><code>filebase\system\moderation\DeletedFileProvider::getObjectList()</code>, use <code>filebase\system\moderation\DeletedFileProvider::getListView()</code> instead</li>
+<li><code>filebase\system\moderation\DeletedFileProvider::getTemplateName()</code>, use <code>filebase\system\moderation\DeletedFileProvider::getListView()</code> instead</li>
+<li><code>filebase\system\moderation\DeletedVersionProvider::getObjectList()</code>, use <code>filebase\system\moderation\DeletedVersionProvider::getListView()</code> instead</li>
+<li><code>filebase\system\moderation\DeletedVersionProvider::getTemplateName()</code>, use <code>filebase\system\moderation\DeletedVersionProvider::getListView()</code> instead</li>
+<li><code>filebase\system\tagging\TaggableFile::getObjectListFor()</code>, use <code>filebase\system\tagging\TaggableFile::getListView()</code> instead</li>
+<li><code>filebase\system\tagging\TaggableFile::getTemplateName()</code>, use <code>filebase\system\tagging\TaggableFile::getListView()</code> instead</li>
+<li><code>filebase\system\box\FileListBoxController::getObjectList()</code>, use <code>filebase\system\listView\user\FileListView</code> instead</li>
 <li><code>wcf\data\package\update\PackageUpdateAction::validateSearchForUpdates()</code></li>
 <li><code>wcf\data\package\update\PackageUpdateAction::searchForUpdates()</code></li>
 <li><code>wcf\data\user\UserAction::validatePrepareRemoveContent()</code></li>
@@ -7530,6 +7558,10 @@
 <li><code>com.woltlab.wbb.post</code> (<code>com.woltlab.wcf.clipboardItem</code>), use the bulk interactions of <code>wbb\system\listView\user\ThreadPostListView</code> instead</li>
 <li><code>com.woltlab.wbb.post</code> (<code>com.woltlab.wcf.deletedContent</code>), use the event <code>wcf\event\moderation\DeletedContentProvidersCollecting</code> instead</li>
 <li><code>com.woltlab.calendar.event</code> (<code>com.woltlab.wcf.deletedContent</code>), use the event <code>wcf\event\moderation\DeletedContentProvidersCollecting</code> instead</li>
+<li><code>com.woltlab.filebase.file</code> (<code>com.woltlab.wcf.clipboardItem</code>), use the bulk interactions of <code>filebase\system\listView\user\FileListView</code> instead</li>
+<li><code>com.woltlab.filebase.version</code> (<code>com.woltlab.wcf.clipboardItem</code>), use the bulk interactions of <code>filebase\system\listView\user\FileVersionListView</code> instead</li>
+<li><code>com.woltlab.filebase.file</code> (<code>com.woltlab.wcf.deletedContent</code>), use the event <code>wcf\event\moderation\DeletedContentProvidersCollecting</code> instead</li>
+<li><code>com.woltlab.filebase.version</code> (<code>com.woltlab.wcf.deletedContent</code>), use the event <code>wcf\event\moderation\DeletedContentProvidersCollecting</code> instead</li>
 </ul>
 <h3 id="javascript_1">JavaScript<a class="headerlink" href="#javascript_1" title="Permanent link">#</a></h3>
 <ul>
