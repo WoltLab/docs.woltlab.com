@@ -6790,6 +6790,7 @@
 <li><code>wbb\data\post\PostEditor</code>, use <code>wbb\data\post\PostBuilder</code> instead</li>
 <li><code>wbb\data\post\PostAction</code>, use <code>wbb\data\post\PostBuilder</code> and commands instead</li>
 <li><code>wbb\system\event\listener\AbstractObjectActionThreadListener</code>, use the commands <code>wbb\command\thread\CreateContentThread</code> and <code>wbb\command\thread\UpdateContentThread</code> in a PSR-14 event listener instead</li>
+<li><code>wbb\system\poll\PostPollHandler</code>, use standalone polls that are embedded through the <code>[poll]</code> BBCode instead</li>
 <li><code>gallery\data\image\ImageAction</code>, use <code>gallery\data\image\ImageBuilder</code> and commands instead</li>
 <li><code>gallery\data\image\ImageEditor</code>, use <code>gallery\data\image\ImageBuilder</code> instead</li>
 <li><code>wcf\data\user\group\application\UserGroupApplicationAction</code>, use <code>wcf\data\user\group\application\UserGroupApplicationBuilder</code> and commands instead</li>
@@ -6929,6 +6930,7 @@
 <li><code>wbb\data\post\Post::getPoll()</code>, use standalone polls that are embedded through the <code>[poll]</code> BBCode instead</li>
 <li><code>wbb\data\post\Post::setPoll()</code>, the poll is loaded on demand by <code>wbb\data\post\Post::getPoll()</code></li>
 <li><code>wbb\data\post\Post::canVote()</code>, use standalone polls that are embedded through the <code>[poll]</code> BBCode instead</li>
+<li><code>wbb\data\thread\Thread::canUsePoll()</code>, use standalone polls that are embedded through the <code>[poll]</code> BBCode instead</li>
 <li><code>wcf\system\package\PackageArchive::getOptionals()</code>, use <code>wcf\system\package\PackageArchive::getSuggestions()</code> instead</li>
 <li><code>wcf\system\package\PackageInstallationDispatcher::promptOptionalPackages()</code></li>
 <li><code>wcf\system\package\PackageInstallationDispatcher::selectOptionalPackages()</code></li>
@@ -7174,6 +7176,9 @@
 <li><code>gallery\system\upload\VideoThumbnailUploadFileValidationStrategy</code>, use <code>gallery\system\file\processor\VideoThumbnailFileProcessor</code> instead</li>
 <li><code>gallery\system\upload\WatermarkUploadFileValidationStrategy</code></li>
 <li><code>wbb\system\event\listener\ArticleActionThreadListener</code>, the article threads are maintained by <code>wbb\system\event\listener\ArticleThreadListener</code> through the PSR-14 article events; changes made through <code>wcf\data\article\ArticleAction</code> are no longer synchronized</li>
+<li><code>wbb\system\event\listener\WBBUserMergeListener</code></li>
+<li><code>wbb\system\event\listener\UserActionRenameListener</code></li>
+<li><code>wbb\system\event\listener\ThreadConditionNoticeAddListener</code></li>
 <li><code>blog\system\event\listener\EntryActionThreadListener</code>, the entry threads are maintained by <code>blog\system\event\listener\EntryThreadListener</code> through the PSR-14 entry events; changes made through <code>blog\data\entry\EntryAction</code> are no longer synchronized</li>
 <li><code>calendar\system\event\listener\EventActionEventThreadListener</code>, the event threads are maintained by <code>calendar\system\event\listener\EventThreadListener</code> through the PSR-14 event events; changes made through <code>calendar\data\event\EventAction</code> are no longer synchronized</li>
 <li><code>calendar\command\event\option\SetOptionI18nValues</code>, use <code>calendar\data\event\option\EventOptionBuilder::setTitle()</code> and <code>calendar\data\event\option\EventOptionBuilder::setDescription()</code> instead; the <code>optionTitle_i18n</code> and <code>optionDescription_i18n</code> parameters of <code>calendar\data\event\option\EventOptionAction</code> are no longer supported</li>
@@ -7486,6 +7491,17 @@
 <li><code>wbb\system\moderation\DeletedPostProvider::getObjectList()</code>, use <code>wbb\system\moderation\DeletedPostProvider::getListView()</code> instead</li>
 <li><code>wbb\system\moderation\DeletedPostProvider::getTemplateName()</code>, use <code>wbb\system\moderation\DeletedPostProvider::getListView()</code> instead</li>
 <li><code>wbb\data\thread\ThreadAction::rebuildArticleThreads()</code>, use <code>wbb\command\thread\RebuildArticleThreads</code> instead</li>
+<li><code>wbb\system\moderation\DeletedThreadProvider::getObjectList()</code>, use <code>wbb\system\moderation\DeletedThreadProvider::getListView()</code> instead</li>
+<li><code>wbb\system\moderation\DeletedThreadProvider::getTemplateName()</code>, use <code>wbb\system\moderation\DeletedThreadProvider::getListView()</code> instead</li>
+<li><code>wbb\system\tagging\TaggableThread::getObjectListFor()</code>, use <code>wbb\system\tagging\TaggableThread::getListView()</code> instead</li>
+<li><code>wbb\system\tagging\TaggableThread::getTemplateName()</code>, use <code>wbb\system\tagging\TaggableThread::getListView()</code> instead</li>
+<li><code>wbb\form\ThreadAddForm::canUsePoll()</code>, use standalone polls that are embedded through the <code>[poll]</code> BBCode instead</li>
+<li><code>wbb\form\ThreadAddForm::validateType()</code> and <code>wbb\form\ThreadAddForm::validateLabelIDs()</code>, the form uses the form builder API</li>
+<li><code>wbb\acp\form\BoardAddForm::validateParentID()</code>, <code>wbb\acp\form\BoardAddForm::getIconData()</code> and <code>wbb\acp\form\BoardAddForm::saveI18nValue()</code>, the form uses the form builder API</li>
+<li><code>wbb\acp\form\ThreadFormAddForm::readThreadFormOptions()</code> and <code>wbb\acp\form\ThreadFormAddForm::validateBoardIDs()</code>, the form uses the form builder API</li>
+<li><code>wbb\data\board\BoardAction::validateCollapsibleContentAction()</code></li>
+<li><code>wbb\data\board\RealtimeBoardNodeList::getBoard()</code></li>
+<li><code>wbb\data\post\ViewablePostList::getMaxPostTime()</code></li>
 <li><code>filebase\data\license\LicenseAction::getI18nSaveTypes()</code>, <code>filebase\data\license\LicenseAction::getLanguageCategory()</code> and <code>filebase\data\license\LicenseAction::getPackageID()</code>, the class no longer uses <code>wcf\data\TI18nDatabaseObjectAction</code>; use <code>filebase\data\license\LicenseBuilder::setText()</code> instead, the <code>licenseText_i18n</code> parameter of <code>filebase\data\license\LicenseAction</code> is no longer supported</li>
 <li><code>wcf\data\style\StyleAction::getStyleChooser()</code> and <code>wcf\data\style\StyleAction::validateGetStyleChooser()</code>, the style changer is a dropdown that is rendered with the page</li>
 <li><code>wcf\data\style\StyleAction::updateStylePreviewImage()</code>, see <a href="../php/#style-preview-images">Style Preview Images</a></li>
@@ -7578,6 +7594,7 @@
 <li><code>gallery\data\image\Image::MEDIUMORIGINALASPECTRATIO_THUMBNAIL_WIDTH</code></li>
 <li><code>gallery\data\image\ImageList::PSEUDO_RANDOM_SORT</code></li>
 <li><code>gallery\data\image\ImageList::PSEUDO_RANDOM_SORT_PRIME</code></li>
+<li><code>wbb\data\thread\Thread::TYPE_ANNOUNCEMENT</code></li>
 </ul>
 <h4 id="options_1">Options<a class="headerlink" href="#options_1" title="Permanent link">#</a></h4>
 <ul>
@@ -7597,6 +7614,8 @@
 <li><code>com.woltlab.wbb.thread</code> (<code>com.woltlab.wcf.clipboardItem</code>), use the bulk interactions of <code>wbb\system\listView\user\ThreadListView</code> instead</li>
 <li><code>com.woltlab.wbb.post</code> (<code>com.woltlab.wcf.clipboardItem</code>), use the bulk interactions of <code>wbb\system\listView\user\ThreadPostListView</code> instead</li>
 <li><code>com.woltlab.wbb.post</code> (<code>com.woltlab.wcf.deletedContent</code>), use the event <code>wcf\event\moderation\DeletedContentProvidersCollecting</code> instead</li>
+<li><code>com.woltlab.wbb.thread</code> (<code>com.woltlab.wcf.deletedContent</code>), use the event <code>wcf\event\moderation\DeletedContentProvidersCollecting</code> instead</li>
+<li><code>com.woltlab.wbb.acpBoard</code> (<code>com.woltlab.wcf.collapsibleContent</code>)</li>
 <li><code>com.woltlab.calendar.event</code> (<code>com.woltlab.wcf.deletedContent</code>), use the event <code>wcf\event\moderation\DeletedContentProvidersCollecting</code> instead</li>
 <li><code>com.woltlab.filebase.file</code> (<code>com.woltlab.wcf.clipboardItem</code>), use the bulk interactions of <code>filebase\system\listView\user\FileListView</code> instead</li>
 <li><code>com.woltlab.filebase.version</code> (<code>com.woltlab.wcf.clipboardItem</code>), use the bulk interactions of <code>filebase\system\listView\user\FileVersionListView</code> instead</li>
