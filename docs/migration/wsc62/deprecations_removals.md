@@ -172,6 +172,8 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\data\conversation\label\ConversationLabelEditor`
 - `wcf\data\conversation\ConversationAction`
 - `wcf\data\conversation\ConversationEditor`
+- `wcf\data\conversation\message\ConversationMessageAction`, use `wcf\data\conversation\message\ConversationMessageBuilder` and commands instead
+- `wcf\data\conversation\message\ConversationMessageEditor`, use `wcf\data\conversation\message\ConversationMessageBuilder` instead
 - `wcf\data\user\trophy\UserTrophyAction`
 - `wcf\data\user\trophy\UserTrophyEditor`
 - `wcf\acp\page\MediaPage`, only kept to resolve existing links, use `wcf\data\media\Media::getLink()` or `wcf\data\media\Media::getThumbnailLink()` instead
@@ -647,6 +649,8 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wbb\system\event\listener\ArticleActionThreadListener`, the article threads are maintained by `wbb\system\event\listener\ArticleThreadListener` through the PSR-14 article events; changes made through `wcf\data\article\ArticleAction` are no longer synchronized
 - `wbb\system\event\listener\WBBUserMergeListener`
 - `wbb\system\event\listener\UserActionRenameListener`
+- `wcf\system\event\listener\ConversationUserMergeListener`
+- `wcf\system\event\listener\ConversationUserActionRenameListener`
 - `wbb\system\event\listener\ThreadConditionNoticeAddListener`
 - `blog\system\event\listener\EntryActionThreadListener`, the entry threads are maintained by `blog\system\event\listener\EntryThreadListener` through the PSR-14 entry events; changes made through `blog\data\entry\EntryAction` are no longer synchronized
 - `calendar\system\event\listener\EventActionEventThreadListener`, the event threads are maintained by `calendar\system\event\listener\EventThreadListener` through the PSR-14 event events; changes made through `calendar\data\event\EventAction` are no longer synchronized
@@ -951,6 +955,21 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wbb\data\post\PostAction::validateThreadFormValues()`
 - `wbb\data\post\PostAction::updateThreadFormValues()`
 - `wbb\data\post\PostAction::messageIsProbablySpam()`
+- `wcf\data\conversation\message\ConversationMessageAction::validateQuickReply()`, use `wcf\action\ConversationQuickReplyAction` instead
+- `wcf\data\conversation\message\ConversationMessageAction::quickReply()`, use `wcf\action\ConversationQuickReplyAction` instead
+- `wcf\data\conversation\message\ConversationMessageAction::validateMessage()`
+- `wcf\data\conversation\message\ConversationMessageAction::validateContainer()`
+- `wcf\data\conversation\message\ConversationMessageAction::getMessageList()`
+- `wcf\data\conversation\message\ConversationMessageAction::getPageNo()`
+- `wcf\data\conversation\message\ConversationMessageAction::getRedirectUrl()`
+- `wcf\data\conversation\message\ConversationMessageAction::getAttachmentHandler()`
+- `wcf\data\conversation\message\ConversationMessageAction::getHtmlInputProcessor()`
+- `wcf\data\conversation\message\ConversationMessageAction::validateBeginEdit()`, use `wcf\action\ConversationMessageEditAction` instead
+- `wcf\data\conversation\message\ConversationMessageAction::beginEdit()`, use `wcf\action\ConversationMessageEditAction` instead
+- `wcf\data\conversation\message\ConversationMessageAction::validateSave()`, use `wcf\action\ConversationMessageEditAction` instead
+- `wcf\data\conversation\message\ConversationMessageAction::save()`, use `wcf\action\ConversationMessageEditAction` instead
+- `wcf\data\conversation\message\ConversationMessageAction::messageIsProbablySpam()`
+- `wcf\data\conversation\message\ConversationMessageCollection::loadEmbeddedObjects()`, use `wcf\data\conversation\message\ConversationMessage::loadEmbeddedObjects()` instead
 - `wbb\data\thread\ThreadAction::validateGetNewPosts()`, use the RPC endpoint `wcf\system\endpoint\controller\forum\threads\GetNewPosts` instead
 - `wbb\data\thread\ThreadAction::getNewPosts()`, use the RPC endpoint `wcf\system\endpoint\controller\forum\threads\GetNewPosts` instead
 - `wbb\data\thread\ViewableThread::getLastPostTime()`
@@ -1280,6 +1299,8 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `WoltLabSuite/Forum/Ui/Thread/LastPageHandler`, use `WoltLabSuite/Forum/Component/Thread/NewPosts` instead
 - `WoltLabSuite/Forum/Ui/Thread/Modification/Log/Hide`, use `WoltLabSuite/Forum/Component/Thread/Modification/Log/Hide` instead
 - `WoltLabSuite/Forum/Ui/Thread/Reply`, use `WoltLabSuite/Forum/Component/Thread/QuickReply` instead
+- `WoltLabSuite/Core/Conversation/Ui/Message/InlineEditor`, use the interactions of `wcf\system\listView\user\ConversationMessageListView` instead
+- `WoltLabSuite/Core/Conversation/Ui/Message/Reply`, use `WoltLabSuite/Core/Conversation/Component/QuickReply` instead
 - `WCF.System.Dependency.Manager`, use `WoltLabSuite/Core/Event/Handler` instead
 - `WCF.Upload.Parallel`, use `WoltLabSuite/Core/Upload` instead
 - `WCF.Language.Chooser`, use `WoltLabSuite/Core/Language/Chooser` instead
