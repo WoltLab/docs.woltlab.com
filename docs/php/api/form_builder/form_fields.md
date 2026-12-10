@@ -384,7 +384,7 @@ NumericRangeFormField::create('example')
 
 `RadioButtonFormField` is a form fields that allows the selection of a single option out of a predefined list of available options using radiobuttons.
 The class implements `IAttributeFormField`, `ICssClassFormField`, `IImmutableFormField`, and `ISelectionFormField`.
-By default, the radio buttons are shown next to each other via the CSS class `floated`, which can be removed via `removeClass('floated')` to show each radio button on its own line.
+By default, each radio button is shown on its own line; add the CSS class `floated` via `addClass('floated')` to show the radio buttons next to each other.
 
 Example:
 

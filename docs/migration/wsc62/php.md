@@ -1287,8 +1287,6 @@ For groups, only `aria-describedby` is returned, because the other attributes ar
 
 ### Changed Defaults
 
-- `RadioButtonFormField` has the CSS class `floated` by default, which shows the options next to each other.
-  Call `removeClass('floated')` to show each option on its own line.
 - The default number of rows of `MultilineTextFormField` has been reduced from `10` to `5`.
 - `FormContainer` uses the CSS class `formSection` instead of `section`.
 - `RatingFormField` is rendered as native radio buttons and uses the data handler module `WoltLabSuite/Core/Form/Builder/Field/RadioButton`.
