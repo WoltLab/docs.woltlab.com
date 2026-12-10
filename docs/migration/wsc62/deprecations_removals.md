@@ -279,6 +279,11 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\data\user\profile\menu\item\UserProfileMenuItemEditor`, use `wcf\data\user\profile\menu\item\UserProfileMenuItemBuilder` instead
 - `wcf\data\user\notification\UserNotificationAction`, use `wcf\data\user\notification\UserNotificationBuilder`, the commands and the RPC endpoints instead
 - `wcf\data\user\notification\UserNotificationEditor`, use `wcf\data\user\notification\UserNotificationBuilder` instead
+- `wcf\system\message\QuickReplyManager`, use `wcf\system\form\builder\Psr15BuilderForm` and `WoltLabSuite/Core/Component/FormBuilder/Inline` instead, see [Forum](forum.md#editing-posts-and-the-quick-reply)
+- `wcf\data\IMessageQuickReplyAction`, use `wcf\system\form\builder\Psr15BuilderForm` and `WoltLabSuite/Core/Component/FormBuilder/Inline` instead, see [Forum](forum.md#editing-posts-and-the-quick-reply)
+- `wcf\data\IAttachmentMessageQuickReplyAction`, use `wcf\system\form\builder\Psr15BuilderForm` and `WoltLabSuite/Core/Component/FormBuilder/Inline` instead, see [Forum](forum.md#editing-posts-and-the-quick-reply)
+- `wcf\data\IMessageQuickReplyParametersAction`, use `wcf\system\form\builder\Psr15BuilderForm` and `WoltLabSuite/Core/Component/FormBuilder/Inline` instead, see [Forum](forum.md#editing-posts-and-the-quick-reply)
+- `wcf\data\TMessageQuickReplyGuestDialogAction`, use `wcf\system\form\builder\Psr15BuilderForm` and `WoltLabSuite/Core/Component/FormBuilder/Inline` instead, see [Forum](forum.md#editing-posts-and-the-quick-reply)
 
 #### Methods
 
@@ -475,6 +480,7 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `WoltLabSuite/Forum/Ui/Board/MarkAsRead`, use `WoltLabSuite/Forum/Component/Board/MarkAsRead` instead
 - `WoltLabSuite/Core/Controller/Style/Changer::showDialog()`, the style changer is a dropdown that is opened through its toggle button
 - `WoltLabSuite/Core/Ui/Acl/Simple`
+- `WoltLabSuite/Core/Ui/Message/Reply`, use `WoltLabSuite/Core/Component/FormBuilder/Inline` instead, see [Forum](forum.md#editing-posts-and-the-quick-reply)
 
 ### Templates
 
