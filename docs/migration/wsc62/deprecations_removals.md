@@ -284,6 +284,14 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\data\IAttachmentMessageQuickReplyAction`, use `wcf\system\form\builder\Psr15BuilderForm` and `WoltLabSuite/Core/Component/FormBuilder/Inline` instead, see [Forum](forum.md#editing-posts-and-the-quick-reply)
 - `wcf\data\IMessageQuickReplyParametersAction`, use `wcf\system\form\builder\Psr15BuilderForm` and `WoltLabSuite/Core/Component/FormBuilder/Inline` instead, see [Forum](forum.md#editing-posts-and-the-quick-reply)
 - `wcf\data\TMessageQuickReplyGuestDialogAction`, use `wcf\system\form\builder\Psr15BuilderForm` and `WoltLabSuite/Core/Component/FormBuilder/Inline` instead, see [Forum](forum.md#editing-posts-and-the-quick-reply)
+- `wcf\data\infraction\warning\InfractionWarningAction`, use `wcf\data\infraction\warning\InfractionWarningBuilder` with the commands in `wcf\command\infraction\warning` instead
+- `wcf\data\infraction\warning\InfractionWarningEditor`, use `wcf\data\infraction\warning\InfractionWarningBuilder` instead
+- `wcf\data\infraction\suspension\InfractionSuspensionAction`, use `wcf\data\infraction\suspension\InfractionSuspensionBuilder` with the commands in `wcf\command\infraction\suspension` instead
+- `wcf\data\infraction\suspension\InfractionSuspensionEditor`, use `wcf\data\infraction\suspension\InfractionSuspensionBuilder` instead
+- `wcf\data\user\infraction\warning\UserInfractionWarningAction`, use `wcf\data\user\infraction\warning\UserInfractionWarningBuilder` with the commands in `wcf\command\user\infraction\warning` instead
+- `wcf\data\user\infraction\warning\UserInfractionWarningEditor`, use `wcf\data\user\infraction\warning\UserInfractionWarningBuilder` instead
+- `wcf\data\user\infraction\suspension\UserInfractionSuspensionAction`, use `wcf\data\user\infraction\suspension\UserInfractionSuspensionBuilder` with the commands in `wcf\command\user\infraction\suspension` instead
+- `wcf\data\user\infraction\suspension\UserInfractionSuspensionEditor`, use `wcf\data\user\infraction\suspension\UserInfractionSuspensionBuilder` instead
 
 #### Methods
 
@@ -409,6 +417,7 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\system\package\PackageInstallationDispatcher::promptOptionalPackages()`
 - `wcf\system\package\PackageInstallationDispatcher::selectOptionalPackages()`
 - `wcf\system\package\PackageInstallationNodeBuilder::buildOptionalNodes()`
+- `wcf\acp\form\WarningAddForm::getExpiresDataProcessor()`
 
 #### Properties
 
@@ -673,6 +682,10 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\action\UserGroupApplicationRevokeAction`, use the `DELETE /core/users/groups/applications/{id}` RPC endpoint instead
 - `wcf\action\UserGroupLeaveAction`, use the `POST /core/users/groups/{id}/leave` RPC endpoint instead
 - `wcf\action\UserGroupManageKickMemberAction`, use the `DELETE /core/users/groups/{id}/members/{userID}` RPC endpoint instead
+- `wcf\data\infraction\warning\I18nInfractionWarningList`, use `wcf\data\infraction\warning\L10nInfractionWarningList` instead
+- `wcf\data\infraction\suspension\I18nInfractionSuspensionList`, use `wcf\data\infraction\suspension\L10nInfractionSuspensionList` instead
+- `wcf\data\user\infraction\warning\I18nUserInfractionWarningList`, use `wcf\data\user\infraction\warning\UserInfractionWarningList` instead
+- `wcf\data\user\infraction\warning\ViewableUserInfractionWarningList`
 
 #### Methods
 
@@ -1001,6 +1014,8 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\data\style\StyleAction::updateStylePreviewImage()`, see [Style Preview Images](php.md#style-preview-images)
 - `wcf\data\style\Style::getPreviewImage()`, see [Style Preview Images](php.md#style-preview-images)
 - `wcf\data\style\Style::getPreviewImage2x()`, see [Style Preview Images](php.md#style-preview-images)
+- `wcf\data\infraction\warning\InfractionWarningAction::getI18nSaveTypes()`, `wcf\data\infraction\warning\InfractionWarningAction::getLanguageCategory()` and `wcf\data\infraction\warning\InfractionWarningAction::getPackageID()`, the class no longer uses `wcf\data\TI18nDatabaseObjectAction`; use `wcf\data\infraction\warning\InfractionWarningBuilder::setTitle()` and `wcf\data\infraction\warning\InfractionWarningBuilder::setReason()` instead
+- `wcf\data\infraction\suspension\InfractionSuspensionAction::getI18nSaveTypes()`, `wcf\data\infraction\suspension\InfractionSuspensionAction::getLanguageCategory()` and `wcf\data\infraction\suspension\InfractionSuspensionAction::getPackageID()`, the class no longer uses `wcf\data\TI18nDatabaseObjectAction`; use `wcf\data\infraction\suspension\InfractionSuspensionBuilder::setTitle()` instead
 
 #### Properties
 
@@ -1079,6 +1094,11 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wbb\page\UserPostListPage::$userID`, use `wbb\page\UserPostListPage::$user` instead
 - `wcf\data\style\Style::$image`, see [Style Preview Images](php.md#style-preview-images)
 - `wcf\data\style\Style::$image2x`, see [Style Preview Images](php.md#style-preview-images)
+- `wcf\data\infraction\warning\InfractionWarning::$title`, use `wcf\data\infraction\warning\InfractionWarning::getTitle()` or `wcf\data\infraction\warning\InfractionWarning::getL10nValues()` instead
+- `wcf\data\infraction\warning\InfractionWarning::$reason`, use `wcf\data\infraction\warning\InfractionWarning::getReason()` or `wcf\data\infraction\warning\InfractionWarning::getL10nValues()` instead
+- `wcf\data\infraction\suspension\InfractionSuspension::$title`, use `wcf\data\infraction\suspension\InfractionSuspension::getTitle()` or `wcf\data\infraction\suspension\InfractionSuspension::getL10nValues()` instead
+- `wcf\acp\form\WarningAddForm::$objectActionClass`
+- `wcf\acp\form\SuspensionAddForm::$objectActionClass`
 
 #### Constants
 
