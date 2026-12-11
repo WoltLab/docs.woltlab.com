@@ -6817,6 +6817,14 @@
 <li><code>wcf\data\IAttachmentMessageQuickReplyAction</code>, use <code>wcf\system\form\builder\Psr15BuilderForm</code> and <code>WoltLabSuite/Core/Component/FormBuilder/Inline</code> instead, see <a href="../forum/#editing-posts-and-the-quick-reply">Forum</a></li>
 <li><code>wcf\data\IMessageQuickReplyParametersAction</code>, use <code>wcf\system\form\builder\Psr15BuilderForm</code> and <code>WoltLabSuite/Core/Component/FormBuilder/Inline</code> instead, see <a href="../forum/#editing-posts-and-the-quick-reply">Forum</a></li>
 <li><code>wcf\data\TMessageQuickReplyGuestDialogAction</code>, use <code>wcf\system\form\builder\Psr15BuilderForm</code> and <code>WoltLabSuite/Core/Component/FormBuilder/Inline</code> instead, see <a href="../forum/#editing-posts-and-the-quick-reply">Forum</a></li>
+<li><code>wcf\data\infraction\warning\InfractionWarningAction</code>, use <code>wcf\data\infraction\warning\InfractionWarningBuilder</code> with the commands in <code>wcf\command\infraction\warning</code> instead</li>
+<li><code>wcf\data\infraction\warning\InfractionWarningEditor</code>, use <code>wcf\data\infraction\warning\InfractionWarningBuilder</code> instead</li>
+<li><code>wcf\data\infraction\suspension\InfractionSuspensionAction</code>, use <code>wcf\data\infraction\suspension\InfractionSuspensionBuilder</code> with the commands in <code>wcf\command\infraction\suspension</code> instead</li>
+<li><code>wcf\data\infraction\suspension\InfractionSuspensionEditor</code>, use <code>wcf\data\infraction\suspension\InfractionSuspensionBuilder</code> instead</li>
+<li><code>wcf\data\user\infraction\warning\UserInfractionWarningAction</code>, use <code>wcf\data\user\infraction\warning\UserInfractionWarningBuilder</code> with the commands in <code>wcf\command\user\infraction\warning</code> instead</li>
+<li><code>wcf\data\user\infraction\warning\UserInfractionWarningEditor</code>, use <code>wcf\data\user\infraction\warning\UserInfractionWarningBuilder</code> instead</li>
+<li><code>wcf\data\user\infraction\suspension\UserInfractionSuspensionAction</code>, use <code>wcf\data\user\infraction\suspension\UserInfractionSuspensionBuilder</code> with the commands in <code>wcf\command\user\infraction\suspension</code> instead</li>
+<li><code>wcf\data\user\infraction\suspension\UserInfractionSuspensionEditor</code>, use <code>wcf\data\user\infraction\suspension\UserInfractionSuspensionBuilder</code> instead</li>
 </ul>
 <h4 id="methods">Methods<a class="headerlink" href="#methods" title="Permanent link">#</a></h4>
 <ul>
@@ -6942,6 +6950,7 @@
 <li><code>wcf\system\package\PackageInstallationDispatcher::promptOptionalPackages()</code></li>
 <li><code>wcf\system\package\PackageInstallationDispatcher::selectOptionalPackages()</code></li>
 <li><code>wcf\system\package\PackageInstallationNodeBuilder::buildOptionalNodes()</code></li>
+<li><code>wcf\acp\form\WarningAddForm::getExpiresDataProcessor()</code></li>
 </ul>
 <h4 id="properties">Properties<a class="headerlink" href="#properties" title="Permanent link">#</a></h4>
 <ul>
@@ -7204,6 +7213,10 @@
 <li><code>wcf\action\UserGroupApplicationRevokeAction</code>, use the <code>DELETE /core/users/groups/applications/{id}</code> RPC endpoint instead</li>
 <li><code>wcf\action\UserGroupLeaveAction</code>, use the <code>POST /core/users/groups/{id}/leave</code> RPC endpoint instead</li>
 <li><code>wcf\action\UserGroupManageKickMemberAction</code>, use the <code>DELETE /core/users/groups/{id}/members/{userID}</code> RPC endpoint instead</li>
+<li><code>wcf\data\infraction\warning\I18nInfractionWarningList</code>, use <code>wcf\data\infraction\warning\L10nInfractionWarningList</code> instead</li>
+<li><code>wcf\data\infraction\suspension\I18nInfractionSuspensionList</code>, use <code>wcf\data\infraction\suspension\L10nInfractionSuspensionList</code> instead</li>
+<li><code>wcf\data\user\infraction\warning\I18nUserInfractionWarningList</code>, use <code>wcf\data\user\infraction\warning\UserInfractionWarningList</code> instead</li>
+<li><code>wcf\data\user\infraction\warning\ViewableUserInfractionWarningList</code></li>
 </ul>
 <h4 id="methods_1">Methods<a class="headerlink" href="#methods_1" title="Permanent link">#</a></h4>
 <ul>
@@ -7532,6 +7545,8 @@
 <li><code>wcf\data\style\StyleAction::updateStylePreviewImage()</code>, see <a href="../php/#style-preview-images">Style Preview Images</a></li>
 <li><code>wcf\data\style\Style::getPreviewImage()</code>, see <a href="../php/#style-preview-images">Style Preview Images</a></li>
 <li><code>wcf\data\style\Style::getPreviewImage2x()</code>, see <a href="../php/#style-preview-images">Style Preview Images</a></li>
+<li><code>wcf\data\infraction\warning\InfractionWarningAction::getI18nSaveTypes()</code>, <code>wcf\data\infraction\warning\InfractionWarningAction::getLanguageCategory()</code> and <code>wcf\data\infraction\warning\InfractionWarningAction::getPackageID()</code>, the class no longer uses <code>wcf\data\TI18nDatabaseObjectAction</code>; use <code>wcf\data\infraction\warning\InfractionWarningBuilder::setTitle()</code> and <code>wcf\data\infraction\warning\InfractionWarningBuilder::setReason()</code> instead</li>
+<li><code>wcf\data\infraction\suspension\InfractionSuspensionAction::getI18nSaveTypes()</code>, <code>wcf\data\infraction\suspension\InfractionSuspensionAction::getLanguageCategory()</code> and <code>wcf\data\infraction\suspension\InfractionSuspensionAction::getPackageID()</code>, the class no longer uses <code>wcf\data\TI18nDatabaseObjectAction</code>; use <code>wcf\data\infraction\suspension\InfractionSuspensionBuilder::setTitle()</code> instead</li>
 </ul>
 <h4 id="properties_1">Properties<a class="headerlink" href="#properties_1" title="Permanent link">#</a></h4>
 <ul>
@@ -7610,6 +7625,11 @@
 <li><code>wbb\page\UserPostListPage::$userID</code>, use <code>wbb\page\UserPostListPage::$user</code> instead</li>
 <li><code>wcf\data\style\Style::$image</code>, see <a href="../php/#style-preview-images">Style Preview Images</a></li>
 <li><code>wcf\data\style\Style::$image2x</code>, see <a href="../php/#style-preview-images">Style Preview Images</a></li>
+<li><code>wcf\data\infraction\warning\InfractionWarning::$title</code>, use <code>wcf\data\infraction\warning\InfractionWarning::getTitle()</code> or <code>wcf\data\infraction\warning\InfractionWarning::getL10nValues()</code> instead</li>
+<li><code>wcf\data\infraction\warning\InfractionWarning::$reason</code>, use <code>wcf\data\infraction\warning\InfractionWarning::getReason()</code> or <code>wcf\data\infraction\warning\InfractionWarning::getL10nValues()</code> instead</li>
+<li><code>wcf\data\infraction\suspension\InfractionSuspension::$title</code>, use <code>wcf\data\infraction\suspension\InfractionSuspension::getTitle()</code> or <code>wcf\data\infraction\suspension\InfractionSuspension::getL10nValues()</code> instead</li>
+<li><code>wcf\acp\form\WarningAddForm::$objectActionClass</code></li>
+<li><code>wcf\acp\form\SuspensionAddForm::$objectActionClass</code></li>
 </ul>
 <h4 id="constants_1">Constants<a class="headerlink" href="#constants_1" title="Permanent link">#</a></h4>
 <ul>
@@ -7917,7 +7937,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    2026-12-10
+    2026-12-11
   </span>
 
     
