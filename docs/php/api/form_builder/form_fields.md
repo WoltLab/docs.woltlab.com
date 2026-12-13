@@ -760,6 +760,27 @@ $this->form->getDataHandler()->addProcessor(
 );
 ```
 
+#### Uploader Token
+
+Starting with WoltLab Suite 6.3, the field handles the [uploader token](../file_uploads.md#uploader-token) if the file processor uses it.
+The token is submitted with the form in a hidden input and survives failed validations, so the files that were uploaded before remain available.
+
+The field releases its files when the form data is collected through `IFormDocument::getData()`, which is expected to happen only to save the form.
+Multiple files are released even if the dependencies of the field are not met, because their IDs are part of the form data in any case.
+A single file is only released if the dependencies of the field are met, just like it is only then added to the `data` sub-array.
+
+The form must only bind the files that the field hands over.
+A save callback of another field that reads `getSaveValue()` of a file field hidden by its dependencies binds a file that has not been released, which is deleted by the [daily clean up](../file_uploads.md#pruning-pending-files) 7 days after its upload.
+Check the condition of the dependency in the callback as well:
+
+```php
+// The field `file` is only shown if the field `source` has the value `upload`.
+$fileID = null;
+if ($document->getFormField('source')?->getValue() === 'upload') {
+    $fileID = $document->getFormField('file')?->getSaveValue();
+}
+```
+
 #### Additional Buttons
 
 Additional buttons can be added with `addActionButton(string $actionName, string $title, string $template, string $application = 'wcf', ?IFontAwesomeIcon $icon = null)`.

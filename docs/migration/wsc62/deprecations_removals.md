@@ -1016,6 +1016,7 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\data\style\Style::getPreviewImage2x()`, see [Style Preview Images](php.md#style-preview-images)
 - `wcf\data\infraction\warning\InfractionWarningAction::getI18nSaveTypes()`, `wcf\data\infraction\warning\InfractionWarningAction::getLanguageCategory()` and `wcf\data\infraction\warning\InfractionWarningAction::getPackageID()`, the class no longer uses `wcf\data\TI18nDatabaseObjectAction`; use `wcf\data\infraction\warning\InfractionWarningBuilder::setTitle()` and `wcf\data\infraction\warning\InfractionWarningBuilder::setReason()` instead
 - `wcf\data\infraction\suspension\InfractionSuspensionAction::getI18nSaveTypes()`, `wcf\data\infraction\suspension\InfractionSuspensionAction::getLanguageCategory()` and `wcf\data\infraction\suspension\InfractionSuspensionAction::getPackageID()`, the class no longer uses `wcf\data\TI18nDatabaseObjectAction`; use `wcf\data\infraction\suspension\InfractionSuspensionBuilder::setTitle()` instead
+- `wcf\system\file\processor\ContactFormFileProcessor::releaseFiles()`, use `wcf\system\file\processor\UploaderToken::release()` instead, see [Ownership of Pending Uploads](php.md#ownership-of-pending-uploads)
 
 #### Properties
 

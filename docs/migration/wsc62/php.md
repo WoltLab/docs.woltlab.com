@@ -1547,6 +1547,107 @@ References to the deleted thumbnails must tolerate this, e.g. through a foreign 
 
 Callers that only strip metadata or convert the format pass the new parameter `visuallyIdentical: true` to keep the derived files, as `FileProcessor::stripExif()` and `ReplaceWithWebpVariant` do.
 
+## Ownership of Pending Uploads
+
+The ownership of files that are uploaded but not yet bound to their object is tracked through the [uploader token](../../php/api/file_uploads.md#uploader-token).
+File processors opt in through `IFileProcessor::usesUploaderToken()`, processors that do not opt in keep the [behaviour of WoltLab Suite 6.2](../../php/api/file_uploads.md#legacy-behaviour).
+
+### Migrating a File Processor
+
+1. Return `true` from `usesUploaderToken()`.
+2. Remove the session variables that grant the uploader access to a file, the token replaces them.
+3. Return `false` from `canDelete()` and `canDownload()` for files that are not bound to an object, instead of `true` or the result of a session check.
+4. Call `UploaderToken::release()` wherever a file is bound outside `FileProcessorFormField`: in `adopt()` and in custom save logic, commands or RPC endpoints.
+   Files that are not released are deleted 7 days after their upload, see [Pruning Pending Files](../../php/api/file_uploads.md#pruning-pending-files).
+5. Hand a file that `adopt()` replaces over to the uploader with `UploaderToken::store()`, unless the server deletes it.
+
+Forms that use `FileProcessorFormField` need no changes, unless they bind a file of a field that is hidden by its dependencies, see [`FileProcessorFormField`](../../php/api/form_builder/form_fields.md#uploader-token).
+
+```php
+// Previously
+#[\Override]
+public function adopt(File $file, array $context): void
+{
+    $example = $this->getExampleByContext($context);
+    if ($example === null) {
+        WCF::getSession()->register(\sprintf(self::SESSION_VARIABLE, $file->fileID), \TIME_NOW);
+        WCF::getSession()->update();
+
+        return;
+    }
+
+    new SetExampleCoverPhoto($example, $file)();
+
+    if ($example->coverPhotoFileID !== null) {
+        WCF::getSession()->register(\sprintf(self::SESSION_VARIABLE, $example->coverPhotoFileID), \TIME_NOW);
+        WCF::getSession()->update();
+    }
+}
+
+#[\Override]
+public function canDelete(File $file): bool
+{
+    $example = $this->getExampleByFile($file);
+    if ($example === null) {
+        return WCF::getSession()->getVar(\sprintf(self::SESSION_VARIABLE, $file->fileID)) !== null;
+    }
+
+    return $example->canEdit();
+}
+
+// Since 6.3
+#[\Override]
+public function adopt(File $file, array $context): void
+{
+    $example = $this->getExampleByContext($context);
+    if ($example === null) {
+        // The file is bound when the form is saved.
+        return;
+    }
+
+    new SetExampleCoverPhoto($example, $file)();
+
+    UploaderToken::release([$file->fileID]);
+
+    $uploaderToken = UploaderToken::fromContext($context);
+    if ($uploaderToken !== null && $example->coverPhotoFileID !== null) {
+        $previousFile = new File($example->coverPhotoFileID);
+        if ($previousFile->fileID !== 0) {
+            UploaderToken::store($previousFile, $uploaderToken);
+        }
+    }
+}
+
+#[\Override]
+public function canDelete(File $file): bool
+{
+    $example = $this->getExampleByFile($file);
+    if ($example === null) {
+        return false;
+    }
+
+    return $example->canEdit();
+}
+
+#[\Override]
+public function usesUploaderToken(): bool
+{
+    return true;
+}
+```
+
+`canDownload()` changes the same way as `canDelete()`, and the session variables are no longer unregistered in `delete()`.
+
+### File Processors of WoltLab Suite Core
+
+The file processors of WoltLab Suite Core that accept uploads use the uploader token: attachments, media, avatars, cover photos, trophy images, rank images, reaction type icons and contact form attachments.
+This affects code that uses these processors:
+
+- Scripts that change the context of a `<woltlab-core-file-upload>` element must keep the token, an upload without it is rejected, see [Keeping the Uploader Token](../../php/api/file_uploads.md#keeping-the-uploader-token).
+  Elements rendered through `FileProcessor::getHtmlElement()` receive the token automatically.
+- Calls of `deleteFile()` for a pending file must pass the token, see [Deleting a File](../../php/api/file_uploads.md#deleting-a-file).
+- Avatars, cover photos and contact form attachments no longer grant the uploader access to a pending file through the session, and the temporary attachments of guests can no longer be deleted by anyone but their uploader.
+
 ## Style Preview Images
 
 Styles no longer have a preview image, the style changer in the page footer is a dropdown that lists the names of the available styles.
