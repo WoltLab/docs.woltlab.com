@@ -936,6 +936,89 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#uploader-token" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Uploader Token
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Uploader Token">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#opting-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Opting In
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#contract-of-the-file-processor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contract of the File Processor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#files-bound-when-the-form-is-saved" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files Bound When the Form Is Saved
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#files-bound-in-adopt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files Bound in adopt()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pruning-pending-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pruning Pending Files
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#legacy-behaviour" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Legacy Behaviour
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#registering-the-file-processor" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6212,6 +6295,89 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#uploader-token" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Uploader Token
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Uploader Token">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#opting-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Opting In
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#contract-of-the-file-processor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contract of the File Processor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#files-bound-when-the-form-is-saved" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files Bound When the Form Is Saved
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#files-bound-in-adopt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files Bound in adopt()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pruning-pending-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pruning Pending Files
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#legacy-behaviour" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Legacy Behaviour
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#registering-the-file-processor" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6377,6 +6543,223 @@ This is meant to allow you to track the thumbnail id in the database.</p>
 <p>File downloads are handled through the <code>FileDownloadAction</code> which validates the requested file and permissions to download it.
 Every time a file is being downloaded, <code>trackDownload(File $file): void</code> is invoked to allow you to update any counters.</p>
 <p>Static images are served directly by the web server for performance reasons and it is not possible to track those accesses.</p>
+<h3 id="uploader-token">Uploader Token<a class="headerlink" href="#uploader-token" title="Permanent link">#</a></h3>
+<p>Starting with WoltLab Suite 6.3, file processors track the ownership of pending uploads through the uploader token, <code>wcf\system\file\processor\UploaderToken</code>.
+A file is pending from its upload until it is bound to its object, for example, when the form that it was uploaded with is saved.
+While a file is pending, only the holder of the token can adopt, delete or download it.</p>
+<p>The token is a random secret that only the client that uploaded the file knows, the server stores just its hash.
+Without it, a file that is not bound to an object yet can be adopted by anyone who may use the form: file IDs are sequential, submitting the ID of someone else's pending file is enough to receive it.
+Session variables are no replacement, because guests only receive a session on demand.</p>
+<h4 id="opting-in">Opting In<a class="headerlink" href="#opting-in" title="Permanent link">#</a></h4>
+<p>A file processor opts in by returning <code>true</code> from <code>usesUploaderToken()</code>.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="p">#[</span><span class="nd">\Override</span><span class="p">]</span>
+<span class="k">public</span> <span class="k">function</span> <span class="nf">usesUploaderToken</span><span class="p">()</span><span class="o">:</span> <span class="nx">bool</span>
+<span class="p">{</span>
+    <span class="k">return</span> <span class="k">true</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>Core then handles the token on its own:</p>
+<ul>
+<li><code>FileProcessor::getHtmlElement()</code> adds a new token to the context unless the context already holds a valid one.</li>
+<li>An upload whose context holds no valid token is rejected with the validation error <code>invalid</code> for the parameter <code>context</code>.</li>
+<li>The token is recorded as the owner of the file once the upload is complete, before <code>validateUpload()</code> and <code>adopt()</code> are invoked.</li>
+<li><code>FileProcessor::canAdopt()</code> rejects a pending file unless the context holds its token, the <code>canAdopt()</code> of the processor is only asked afterwards.</li>
+<li>The holder of the token can delete a pending file, download it and generate its thumbnails, regardless of <code>canDelete()</code> and <code>canDownload()</code> of the processor.
+  The upload pipeline on the client passes the token along.</li>
+<li><a href="../form_builder/form_fields/#fileprocessorformfield"><code>FileProcessorFormField</code></a> keeps the token across validation errors and releases the files of the field when the form is saved.</li>
+</ul>
+<h4 id="contract-of-the-file-processor">Contract of the File Processor<a class="headerlink" href="#contract-of-the-file-processor" title="Permanent link">#</a></h4>
+<p>A file processor that uses the token must follow this contract:</p>
+<ol>
+<li>When <code>adopt()</code> binds the file to an object, it calls <code>UploaderToken::release([$file-&gt;fileID])</code>.</li>
+<li>When binding the file replaces a previous file, <code>adopt()</code> hands the previous file over to the uploader with <code>UploaderToken::store($previousFile, $uploaderToken)</code>, so that the client can delete it.</li>
+<li><code>canDelete()</code> and <code>canDownload()</code> return <code>false</code> for files that are not bound to an object, the uploader gains access through the token.</li>
+<li>There is no other code related to the token: Core generates, stores and verifies it, and <code>FileProcessorFormField</code> releases the files once the form is saved.</li>
+</ol>
+<h4 id="files-bound-when-the-form-is-saved">Files Bound When the Form Is Saved<a class="headerlink" href="#files-bound-when-the-form-is-saved" title="Permanent link">#</a></h4>
+<p>A file that is stored in a column of the object when the form is saved is not bound by <code>adopt()</code>.
+<code>FileProcessorFormField</code> releases the file, the processor only has to deny the access to unbound files.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span>
+<span class="normal">55</span>
+<span class="normal">56</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">final</span> <span class="k">class</span> <span class="nc">ExampleImageFileProcessor</span> <span class="k">extends</span> <span class="nx">AbstractFileProcessor</span>
+<span class="p">{</span>
+    <span class="p">#[</span><span class="nd">\Override</span><span class="p">]</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">usesUploaderToken</span><span class="p">()</span><span class="o">:</span> <span class="nx">bool</span>
+    <span class="p">{</span>
+        <span class="k">return</span> <span class="k">true</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="p">#[</span><span class="nd">\Override</span><span class="p">]</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">canAdopt</span><span class="p">(</span><span class="nx">File</span> <span class="nv">$file</span><span class="p">,</span> <span class="k">array</span> <span class="nv">$context</span><span class="p">)</span><span class="o">:</span> <span class="nx">bool</span>
+    <span class="p">{</span>
+        <span class="nv">$exampleID</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">getExampleIDByFile</span><span class="p">(</span><span class="nv">$file</span><span class="p">);</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$exampleID</span> <span class="o">===</span> <span class="k">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="c1">// A pending file only reaches this point if the context holds its token.</span>
+            <span class="k">return</span> <span class="k">true</span><span class="p">;</span>
+        <span class="p">}</span>
+
+        <span class="k">return</span> <span class="nv">$exampleID</span> <span class="o">===</span> <span class="p">(</span><span class="nv">$context</span><span class="p">[</span><span class="s1">'objectID'</span><span class="p">]</span> <span class="o">??</span> <span class="k">null</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="p">#[</span><span class="nd">\Override</span><span class="p">]</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">adopt</span><span class="p">(</span><span class="nx">File</span> <span class="nv">$file</span><span class="p">,</span> <span class="k">array</span> <span class="nv">$context</span><span class="p">)</span><span class="o">:</span> <span class="nx">void</span>
+    <span class="p">{</span>
+        <span class="c1">// The file is bound when the form is saved.</span>
+    <span class="p">}</span>
+
+    <span class="p">#[</span><span class="nd">\Override</span><span class="p">]</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">canDelete</span><span class="p">(</span><span class="nx">File</span> <span class="nv">$file</span><span class="p">)</span><span class="o">:</span> <span class="nx">bool</span>
+    <span class="p">{</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$this</span><span class="o">-&gt;</span><span class="na">getExampleIDByFile</span><span class="p">(</span><span class="nv">$file</span><span class="p">)</span> <span class="o">===</span> <span class="k">null</span><span class="p">)</span> <span class="p">{</span>
+            <span class="k">return</span> <span class="k">false</span><span class="p">;</span>
+        <span class="p">}</span>
+
+        <span class="k">return</span> <span class="nx">WCF</span><span class="o">::</span><span class="na">getSession</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">hasPermission</span><span class="p">(</span><span class="s1">'admin.example.canManageExample'</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="p">#[</span><span class="nd">\Override</span><span class="p">]</span>
+    <span class="k">public</span> <span class="k">function</span> <span class="nf">canDownload</span><span class="p">(</span><span class="nx">File</span> <span class="nv">$file</span><span class="p">)</span><span class="o">:</span> <span class="nx">bool</span>
+    <span class="p">{</span>
+        <span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">getExampleIDByFile</span><span class="p">(</span><span class="nv">$file</span><span class="p">)</span> <span class="o">!==</span> <span class="k">null</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="k">private</span> <span class="k">function</span> <span class="nf">getExampleIDByFile</span><span class="p">(</span><span class="nx">File</span> <span class="nv">$file</span><span class="p">)</span><span class="o">:</span> <span class="o">?</span><span class="nx">int</span>
+    <span class="p">{</span>
+        <span class="nv">$sql</span> <span class="o">=</span> <span class="s2">"SELECT  exampleID</span>
+<span class="s2">                FROM    wcf1_example</span>
+<span class="s2">                WHERE   imageFileID = ?"</span><span class="p">;</span>
+        <span class="nv">$statement</span> <span class="o">=</span> <span class="nx">WCF</span><span class="o">::</span><span class="na">getDB</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">prepare</span><span class="p">(</span><span class="nv">$sql</span><span class="p">);</span>
+        <span class="nv">$statement</span><span class="o">-&gt;</span><span class="na">execute</span><span class="p">([</span><span class="nv">$file</span><span class="o">-&gt;</span><span class="na">fileID</span><span class="p">]);</span>
+        <span class="nv">$exampleID</span> <span class="o">=</span> <span class="nv">$statement</span><span class="o">-&gt;</span><span class="na">fetchSingleColumn</span><span class="p">();</span>
+
+        <span class="k">return</span> <span class="nv">$exampleID</span> <span class="o">===</span> <span class="k">false</span> <span class="o">?</span> <span class="k">null</span> <span class="o">:</span> <span class="nv">$exampleID</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="c1">// …</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<h4 id="files-bound-in-adopt">Files Bound in <code>adopt()</code><a class="headerlink" href="#files-bound-in-adopt" title="Permanent link">#</a></h4>
+<p>A processor that binds the file in <code>adopt()</code>, for example, the cover photo of an existing object, releases it right away.
+If the new file replaces a previous one, the previous file is no longer bound and is handed over to the uploader, who deletes it.
+<code>FileProcessorFormField</code> deletes the replaced file of a single file upload on its own, an <a href="#deleting-a-file">unmanaged upload</a> must do it itself.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="p">#[</span><span class="nd">\Override</span><span class="p">]</span>
+<span class="k">public</span> <span class="k">function</span> <span class="nf">adopt</span><span class="p">(</span><span class="nx">File</span> <span class="nv">$file</span><span class="p">,</span> <span class="k">array</span> <span class="nv">$context</span><span class="p">)</span><span class="o">:</span> <span class="nx">void</span>
+<span class="p">{</span>
+    <span class="nv">$example</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">getExampleByContext</span><span class="p">(</span><span class="nv">$context</span><span class="p">);</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$example</span> <span class="o">===</span> <span class="k">null</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">return</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="k">new</span> <span class="nx">SetExampleCoverPhoto</span><span class="p">(</span><span class="nv">$example</span><span class="p">,</span> <span class="nv">$file</span><span class="p">)();</span>
+
+    <span class="nx">UploaderToken</span><span class="o">::</span><span class="na">release</span><span class="p">([</span><span class="nv">$file</span><span class="o">-&gt;</span><span class="na">fileID</span><span class="p">]);</span>
+
+    <span class="c1">// The client deletes the previous cover photo, which is no longer bound to the object.</span>
+    <span class="nv">$uploaderToken</span> <span class="o">=</span> <span class="nx">UploaderToken</span><span class="o">::</span><span class="na">fromContext</span><span class="p">(</span><span class="nv">$context</span><span class="p">);</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$uploaderToken</span> <span class="o">!==</span> <span class="k">null</span> <span class="o">&amp;&amp;</span> <span class="nv">$example</span><span class="o">-&gt;</span><span class="na">coverPhotoFileID</span> <span class="o">!==</span> <span class="k">null</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nv">$previousFile</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">File</span><span class="p">(</span><span class="nv">$example</span><span class="o">-&gt;</span><span class="na">coverPhotoFileID</span><span class="p">);</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$previousFile</span><span class="o">-&gt;</span><span class="na">fileID</span> <span class="o">!==</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nx">UploaderToken</span><span class="o">::</span><span class="na">store</span><span class="p">(</span><span class="nv">$previousFile</span><span class="p">,</span> <span class="nv">$uploaderToken</span><span class="p">);</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p><code>$example</code> is read before the new file is set, therefore <code>coverPhotoFileID</code> still references the previous file.
+No hand-over is needed if the server deletes the previous file itself, for example, <code>MediaFileProcessor</code> only releases the new file because <code>MediaBuilder</code> deletes the replaced file when the media file is updated.</p>
+<h4 id="pruning-pending-files">Pruning Pending Files<a class="headerlink" href="#pruning-pending-files" title="Permanent link">#</a></h4>
+<div class="admonition warning">
+<p class="admonition-title">Files that are still pending 7 days after their upload are deleted by the daily clean up.</p>
+<p>A processor that binds a file without calling <code>UploaderToken::release()</code> therefore loses this file after 7 days, although it is in use.
+Every place that binds a file must release it:</p>
+<ul>
+<li><code>adopt()</code>, if it binds the file to an object.</li>
+<li>Any code that binds files outside of <code>FileProcessorFormField</code>, such as custom save logic, commands or RPC endpoints.</li>
+</ul>
+</div>
+<p>The same applies to a previous file that was handed over to the uploader but was never deleted by the client.
+Its upload usually happened long ago, so the next clean up deletes it.
+A form that is left open for more than 7 days loses its pending files, they are missing when the form is submitted.</p>
+<h4 id="legacy-behaviour">Legacy Behaviour<a class="headerlink" href="#legacy-behaviour" title="Permanent link">#</a></h4>
+<p>Returning <code>false</code> from <code>usesUploaderToken()</code>, the default of <code>AbstractFileProcessor</code>, keeps the behaviour of WoltLab Suite 6.2.
+The ownership of pending files is not tracked then, the processor alone decides whether a file can be adopted, deleted or downloaded, and pending files are not pruned.
+This legacy behaviour is kept for backwards compatibility and goes away in a later version, new file processors should return <code>true</code>.</p>
 <h3 id="registering-the-file-processor">Registering the File Processor<a class="headerlink" href="#registering-the-file-processor" title="Permanent link">#</a></h3>
 <p>The file processor is registered as an object type for <code>com.woltlab.wcf.file</code> through the <code>objectType.xml</code>:</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -6424,6 +6807,41 @@ You can provide anything you need in order to recognize what the file belongs to
 <p>This code will generate a <code>&lt;woltlab-core-file-upload&gt;</code> HTML element that can be inserted anywhere on the page.
 You do not need to initialize any extra JavaScript to make the element work, it will be initialized dynamically.
 Starting with WoltLab Suite 6.3, files that are handed to <code>uploadFiles()</code> or selected through the element before it has been initialized are handed to the upload pipeline once it is, in the order in which they were handed over.</p>
+<h3 id="keeping-the-uploader-token">Keeping the Uploader Token<a class="headerlink" href="#keeping-the-uploader-token" title="Permanent link">#</a></h3>
+<p>If your file processor uses the <a href="#uploader-token">uploader token</a>, <code>getHtmlElement()</code> adds the token to the context, which the element exposes as <code>data-context</code>.
+Scripts that modify the context must parse it, change it and write it back, never rebuild it from scratch: an upload without the token is rejected.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">context</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">parse</span><span class="p">(</span><span class="nx">uploadButton</span><span class="p">.</span><span class="nx">dataset</span><span class="p">.</span><span class="nx">context</span><span class="o">!</span><span class="p">)</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">Record</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">unknown</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="nx">context</span><span class="p">.</span><span class="nx">showOrder</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1</span><span class="p">;</span>
+<span class="nx">uploadButton</span><span class="p">.</span><span class="nx">dataset</span><span class="p">.</span><span class="nx">context</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">context</span><span class="p">);</span>
+</code></pre></div></td></tr></table></div>
+<p>Every rendering of the element generates a new token, unless the context passed to <code>getHtmlElement()</code> already holds a valid one.
+A page that renders the element again, for example, after the submitted form failed the validation, must pass the previous token in the context.
+Otherwise, the files that were uploaded with the previous token can no longer be adopted, deleted or downloaded through the new element, and they are deleted by the <a href="#pruning-pending-files">daily clean up</a> 7 days after their upload.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">public</span> <span class="k">function</span> <span class="nf">toHtmlElement</span><span class="p">(</span><span class="nx">int</span> <span class="nv">$objectID</span><span class="p">,</span> <span class="nx">string</span> <span class="nv">$uploaderToken</span><span class="p">)</span><span class="o">:</span> <span class="nx">string</span>
+<span class="p">{</span>
+    <span class="k">return</span> <span class="nx">FileProcessor</span><span class="o">::</span><span class="na">getInstance</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">getHtmlElement</span><span class="p">(</span>
+        <span class="nv">$this</span><span class="p">,</span>
+        <span class="p">[</span>
+            <span class="s1">'objectID'</span> <span class="o">=&gt;</span> <span class="nv">$objectID</span><span class="p">,</span>
+            <span class="nx">UploaderToken</span><span class="o">::</span><span class="na">CONTEXT_KEY</span> <span class="o">=&gt;</span> <span class="nv">$uploaderToken</span><span class="p">,</span>
+        <span class="p">],</span>
+    <span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>Create the token with <code>UploaderToken::generate()</code> when the element is rendered for the first time, submit it along with the form, for example, in a hidden input, and check a submitted token with <code>UploaderToken::isValid()</code> before using it.</p>
+<p>Pass the same context, including the token, to <code>FileProcessor::getInstance()-&gt;canAdopt()</code> when validating the submitted file IDs, it rejects pending files of other uploaders.
+Release the files with <code>UploaderToken::release()</code> once they have been bound to the object, see <a href="#pruning-pending-files">Pruning Pending Files</a>.</p>
 <h3 id="lifecycle-of-uploaded-files">Lifecycle of Uploaded Files<a class="headerlink" href="#lifecycle-of-uploaded-files" title="Permanent link">#</a></h3>
 <p>Any file that passes the pre-upload validation will be uploaded to the server.
 This will trigger the <code>uploadStart</code> event on the <code>&lt;woltlab-core-file-upload&gt;</code> element, exposing a <code>&lt;woltlab-core-file&gt;</code> element as the only detail.</p>
@@ -6448,12 +6866,28 @@ The chunks that have already been uploaded are discarded on the server, an abort
 Once the abort has been processed, <code>.ready</code> is rejected without an <code>.apiError</code> and <code>.isAborted()</code> returns <code>true</code>, which distinguishes it from a connection error.</p>
 <p>Calling <code>.abort()</code> has no effect after <code>.ready</code> has settled.
 If the uploaded file cannot be deleted, the upload completes regularly and <code>.ready</code> is resolved.</p>
-<p>Starting with WoltLab Suite 6.3, uploads that are never completed are discarded by the daily clean up 24 hours after they were started.</p>
+<p>Starting with WoltLab Suite 6.3, uploads that are never completed are discarded by the daily clean up 24 hours after they were started.
+These incomplete uploads have not resulted in a file yet.
+A completed file that is still pending is kept for 7 days after its upload, see <a href="#pruning-pending-files">Pruning Pending Files</a>.</p>
+<p>If your file processor uses the <a href="#uploader-token">uploader token</a>, the <code>.link</code> of a pending file carries the token, so that the uploader can download the file.
+The thumbnails of the file are generated with the token as well.</p>
 <h3 id="deleting-a-file">Deleting a File<a class="headerlink" href="#deleting-a-file" title="Permanent link">#</a></h3>
-<p>You can delete a file from the UI by invoking <code>deleteFile()</code> from <code>WoltLabSuite/Core/Api/Files</code> which takes the value of <code>.fileId</code>.</p>
+<p>You can delete a file from the UI by invoking <code>deleteFile()</code> from <code>WoltLabSuite/Core/Api/Files/DeleteFile</code> which takes the value of <code>.fileId</code>.</p>
+<p>Starting with WoltLab Suite 6.3, <code>deleteFile()</code> accepts the <a href="#uploader-token">uploader token</a> as the second parameter, which is required to delete a pending file.
+<code>getUploaderToken()</code> from <code>WoltLabSuite/Core/Component/File/Helper</code> reads the token from the context of the <code>&lt;woltlab-core-file-upload&gt;</code> element, it returns <code>undefined</code> if the file processor does not use the token.
+Deleting a file that a file processor has handed over to the uploader after replacing it works the same way.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">deleteFile</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"WoltLabSuite/Core/Api/Files/DeleteFile"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">getUploaderToken</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"WoltLabSuite/Core/Component/File/Helper"</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">deleteFile</span><span class="p">(</span><span class="nx">fileElement</span><span class="p">.</span><span class="nx">fileId</span><span class="o">!</span><span class="p">,</span><span class="w"> </span><span class="nx">getUploaderToken</span><span class="p">(</span><span class="nx">uploadButton</span><span class="p">));</span>
+</code></pre></div></td></tr></table></div>
 <h3 id="render-a-previously-uploaded-file">Render a Previously Uploaded File<a class="headerlink" href="#render-a-previously-uploaded-file" title="Permanent link">#</a></h3>
 <p>You can render the <code>&lt;woltlab-core-file&gt;</code> element through <code>File::toHtmlElement()</code>.
-This method accepts an optional list of meta data that is serialized to JSON and exposed on the <code>data-meta-data</code> property.</p>
+This method accepts an optional list of meta data that is serialized to JSON and exposed on the <code>data-meta-data</code> property.
+Starting with WoltLab Suite 6.3, the second parameter takes the <a href="#uploader-token">uploader token</a>, pass it when rendering a pending file again so that its link carries the token.</p>
 <p>The <code>.ready</code> promise exists for these files too and will resolve immediately.</p>
 
 
@@ -6475,7 +6909,7 @@ This method accepts an optional list of meta data that is serialized to JSON and
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    2026-11-14
+    2026-12-13
   </span>
 
     

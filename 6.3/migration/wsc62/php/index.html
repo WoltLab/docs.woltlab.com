@@ -4856,6 +4856,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#ownership-of-pending-uploads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ownership of Pending Uploads
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ownership of Pending Uploads">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#migrating-a-file-processor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Migrating a File Processor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#file-processors-of-woltlab-suite-core" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File Processors of WoltLab Suite Core
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#style-preview-images" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7657,6 +7696,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#ownership-of-pending-uploads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ownership of Pending Uploads
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Ownership of Pending Uploads">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#migrating-a-file-processor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Migrating a File Processor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#file-processors-of-woltlab-suite-core" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File Processors of WoltLab Suite Core
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#style-preview-images" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -9709,6 +9787,169 @@ With <code>$regenerateThumbnails = true</code>, the default, the deleted files a
 With <code>false</code>, the file is left without them until the caller generates them, e.g. with the same steps as the <code>GenerateThumbnails</code> endpoint, or the file rebuild worker runs.
 References to the deleted thumbnails must tolerate this, e.g. through a foreign key with <code>ON DELETE SET NULL</code> like <code>wcf1_attachment.thumbnailID</code>; <code>adoptThumbnail()</code> is called for the new thumbnails as usual.</p>
 <p>Callers that only strip metadata or convert the format pass the new parameter <code>visuallyIdentical: true</code> to keep the derived files, as <code>FileProcessor::stripExif()</code> and <code>ReplaceWithWebpVariant</code> do.</p>
+<h2 id="ownership-of-pending-uploads">Ownership of Pending Uploads<a class="headerlink" href="#ownership-of-pending-uploads" title="Permanent link">#</a></h2>
+<p>The ownership of files that are uploaded but not yet bound to their object is tracked through the <a href="../../../php/api/file_uploads/#uploader-token">uploader token</a>.
+File processors opt in through <code>IFileProcessor::usesUploaderToken()</code>, processors that do not opt in keep the <a href="../../../php/api/file_uploads/#legacy-behaviour">behaviour of WoltLab Suite 6.2</a>.</p>
+<h3 id="migrating-a-file-processor">Migrating a File Processor<a class="headerlink" href="#migrating-a-file-processor" title="Permanent link">#</a></h3>
+<ol>
+<li>Return <code>true</code> from <code>usesUploaderToken()</code>.</li>
+<li>Remove the session variables that grant the uploader access to a file, the token replaces them.</li>
+<li>Return <code>false</code> from <code>canDelete()</code> and <code>canDownload()</code> for files that are not bound to an object, instead of <code>true</code> or the result of a session check.</li>
+<li>Call <code>UploaderToken::release()</code> wherever a file is bound outside <code>FileProcessorFormField</code>: in <code>adopt()</code> and in custom save logic, commands or RPC endpoints.
+   Files that are not released are deleted 7 days after their upload, see <a href="../../../php/api/file_uploads/#pruning-pending-files">Pruning Pending Files</a>.</li>
+<li>Hand a file that <code>adopt()</code> replaces over to the uploader with <code>UploaderToken::store()</code>, unless the server deletes it.</li>
+</ol>
+<p>Forms that use <code>FileProcessorFormField</code> need no changes, unless they bind a file of a field that is hidden by its dependencies, see <a href="../../../php/api/form_builder/form_fields/#uploader-token"><code>FileProcessorFormField</code></a>.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span>
+<span class="normal">55</span>
+<span class="normal">56</span>
+<span class="normal">57</span>
+<span class="normal">58</span>
+<span class="normal">59</span>
+<span class="normal">60</span>
+<span class="normal">61</span>
+<span class="normal">62</span>
+<span class="normal">63</span>
+<span class="normal">64</span>
+<span class="normal">65</span>
+<span class="normal">66</span>
+<span class="normal">67</span>
+<span class="normal">68</span>
+<span class="normal">69</span>
+<span class="normal">70</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// Previously</span>
+<span class="p">#[</span><span class="nd">\Override</span><span class="p">]</span>
+<span class="k">public</span> <span class="k">function</span> <span class="nf">adopt</span><span class="p">(</span><span class="nx">File</span> <span class="nv">$file</span><span class="p">,</span> <span class="k">array</span> <span class="nv">$context</span><span class="p">)</span><span class="o">:</span> <span class="nx">void</span>
+<span class="p">{</span>
+    <span class="nv">$example</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">getExampleByContext</span><span class="p">(</span><span class="nv">$context</span><span class="p">);</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$example</span> <span class="o">===</span> <span class="k">null</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nx">WCF</span><span class="o">::</span><span class="na">getSession</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">register</span><span class="p">(</span><span class="nx">\sprintf</span><span class="p">(</span><span class="nx">self</span><span class="o">::</span><span class="na">SESSION_VARIABLE</span><span class="p">,</span> <span class="nv">$file</span><span class="o">-&gt;</span><span class="na">fileID</span><span class="p">),</span> <span class="nx">\TIME_NOW</span><span class="p">);</span>
+        <span class="nx">WCF</span><span class="o">::</span><span class="na">getSession</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">update</span><span class="p">();</span>
+
+        <span class="k">return</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="k">new</span> <span class="nx">SetExampleCoverPhoto</span><span class="p">(</span><span class="nv">$example</span><span class="p">,</span> <span class="nv">$file</span><span class="p">)();</span>
+
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$example</span><span class="o">-&gt;</span><span class="na">coverPhotoFileID</span> <span class="o">!==</span> <span class="k">null</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nx">WCF</span><span class="o">::</span><span class="na">getSession</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">register</span><span class="p">(</span><span class="nx">\sprintf</span><span class="p">(</span><span class="nx">self</span><span class="o">::</span><span class="na">SESSION_VARIABLE</span><span class="p">,</span> <span class="nv">$example</span><span class="o">-&gt;</span><span class="na">coverPhotoFileID</span><span class="p">),</span> <span class="nx">\TIME_NOW</span><span class="p">);</span>
+        <span class="nx">WCF</span><span class="o">::</span><span class="na">getSession</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">update</span><span class="p">();</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="p">#[</span><span class="nd">\Override</span><span class="p">]</span>
+<span class="k">public</span> <span class="k">function</span> <span class="nf">canDelete</span><span class="p">(</span><span class="nx">File</span> <span class="nv">$file</span><span class="p">)</span><span class="o">:</span> <span class="nx">bool</span>
+<span class="p">{</span>
+    <span class="nv">$example</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">getExampleByFile</span><span class="p">(</span><span class="nv">$file</span><span class="p">);</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$example</span> <span class="o">===</span> <span class="k">null</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">return</span> <span class="nx">WCF</span><span class="o">::</span><span class="na">getSession</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">getVar</span><span class="p">(</span><span class="nx">\sprintf</span><span class="p">(</span><span class="nx">self</span><span class="o">::</span><span class="na">SESSION_VARIABLE</span><span class="p">,</span> <span class="nv">$file</span><span class="o">-&gt;</span><span class="na">fileID</span><span class="p">))</span> <span class="o">!==</span> <span class="k">null</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="k">return</span> <span class="nv">$example</span><span class="o">-&gt;</span><span class="na">canEdit</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="c1">// Since 6.3</span>
+<span class="p">#[</span><span class="nd">\Override</span><span class="p">]</span>
+<span class="k">public</span> <span class="k">function</span> <span class="nf">adopt</span><span class="p">(</span><span class="nx">File</span> <span class="nv">$file</span><span class="p">,</span> <span class="k">array</span> <span class="nv">$context</span><span class="p">)</span><span class="o">:</span> <span class="nx">void</span>
+<span class="p">{</span>
+    <span class="nv">$example</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">getExampleByContext</span><span class="p">(</span><span class="nv">$context</span><span class="p">);</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$example</span> <span class="o">===</span> <span class="k">null</span><span class="p">)</span> <span class="p">{</span>
+        <span class="c1">// The file is bound when the form is saved.</span>
+        <span class="k">return</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="k">new</span> <span class="nx">SetExampleCoverPhoto</span><span class="p">(</span><span class="nv">$example</span><span class="p">,</span> <span class="nv">$file</span><span class="p">)();</span>
+
+    <span class="nx">UploaderToken</span><span class="o">::</span><span class="na">release</span><span class="p">([</span><span class="nv">$file</span><span class="o">-&gt;</span><span class="na">fileID</span><span class="p">]);</span>
+
+    <span class="nv">$uploaderToken</span> <span class="o">=</span> <span class="nx">UploaderToken</span><span class="o">::</span><span class="na">fromContext</span><span class="p">(</span><span class="nv">$context</span><span class="p">);</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$uploaderToken</span> <span class="o">!==</span> <span class="k">null</span> <span class="o">&amp;&amp;</span> <span class="nv">$example</span><span class="o">-&gt;</span><span class="na">coverPhotoFileID</span> <span class="o">!==</span> <span class="k">null</span><span class="p">)</span> <span class="p">{</span>
+        <span class="nv">$previousFile</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">File</span><span class="p">(</span><span class="nv">$example</span><span class="o">-&gt;</span><span class="na">coverPhotoFileID</span><span class="p">);</span>
+        <span class="k">if</span> <span class="p">(</span><span class="nv">$previousFile</span><span class="o">-&gt;</span><span class="na">fileID</span> <span class="o">!==</span> <span class="mi">0</span><span class="p">)</span> <span class="p">{</span>
+            <span class="nx">UploaderToken</span><span class="o">::</span><span class="na">store</span><span class="p">(</span><span class="nv">$previousFile</span><span class="p">,</span> <span class="nv">$uploaderToken</span><span class="p">);</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="p">#[</span><span class="nd">\Override</span><span class="p">]</span>
+<span class="k">public</span> <span class="k">function</span> <span class="nf">canDelete</span><span class="p">(</span><span class="nx">File</span> <span class="nv">$file</span><span class="p">)</span><span class="o">:</span> <span class="nx">bool</span>
+<span class="p">{</span>
+    <span class="nv">$example</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">getExampleByFile</span><span class="p">(</span><span class="nv">$file</span><span class="p">);</span>
+    <span class="k">if</span> <span class="p">(</span><span class="nv">$example</span> <span class="o">===</span> <span class="k">null</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">return</span> <span class="k">false</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="k">return</span> <span class="nv">$example</span><span class="o">-&gt;</span><span class="na">canEdit</span><span class="p">();</span>
+<span class="p">}</span>
+
+<span class="p">#[</span><span class="nd">\Override</span><span class="p">]</span>
+<span class="k">public</span> <span class="k">function</span> <span class="nf">usesUploaderToken</span><span class="p">()</span><span class="o">:</span> <span class="nx">bool</span>
+<span class="p">{</span>
+    <span class="k">return</span> <span class="k">true</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p><code>canDownload()</code> changes the same way as <code>canDelete()</code>, and the session variables are no longer unregistered in <code>delete()</code>.</p>
+<h3 id="file-processors-of-woltlab-suite-core">File Processors of WoltLab Suite Core<a class="headerlink" href="#file-processors-of-woltlab-suite-core" title="Permanent link">#</a></h3>
+<p>The file processors of WoltLab Suite Core that accept uploads use the uploader token: attachments, media, avatars, cover photos, trophy images, rank images, reaction type icons and contact form attachments.
+This affects code that uses these processors:</p>
+<ul>
+<li>Scripts that change the context of a <code>&lt;woltlab-core-file-upload&gt;</code> element must keep the token, an upload without it is rejected, see <a href="../../../php/api/file_uploads/#keeping-the-uploader-token">Keeping the Uploader Token</a>.
+  Elements rendered through <code>FileProcessor::getHtmlElement()</code> receive the token automatically.</li>
+<li>Calls of <code>deleteFile()</code> for a pending file must pass the token, see <a href="../../../php/api/file_uploads/#deleting-a-file">Deleting a File</a>.</li>
+<li>Avatars, cover photos and contact form attachments no longer grant the uploader access to a pending file through the session, and the temporary attachments of guests can no longer be deleted by anyone but their uploader.</li>
+</ul>
 <h2 id="style-preview-images">Style Preview Images<a class="headerlink" href="#style-preview-images" title="Permanent link">#</a></h2>
 <p>Styles no longer have a preview image, the style changer in the page footer is a dropdown that lists the names of the available styles.
 The columns <code>image</code> and <code>image2x</code> of <code>wcf1_style</code> have been removed together with <code>Style::getPreviewImage()</code>, <code>Style::getPreviewImage2x()</code> and the constants <code>Style::PREVIEW_IMAGE_MAX_HEIGHT</code> and <code>Style::PREVIEW_IMAGE_MAX_WIDTH</code>.
@@ -9760,7 +10001,7 @@ Its parameter <code>notifications</code> holds the same data as the return value
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    2026-12-10
+    2026-12-13
   </span>
 
     

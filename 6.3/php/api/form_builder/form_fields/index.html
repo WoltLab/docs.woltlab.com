@@ -1544,6 +1544,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#uploader-token" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Uploader Token
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#additional-buttons" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7546,6 +7557,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#uploader-token" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Uploader Token
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#additional-buttons" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8579,6 +8601,25 @@ The following example converts the array of file IDs to a comma-separated string
     <span class="p">)</span>
 <span class="p">);</span>
 </code></pre></div></td></tr></table></div>
+<h4 id="uploader-token">Uploader Token<a class="headerlink" href="#uploader-token" title="Permanent link">#</a></h4>
+<p>Starting with WoltLab Suite 6.3, the field handles the <a href="../../file_uploads/#uploader-token">uploader token</a> if the file processor uses it.
+The token is submitted with the form in a hidden input and survives failed validations, so the files that were uploaded before remain available.</p>
+<p>The field releases its files when the form data is collected through <code>IFormDocument::getData()</code>, which is expected to happen only to save the form.
+Multiple files are released even if the dependencies of the field are not met, because their IDs are part of the form data in any case.
+A single file is only released if the dependencies of the field are met, just like it is only then added to the <code>data</code> sub-array.</p>
+<p>The form must only bind the files that the field hands over.
+A save callback of another field that reads <code>getSaveValue()</code> of a file field hidden by its dependencies binds a file that has not been released, which is deleted by the <a href="../../file_uploads/#pruning-pending-files">daily clean up</a> 7 days after its upload.
+Check the condition of the dependency in the callback as well:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// The field `file` is only shown if the field `source` has the value `upload`.</span>
+<span class="nv">$fileID</span> <span class="o">=</span> <span class="k">null</span><span class="p">;</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$document</span><span class="o">-&gt;</span><span class="na">getFormField</span><span class="p">(</span><span class="s1">'source'</span><span class="p">)</span><span class="o">?-&gt;</span><span class="na">getValue</span><span class="p">()</span> <span class="o">===</span> <span class="s1">'upload'</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nv">$fileID</span> <span class="o">=</span> <span class="nv">$document</span><span class="o">-&gt;</span><span class="na">getFormField</span><span class="p">(</span><span class="s1">'file'</span><span class="p">)</span><span class="o">?-&gt;</span><span class="na">getSaveValue</span><span class="p">();</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
 <h4 id="additional-buttons">Additional Buttons<a class="headerlink" href="#additional-buttons" title="Permanent link">#</a></h4>
 <p>Additional buttons can be added with <code>addActionButton(string $actionName, string $title, string $template, string $application = 'wcf', ?IFontAwesomeIcon $icon = null)</code>.
 When this button is pressed, the <code>fileProcessorCustomAction</code> event is fired, which can be used via JavaScript to perform additional actions.</p>
@@ -8890,7 +8931,7 @@ The class implements <code>IAttributeFormField</code>, <code>ICssClassFormField<
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    2026-12-10
+    2026-12-13
   </span>
 
     
