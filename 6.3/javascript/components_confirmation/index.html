@@ -2165,6 +2165,39 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#name-the-action-on-the-confirm-button" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Name the Action on the Confirm Button
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#highlight-destructive-actions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Highlight Destructive Actions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keep-the-dialog-open-on-backdrop-clicks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keep the Dialog Open on Backdrop Clicks
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -6266,6 +6299,39 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#name-the-action-on-the-confirm-button" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Name the Action on the Confirm Button
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#highlight-destructive-actions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Highlight Destructive Actions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keep-the-dialog-open-on-backdrop-clicks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keep the Dialog Open on Backdrop Clicks
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -6451,6 +6517,55 @@ You can simply omit the value if you do not use the reason.</p>
 <span class="w">  </span><span class="p">);</span>
 <span class="p">}</span>
 </code></pre></div></td></tr></table></div>
+<h3 id="name-the-action-on-the-confirm-button">Name the Action on the Confirm Button<a class="headerlink" href="#name-the-action-on-the-confirm-button" title="Permanent link">#</a></h3>
+<div class="admonition info">
+<p class="admonition-title"><code>withPrimaryLabel()</code> is available since WoltLab Suite 6.3.</p>
+</div>
+<p>The confirm button uses the generic label “Confirm” by default.
+A label that names the action, for example “Uninstall”, tells the user what is going to happen without having to reread the question.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">confirmationFactory</span><span class="p">()</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">custom</span><span class="p">(</span><span class="nx">theQuestionToAsk</span><span class="p">)</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">withPrimaryLabel</span><span class="p">(</span><span class="nx">getPhrase</span><span class="p">(</span><span class="s2">"wcf.acp.package.button.uninstall"</span><span class="p">))</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">withoutMessage</span><span class="p">();</span>
+</code></pre></div></td></tr></table></div>
+<p>The label of the cancel button cannot be changed.</p>
+<h3 id="highlight-destructive-actions">Highlight Destructive Actions<a class="headerlink" href="#highlight-destructive-actions" title="Permanent link">#</a></h3>
+<div class="admonition info">
+<p class="admonition-title"><code>asDangerous()</code> is available since WoltLab Suite 6.3.</p>
+</div>
+<p>Destructive actions should use <code>asDangerous()</code> to highlight the confirm button as a dangerous action, similar to the delete preset.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">confirmationFactory</span><span class="p">()</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">custom</span><span class="p">(</span><span class="nx">theQuestionToAsk</span><span class="p">)</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">asDangerous</span><span class="p">()</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">withoutMessage</span><span class="p">();</span>
+</code></pre></div></td></tr></table></div>
+<h3 id="keep-the-dialog-open-on-backdrop-clicks">Keep the Dialog Open on Backdrop Clicks<a class="headerlink" href="#keep-the-dialog-open-on-backdrop-clicks" title="Permanent link">#</a></h3>
+<div class="admonition info">
+<p class="admonition-title"><code>withoutBackdropDismissal()</code> is available since WoltLab Suite 6.3.</p>
+</div>
+<p>Clicking on the backdrop cancels a confirmation dialog by default.
+Dialogs that ask for input should use <code>withoutBackdropDismissal()</code> instead, so that a misclick does not discard it.
+The dialog can still be canceled with the cancel button or the escape key.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">result</span><span class="p">,</span><span class="w"> </span><span class="nx">dialog</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">confirmationFactory</span><span class="p">()</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">custom</span><span class="p">(</span><span class="nx">theQuestionToAsk</span><span class="p">)</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">withoutBackdropDismissal</span><span class="p">()</span>
+<span class="w">  </span><span class="p">.</span><span class="nx">withFormElements</span><span class="p">((</span><span class="nx">dialog</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">textarea</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">createElement</span><span class="p">(</span><span class="s2">"textarea"</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">dialog</span><span class="p">.</span><span class="nx">content</span><span class="p">.</span><span class="nx">append</span><span class="p">(</span><span class="nx">textarea</span><span class="p">);</span>
+<span class="w">  </span><span class="p">});</span>
+</code></pre></div></td></tr></table></div>
 
 
 
@@ -6471,7 +6586,7 @@ You can simply omit the value if you do not use the reason.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    2025-05-05
+    2026-12-16
   </span>
 
     
