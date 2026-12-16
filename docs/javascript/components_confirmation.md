@@ -147,3 +147,50 @@ if (result) {
   );
 }
 ```
+
+### Name the Action on the Confirm Button
+
+!!! info "`withPrimaryLabel()` is available since WoltLab Suite 6.3."
+
+The confirm button uses the generic label “Confirm” by default.
+A label that names the action, for example “Uninstall”, tells the user what is going to happen without having to reread the question.
+
+```ts
+const result = await confirmationFactory()
+  .custom(theQuestionToAsk)
+  .withPrimaryLabel(getPhrase("wcf.acp.package.button.uninstall"))
+  .withoutMessage();
+```
+
+The label of the cancel button cannot be changed.
+
+### Highlight Destructive Actions
+
+!!! info "`asDangerous()` is available since WoltLab Suite 6.3."
+
+Destructive actions should use `asDangerous()` to highlight the confirm button as a dangerous action, similar to the delete preset.
+
+```ts
+const result = await confirmationFactory()
+  .custom(theQuestionToAsk)
+  .asDangerous()
+  .withoutMessage();
+```
+
+### Keep the Dialog Open on Backdrop Clicks
+
+!!! info "`withoutBackdropDismissal()` is available since WoltLab Suite 6.3."
+
+Clicking on the backdrop cancels a confirmation dialog by default.
+Dialogs that ask for input should use `withoutBackdropDismissal()` instead, so that a misclick does not discard it.
+The dialog can still be canceled with the cancel button or the escape key.
+
+```ts
+const { result, dialog } = await confirmationFactory()
+  .custom(theQuestionToAsk)
+  .withoutBackdropDismissal()
+  .withFormElements((dialog) => {
+    const textarea = document.createElement("textarea");
+    dialog.content.append(textarea);
+  });
+```
