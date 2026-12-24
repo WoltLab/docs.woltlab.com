@@ -1741,3 +1741,14 @@ Conversely, the deprecated methods `BBCodeMediaProviderAction::create()`, `BBCod
 `wcf\acp\form\BBCodeMediaProviderAddForm` and `wcf\acp\form\BBCodeMediaProviderEditForm` are based on `AbstractDatabaseObjectBuilderForm`.
 Form fields that are added through the `createForm` event must write their value into the builder using `saveValueCallback()`, otherwise the value is not saved.
 Use `loadValueCallback()` if the value cannot be read from the object property of the same name.
+
+## Package Servers
+
+Package servers are created, updated and deleted through `wcf\data\package\update\server\PackageUpdateServerBuilder` and the commands `CreatePackageUpdateServer`, `UpdatePackageUpdateServer` and `DeletePackageUpdateServer` in `wcf\command\package\update\server` instead of `wcf\data\package\update\server\PackageUpdateServerAction`.
+This includes the forms used to enter the license data.
+Event listeners for the `initializeAction` and `finalizeAction` events of `PackageUpdateServerAction` are no longer executed for the actions `create`, `update` and `delete`, use the PSR-14 events `PackageUpdateServerCreated`, `PackageUpdateServerUpdated`, `PackageUpdateServerDeleting` and `PackageUpdateServerDeleted` in `wcf\event\package\update\server` instead.
+Conversely, the deprecated methods `PackageUpdateServerAction::create()`, `PackageUpdateServerAction::update()` and `PackageUpdateServerAction::delete()` do not fire the new events.
+
+`wcf\acp\form\PackageUpdateServerAddForm` and `wcf\acp\form\PackageUpdateServerEditForm` are based on `AbstractDatabaseObjectBuilderForm`.
+Form fields that are added through the `createForm` event must write their value into the builder using `saveValueCallback()`, otherwise the value is not saved.
+Use `loadValueCallback()` if the value cannot be read from the object property of the same name.
