@@ -292,6 +292,8 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\data\user\infraction\warning\UserInfractionWarningEditor`, use `wcf\data\user\infraction\warning\UserInfractionWarningBuilder` instead
 - `wcf\data\user\infraction\suspension\UserInfractionSuspensionAction`, use `wcf\data\user\infraction\suspension\UserInfractionSuspensionBuilder` with the commands in `wcf\command\user\infraction\suspension` instead
 - `wcf\data\user\infraction\suspension\UserInfractionSuspensionEditor`, use `wcf\data\user\infraction\suspension\UserInfractionSuspensionBuilder` instead
+- `wcf\data\bbcode\media\provider\BBCodeMediaProviderAction`, use `wcf\data\bbcode\media\provider\BBCodeMediaProviderBuilder` with the commands in `wcf\command\bbcode\media\provider` instead
+- `wcf\data\bbcode\media\provider\BBCodeMediaProviderEditor`, use `wcf\data\bbcode\media\provider\BBCodeMediaProviderBuilder` instead
 
 #### Methods
 
@@ -1100,6 +1102,7 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\data\infraction\suspension\InfractionSuspension::$title`, use `wcf\data\infraction\suspension\InfractionSuspension::getTitle()` or `wcf\data\infraction\suspension\InfractionSuspension::getL10nValues()` instead
 - `wcf\acp\form\WarningAddForm::$objectActionClass`
 - `wcf\acp\form\SuspensionAddForm::$objectActionClass`
+- `wcf\acp\form\BBCodeMediaProviderAddForm::$objectActionClass`
 
 #### Constants
 
