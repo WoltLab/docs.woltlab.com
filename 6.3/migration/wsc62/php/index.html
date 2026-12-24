@@ -4988,6 +4988,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#templates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Templates
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -7889,6 +7900,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#templates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Templates
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -10170,6 +10192,19 @@ This includes the forms used to enter the license data.
 Event listeners for the <code>initializeAction</code> and <code>finalizeAction</code> events of <code>PackageUpdateServerAction</code> are no longer executed for the actions <code>create</code>, <code>update</code> and <code>delete</code>, use the PSR-14 events <code>PackageUpdateServerCreated</code>, <code>PackageUpdateServerUpdated</code>, <code>PackageUpdateServerDeleting</code> and <code>PackageUpdateServerDeleted</code> in <code>wcf\event\package\update\server</code> instead.
 Conversely, the deprecated methods <code>PackageUpdateServerAction::create()</code>, <code>PackageUpdateServerAction::update()</code> and <code>PackageUpdateServerAction::delete()</code> do not fire the new events.</p>
 <p><code>wcf\acp\form\PackageUpdateServerAddForm</code> and <code>wcf\acp\form\PackageUpdateServerEditForm</code> are based on <code>AbstractDatabaseObjectBuilderForm</code>.
+Form fields that are added through the <code>createForm</code> event must write their value into the builder using <code>saveValueCallback()</code>, otherwise the value is not saved.
+Use <code>loadValueCallback()</code> if the value cannot be read from the object property of the same name.</p>
+<h2 id="templates">Templates<a class="headerlink" href="#templates" title="Permanent link">#</a></h2>
+<p>Customized templates are created, updated and deleted through <code>wcf\data\template\TemplateBuilder</code> and the commands <code>CreateTemplate</code>, <code>UpdateTemplate</code> and <code>DeleteTemplate</code> in <code>wcf\command\template</code> instead of <code>wcf\data\template\TemplateAction</code> and <code>wcf\data\template\TemplateEditor</code>.
+The commands also take care of the template file and the compiled templates.
+Do not use <code>TemplateBuilder::delete()</code> directly, it does not delete the template file.</p>
+<p>Default templates are managed by the package system only.
+<code>TemplateBuilder</code>, the commands and the deprecated classes <code>TemplateAction</code> and <code>TemplateEditor</code> throw an exception instead of modifying, moving or deleting the file of a template that does not belong to a template group, or if the name of the template or the folder of its template group would lead to a default template.
+Use <code>Template::getCustomizedPath()</code> instead of <code>Template::getPath()</code> whenever the file of a customized template is modified.
+<code>wcf\data\template\group\TemplateGroupEditor::update()</code> throws an exception if the folder of a template group is changed to a folder that is not located below the <code>templates</code> folder or to a name without a trailing slash.</p>
+<p>Event listeners for the <code>initializeAction</code> and <code>finalizeAction</code> events of <code>TemplateAction</code> are no longer executed for the actions <code>create</code>, <code>update</code> and <code>delete</code>, use the PSR-14 events <code>TemplateCreated</code>, <code>TemplateUpdated</code>, <code>TemplateDeleting</code> and <code>TemplateDeleted</code> in <code>wcf\event\template</code> instead.
+Conversely, the deprecated methods <code>TemplateAction::create()</code>, <code>TemplateAction::update()</code> and <code>TemplateAction::delete()</code> do not fire the new events.</p>
+<p><code>wcf\acp\form\TemplateAddForm</code> and <code>wcf\acp\form\TemplateEditForm</code> are based on <code>AbstractDatabaseObjectBuilderForm</code>.
 Form fields that are added through the <code>createForm</code> event must write their value into the builder using <code>saveValueCallback()</code>, otherwise the value is not saved.
 Use <code>loadValueCallback()</code> if the value cannot be read from the object property of the same name.</p>
 
