@@ -4977,6 +4977,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#package-servers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Package Servers
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -7867,6 +7878,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#package-servers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Package Servers
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -10140,6 +10162,14 @@ Event listeners for the <code>initializeAction</code> and <code>finalizeAction</
 Listeners for the action <code>toggle</code> are no longer executed either, use the events <code>BBCodeMediaProviderEnabled</code> and <code>BBCodeMediaProviderDisabled</code> in the same namespace instead.
 Conversely, the deprecated methods <code>BBCodeMediaProviderAction::create()</code>, <code>BBCodeMediaProviderAction::update()</code> and <code>BBCodeMediaProviderAction::delete()</code> do not fire the new events.</p>
 <p><code>wcf\acp\form\BBCodeMediaProviderAddForm</code> and <code>wcf\acp\form\BBCodeMediaProviderEditForm</code> are based on <code>AbstractDatabaseObjectBuilderForm</code>.
+Form fields that are added through the <code>createForm</code> event must write their value into the builder using <code>saveValueCallback()</code>, otherwise the value is not saved.
+Use <code>loadValueCallback()</code> if the value cannot be read from the object property of the same name.</p>
+<h2 id="package-servers">Package Servers<a class="headerlink" href="#package-servers" title="Permanent link">#</a></h2>
+<p>Package servers are created, updated and deleted through <code>wcf\data\package\update\server\PackageUpdateServerBuilder</code> and the commands <code>CreatePackageUpdateServer</code>, <code>UpdatePackageUpdateServer</code> and <code>DeletePackageUpdateServer</code> in <code>wcf\command\package\update\server</code> instead of <code>wcf\data\package\update\server\PackageUpdateServerAction</code>.
+This includes the forms used to enter the license data.
+Event listeners for the <code>initializeAction</code> and <code>finalizeAction</code> events of <code>PackageUpdateServerAction</code> are no longer executed for the actions <code>create</code>, <code>update</code> and <code>delete</code>, use the PSR-14 events <code>PackageUpdateServerCreated</code>, <code>PackageUpdateServerUpdated</code>, <code>PackageUpdateServerDeleting</code> and <code>PackageUpdateServerDeleted</code> in <code>wcf\event\package\update\server</code> instead.
+Conversely, the deprecated methods <code>PackageUpdateServerAction::create()</code>, <code>PackageUpdateServerAction::update()</code> and <code>PackageUpdateServerAction::delete()</code> do not fire the new events.</p>
+<p><code>wcf\acp\form\PackageUpdateServerAddForm</code> and <code>wcf\acp\form\PackageUpdateServerEditForm</code> are based on <code>AbstractDatabaseObjectBuilderForm</code>.
 Form fields that are added through the <code>createForm</code> event must write their value into the builder using <code>saveValueCallback()</code>, otherwise the value is not saved.
 Use <code>loadValueCallback()</code> if the value cannot be read from the object property of the same name.</p>
 
