@@ -300,6 +300,10 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\data\package\update\server\PackageUpdateServerEditor`, use `wcf\data\package\update\server\PackageUpdateServerBuilder` instead
 - `wcf\data\template\TemplateAction`, use `wcf\data\template\TemplateBuilder` with the commands in `wcf\command\template` instead
 - `wcf\data\template\TemplateEditor`, use `wcf\data\template\TemplateBuilder` with the commands in `wcf\command\template` instead
+- `wcf\data\page\PageAction`, use `wcf\data\page\PageBuilder` with the commands in `wcf\command\page` instead
+- `wcf\data\page\PageEditor`, use `wcf\data\page\PageBuilder` with the commands in `wcf\command\page` instead
+- `wcf\data\page\content\PageContentAction`, use `wcf\data\page\content\PageContentBuilder` instead
+- `wcf\data\page\content\PageContentEditor`, use `wcf\data\page\content\PageContentBuilder` instead
 
 #### Methods
 
@@ -427,6 +431,8 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\system\package\PackageInstallationNodeBuilder::buildOptionalNodes()`
 - `wcf\acp\form\WarningAddForm::getExpiresDataProcessor()`
 - `wcf\data\search\keyword\SearchKeywordAction::registerSearch()`, use `wcf\command\search\keyword\RegisterSearchKeyword` instead ([WoltLab/WCF#6769](https://github.com/WoltLab/WCF/issues/6769))
+- `wcf\data\page\PageAction::create()`, use `wcf\command\page\CreatePage` instead
+- `wcf\data\page\PageAction::update()`, use `wcf\command\page\UpdatePage` instead
 
 #### Properties
 
@@ -1027,6 +1033,17 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\data\infraction\warning\InfractionWarningAction::getI18nSaveTypes()`, `wcf\data\infraction\warning\InfractionWarningAction::getLanguageCategory()` and `wcf\data\infraction\warning\InfractionWarningAction::getPackageID()`, the class no longer uses `wcf\data\TI18nDatabaseObjectAction`; use `wcf\data\infraction\warning\InfractionWarningBuilder::setTitle()` and `wcf\data\infraction\warning\InfractionWarningBuilder::setReason()` instead
 - `wcf\data\infraction\suspension\InfractionSuspensionAction::getI18nSaveTypes()`, `wcf\data\infraction\suspension\InfractionSuspensionAction::getLanguageCategory()` and `wcf\data\infraction\suspension\InfractionSuspensionAction::getPackageID()`, the class no longer uses `wcf\data\TI18nDatabaseObjectAction`; use `wcf\data\infraction\suspension\InfractionSuspensionBuilder::setTitle()` instead
 - `wcf\system\file\processor\ContactFormFileProcessor::releaseFiles()`, use `wcf\system\file\processor\UploaderToken::release()` instead, see [Ownership of Pending Uploads](php.md#ownership-of-pending-uploads)
+- `wcf\acp\form\PageAddForm::getBoxToPage()`, the form uses the form builder API
+- `wcf\acp\form\PageAddForm::getDefaultBoxIDs()`, the form uses the form builder API
+- `wcf\acp\form\PageAddForm::validateApplicationPackageID()`, the form uses the form builder API
+- `wcf\acp\form\PageAddForm::validateBoxIDs()`, the form uses the form builder API
+- `wcf\acp\form\PageAddForm::validateCustomUrls()`, the form uses the form builder API
+- `wcf\acp\form\PageAddForm::validateName()`, the form uses the form builder API
+- `wcf\acp\form\PageAddForm::validatePageType()`, the form uses the form builder API
+- `wcf\acp\form\PageAddForm::validateParentMenuItemID()`, the form uses the form builder API
+- `wcf\acp\form\PageAddForm::validateParentPageID()`, the form uses the form builder API
+- `wcf\acp\form\PageAddForm::validateTitle()`, the form uses the form builder API
+- `wcf\acp\form\PageEditForm::validateOverrideApplicationPackageID()`, the form uses the form builder API
 
 #### Properties
 
@@ -1139,6 +1156,32 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\acp\form\BBCodeMediaProviderAddForm::$objectActionClass`
 - `wcf\acp\form\PackageUpdateServerAddForm::$objectActionClass`
 - `wcf\acp\form\TemplateAddForm::$objectActionClass`
+- `wcf\acp\form\PageAddForm::$parentPageID`, the form uses the form builder API
+- `wcf\acp\form\PageAddForm::$name`, the form uses the form builder API
+- `wcf\acp\form\PageAddForm::$isDisabled`, the form uses the form builder API
+- `wcf\acp\form\PageAddForm::$applicationPackageID`, the form uses the form builder API
+- `wcf\acp\form\PageAddForm::$availableApplications`, the form uses the form builder API
+- `wcf\acp\form\PageAddForm::$availableBoxes`, the form uses the form builder API
+- `wcf\acp\form\PageAddForm::$availableLanguages`, the form uses the form builder API
+- `wcf\acp\form\PageAddForm::$customURL`, the form uses the form builder API
+- `wcf\acp\form\PageAddForm::$title`, the form uses the form builder API
+- `wcf\acp\form\PageAddForm::$content`, the form uses the form builder API
+- `wcf\acp\form\PageAddForm::$metaDescription`, the form uses the form builder API
+- `wcf\acp\form\PageAddForm::$boxIDs`, the form uses the form builder API
+- `wcf\acp\form\PageAddForm::$aclValues`, the form uses the form builder API
+- `wcf\acp\form\PageAddForm::$htmlInputProcessors`, the form uses the form builder API
+- `wcf\acp\form\PageAddForm::$cssClassName`, the form uses the form builder API
+- `wcf\acp\form\PageAddForm::$availableDuringOfflineMode`, the form uses the form builder API
+- `wcf\acp\form\PageAddForm::$allowSpidersToIndex`, the form uses the form builder API
+- `wcf\acp\form\PageAddForm::$addPageToMainMenu`, the form uses the form builder API
+- `wcf\acp\form\PageAddForm::$parentMenuItemID`, the form uses the form builder API
+- `wcf\acp\form\PageAddForm::$menuItems`, the form uses the form builder API
+- `wcf\acp\form\PageAddForm::$enableShareButtons`, the form uses the form builder API
+- `wcf\acp\form\PageAddForm::$presetPageID`, use `wcf\acp\form\PageAddForm::$presetPage` instead
+- `wcf\acp\form\PageAddForm::$invertPermissions`, the form uses the form builder API
+- `wcf\acp\form\PageEditForm::$overrideApplicationPackageID`, the form uses the form builder API
+- `wcf\acp\form\PageEditForm::$page`, use `wcf\acp\form\PageEditForm::$formObject` instead
+- `wcf\acp\form\PageEditForm::$supportsCustomUrl`
 
 #### Constants
 
@@ -1430,3 +1473,5 @@ With version 6.3, we have deprecated certain components and removed several othe
 - The template event `sections` of `styleGlobalValues`, use the `createForm` event of `wcf\acp\form\StyleGlobalValuesForm` instead
 - The template events `componentFields`, `exportAsPackageFields` and `sections` of `styleExport`, use the `createForm` event of `wcf\acp\form\StyleExportForm` instead
 - The template events `dataFields`, `smileyFileFields`, `smileyFile2xFields` and `sections` of `smileyAdd`, use the `createForm` event of `wcf\acp\form\SmileyAddForm` instead
+- `__pageAddContent` in the ACP, the form uses the form builder API
+- All template events of `pageAdd` except for `contentHeaderNavigation`, use the `createForm` event of `wcf\acp\form\PageAddForm` instead
