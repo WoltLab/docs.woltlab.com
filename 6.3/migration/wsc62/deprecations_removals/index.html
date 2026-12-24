@@ -6825,6 +6825,8 @@
 <li><code>wcf\data\user\infraction\warning\UserInfractionWarningEditor</code>, use <code>wcf\data\user\infraction\warning\UserInfractionWarningBuilder</code> instead</li>
 <li><code>wcf\data\user\infraction\suspension\UserInfractionSuspensionAction</code>, use <code>wcf\data\user\infraction\suspension\UserInfractionSuspensionBuilder</code> with the commands in <code>wcf\command\user\infraction\suspension</code> instead</li>
 <li><code>wcf\data\user\infraction\suspension\UserInfractionSuspensionEditor</code>, use <code>wcf\data\user\infraction\suspension\UserInfractionSuspensionBuilder</code> instead</li>
+<li><code>wcf\data\smiley\SmileyAction</code>, use <code>wcf\data\smiley\SmileyBuilder</code> with the commands in <code>wcf\command\smiley</code> instead</li>
+<li><code>wcf\data\smiley\SmileyEditor</code>, use <code>wcf\data\smiley\SmileyBuilder</code> instead</li>
 <li><code>wcf\data\bbcode\media\provider\BBCodeMediaProviderAction</code>, use <code>wcf\data\bbcode\media\provider\BBCodeMediaProviderBuilder</code> with the commands in <code>wcf\command\bbcode\media\provider</code> instead</li>
 <li><code>wcf\data\bbcode\media\provider\BBCodeMediaProviderEditor</code>, use <code>wcf\data\bbcode\media\provider\BBCodeMediaProviderBuilder</code> instead</li>
 </ul>
@@ -6953,6 +6955,7 @@
 <li><code>wcf\system\package\PackageInstallationDispatcher::selectOptionalPackages()</code></li>
 <li><code>wcf\system\package\PackageInstallationNodeBuilder::buildOptionalNodes()</code></li>
 <li><code>wcf\acp\form\WarningAddForm::getExpiresDataProcessor()</code></li>
+<li><code>wcf\data\search\keyword\SearchKeywordAction::registerSearch()</code>, use <code>wcf\command\search\keyword\RegisterSearchKeyword</code> instead (<a href="https://github.com/WoltLab/WCF/issues/6769">WoltLab/WCF#6769</a>)</li>
 </ul>
 <h4 id="properties">Properties<a class="headerlink" href="#properties" title="Permanent link">#</a></h4>
 <ul>
@@ -7219,6 +7222,7 @@
 <li><code>wcf\data\infraction\suspension\I18nInfractionSuspensionList</code>, use <code>wcf\data\infraction\suspension\L10nInfractionSuspensionList</code> instead</li>
 <li><code>wcf\data\user\infraction\warning\I18nUserInfractionWarningList</code>, use <code>wcf\data\user\infraction\warning\UserInfractionWarningList</code> instead</li>
 <li><code>wcf\data\user\infraction\warning\ViewableUserInfractionWarningList</code></li>
+<li><code>wcf\data\smiley\I18nSmileyList</code>, use <code>wcf\data\smiley\L10nSmileyList</code> instead</li>
 </ul>
 <h4 id="methods_1">Methods<a class="headerlink" href="#methods_1" title="Permanent link">#</a></h4>
 <ul>
@@ -7633,6 +7637,32 @@
 <li><code>wcf\data\infraction\suspension\InfractionSuspension::$title</code>, use <code>wcf\data\infraction\suspension\InfractionSuspension::getTitle()</code> or <code>wcf\data\infraction\suspension\InfractionSuspension::getL10nValues()</code> instead</li>
 <li><code>wcf\acp\form\WarningAddForm::$objectActionClass</code></li>
 <li><code>wcf\acp\form\SuspensionAddForm::$objectActionClass</code></li>
+<li><code>wcf\acp\form\UserActivityPointOptionForm::$points</code>, the form uses the form builder API</li>
+<li><code>wcf\acp\form\UserActivityPointOptionForm::$objectTypes</code>, the form uses the form builder API</li>
+<li><code>wcf\acp\form\StyleImportForm::$source</code>, the form uses the form builder API</li>
+<li><code>wcf\acp\form\StyleGlobalValuesForm::$styles</code>, the form uses the form builder API</li>
+<li><code>wcf\acp\form\StyleGlobalValuesForm::$stylesScrollOffset</code>, the form uses the form builder API</li>
+<li><code>wcf\acp\form\StyleGlobalValuesForm::$styleTestFileDir</code>, the form uses the form builder API</li>
+<li><code>wcf\acp\form\StyleExportForm::$canExportImages</code>, the form uses the form builder API</li>
+<li><code>wcf\acp\form\StyleExportForm::$canExportTemplates</code>, the form uses the form builder API</li>
+<li><code>wcf\acp\form\StyleExportForm::$exportAsPackage</code>, the form uses the form builder API</li>
+<li><code>wcf\acp\form\StyleExportForm::$exportTemplates</code>, the form uses the form builder API</li>
+<li><code>wcf\acp\form\StyleExportForm::$style</code>, use <code>wcf\acp\form\StyleExportForm::$formObject</code> instead</li>
+<li><code>wcf\data\smiley\Smiley::$smileyTitle</code>, use <code>wcf\data\smiley\Smiley::getTitle()</code> or <code>wcf\data\smiley\Smiley::getL10nValues()</code> instead</li>
+<li><code>wcf\acp\form\SmileyAddForm::$smileyCode</code>, the form uses the form builder API</li>
+<li><code>wcf\acp\form\SmileyAddForm::$showOrder</code>, the form uses the form builder API</li>
+<li><code>wcf\acp\form\SmileyAddForm::$categoryID</code>, the form uses the form builder API</li>
+<li><code>wcf\acp\form\SmileyAddForm::$smileyTitle</code>, the form uses the form builder API</li>
+<li><code>wcf\acp\form\SmileyAddForm::$aliases</code>, the form uses the form builder API</li>
+<li><code>wcf\acp\form\SmileyAddForm::$emoji</code>, the form uses the form builder API</li>
+<li><code>wcf\acp\form\SmileyAddForm::$smileyPath</code>, the form uses the form builder API</li>
+<li><code>wcf\acp\form\SmileyAddForm::$smileyPath2x</code>, the form uses the form builder API</li>
+<li><code>wcf\acp\form\SmileyAddForm::$categoryNodeTree</code>, the form uses the form builder API</li>
+<li><code>wcf\acp\form\SmileyAddForm::$fileUpload</code>, the form uses the form builder API</li>
+<li><code>wcf\acp\form\SmileyAddForm::$fileUpload2x</code>, the form uses the form builder API</li>
+<li><code>wcf\acp\form\SmileyAddForm::$uploadedFilename</code>, the form uses the form builder API</li>
+<li><code>wcf\acp\form\SmileyAddForm::$uploadedFilename2x</code>, the form uses the form builder API</li>
+<li><code>wcf\acp\form\SmileyAddForm::$smiley</code>, use <code>wcf\acp\form\SmileyAddForm::$formObject</code> instead</li>
 <li><code>wcf\acp\form\BBCodeMediaProviderAddForm::$objectActionClass</code></li>
 </ul>
 <h4 id="constants_1">Constants<a class="headerlink" href="#constants_1" title="Permanent link">#</a></h4>
@@ -7865,6 +7895,7 @@
 <li><code>WCF.System.Dependency.Manager</code>, use <code>WoltLabSuite/Core/Event/Handler</code> instead</li>
 <li><code>WCF.Upload.Parallel</code>, use <code>WoltLabSuite/Core/Upload</code> instead</li>
 <li><code>WCF.Language.Chooser</code>, use <code>WoltLabSuite/Core/Language/Chooser</code> instead</li>
+<li><code>WoltLabSuite/Core/Ui/ItemList/Filter::$_fragment</code></li>
 </ul>
 <h3 id="templates_1">Templates<a class="headerlink" href="#templates_1" title="Permanent link">#</a></h3>
 <ul>
@@ -7920,6 +7951,10 @@
 <li><code>eventOptionFieldList</code></li>
 <li><code>styleChooser</code>, the style changer is a dropdown that is rendered with the page</li>
 <li>The PHP function <code>spl_object_hash()</code> in templates, use <code>spl_object_id()</code> instead</li>
+<li>The template events <code>sourceFields</code> and <code>sections</code> of <code>styleImport</code>, use the <code>createForm</code> event of <code>wcf\acp\form\StyleImportForm</code> instead</li>
+<li>The template event <code>sections</code> of <code>styleGlobalValues</code>, use the <code>createForm</code> event of <code>wcf\acp\form\StyleGlobalValuesForm</code> instead</li>
+<li>The template events <code>componentFields</code>, <code>exportAsPackageFields</code> and <code>sections</code> of <code>styleExport</code>, use the <code>createForm</code> event of <code>wcf\acp\form\StyleExportForm</code> instead</li>
+<li>The template events <code>dataFields</code>, <code>smileyFileFields</code>, <code>smileyFile2xFields</code> and <code>sections</code> of <code>smileyAdd</code>, use the <code>createForm</code> event of <code>wcf\acp\form\SmileyAddForm</code> instead</li>
 </ul>
 
 

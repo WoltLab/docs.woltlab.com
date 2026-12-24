@@ -7115,7 +7115,7 @@ Create a decorator class that extends <code>wcf\data\DatabaseObjectDecorator</co
         <span class="p">];</span>
 
         <span class="k">if</span> <span class="p">(</span><span class="nv">$query</span><span class="p">)</span> <span class="p">{</span>
-            <span class="nv">$parameters</span><span class="p">[</span><span class="s1">'highlight'</span><span class="p">]</span> <span class="o">=</span> <span class="nx">\urlencode</span><span class="p">(</span><span class="nv">$query</span><span class="p">);</span>
+            <span class="nv">$parameters</span><span class="p">[</span><span class="s1">'highlight'</span><span class="p">]</span> <span class="o">=</span> <span class="nv">$query</span><span class="p">;</span>
         <span class="p">}</span>
 
         <span class="k">return</span> <span class="nx">LinkHandler</span><span class="o">::</span><span class="na">getInstance</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">getLink</span><span class="p">(</span><span class="s1">'Foo'</span><span class="p">,</span> <span class="nv">$parameters</span><span class="p">);</span>

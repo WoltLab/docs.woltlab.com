@@ -4690,6 +4690,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#smilies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Smilies
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Smilies">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#builders-and-commands_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Builders and Commands
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#title" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Title
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#polls" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7541,6 +7580,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#smilies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Smilies
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Smilies">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#builders-and-commands_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Builders and Commands
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#title" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Title
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#polls" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -9437,6 +9515,59 @@ The configured filters are provided by <code>wcf\system\object\filter\builder\Tr
 The trophies are awarded and revoked by applying the filters to a <code>UserList</code>, therefore <code>wcf\event\trophy\TrophyObjectFilterCollecting</code> only accepts filters implementing <code>wcf\system\object\filter\IObjectListFilter</code>.
 A trophy without any active filters matches no users.</p>
 <p>The legacy conditions of trophies that are not awarded automatically were never evaluated and are deleted during the update of WoltLab Suite Core.</p>
+<h2 id="smilies">Smilies<a class="headerlink" href="#smilies" title="Permanent link">#</a></h2>
+<h3 id="builders-and-commands_2">Builders and Commands<a class="headerlink" href="#builders-and-commands_2" title="Permanent link">#</a></h3>
+<p><code>wcf\data\smiley\SmileyEditor</code> and <code>wcf\data\smiley\SmileyAction</code> are deprecated, smilies are created and modified through the <a href="../../../php/database-object-builder/">database object builder</a> <code>wcf\data\smiley\SmileyBuilder</code> and the commands <code>CreateSmiley</code>, <code>UpdateSmiley</code>, <code>DeleteSmiley</code> and <code>SetSmileyShowOrder</code> in the <code>wcf\command\smiley</code> namespace.
+The commands fire the PSR-14 events <code>SmileyCreated</code>, <code>SmileyUpdated</code>, <code>SmileyDeleting</code> and <code>SmileyDeleted</code> in the <code>wcf\event\smiley</code> namespace.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// Previously</span>
+<span class="nv">$action</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">SmileyAction</span><span class="p">([],</span> <span class="s1">'create'</span><span class="p">,</span> <span class="p">[</span>
+    <span class="s1">'data'</span> <span class="o">=&gt;</span> <span class="p">[</span>
+        <span class="s1">'smileyTitle'</span> <span class="o">=&gt;</span> <span class="s1">'Foo'</span><span class="p">,</span>
+        <span class="s1">'smileyCode'</span> <span class="o">=&gt;</span> <span class="s1">':foo:'</span><span class="p">,</span>
+        <span class="s1">'aliases'</span> <span class="o">=&gt;</span> <span class="s2">":bar:</span><span class="se">\n</span><span class="s2">:baz:"</span><span class="p">,</span>
+        <span class="s1">'smileyPath'</span> <span class="o">=&gt;</span> <span class="s1">'images/smilies/foo.png'</span><span class="p">,</span>
+        <span class="s1">'packageID'</span> <span class="o">=&gt;</span> <span class="nv">$packageID</span><span class="p">,</span>
+    <span class="p">],</span>
+<span class="p">]);</span>
+<span class="nv">$smiley</span> <span class="o">=</span> <span class="nv">$action</span><span class="o">-&gt;</span><span class="na">executeAction</span><span class="p">()[</span><span class="s1">'returnValues'</span><span class="p">];</span>
+
+<span class="c1">// Since 6.3</span>
+<span class="nv">$smiley</span> <span class="o">=</span> <span class="p">(</span><span class="k">new</span> <span class="nx">CreateSmiley</span><span class="p">(</span>
+    <span class="nx">SmileyBuilder</span><span class="o">::</span><span class="na">forCreate</span><span class="p">()</span>
+        <span class="o">-&gt;</span><span class="na">setPackageID</span><span class="p">(</span><span class="nv">$packageID</span><span class="p">)</span>
+        <span class="o">-&gt;</span><span class="na">setSmileyTitle</span><span class="p">([</span><span class="nx">L10nStorage</span><span class="o">::</span><span class="na">MONOLINGUAL</span> <span class="o">=&gt;</span> <span class="s1">'Foo'</span><span class="p">])</span>
+        <span class="o">-&gt;</span><span class="na">setSmileyCode</span><span class="p">(</span><span class="s1">':foo:'</span><span class="p">)</span>
+        <span class="o">-&gt;</span><span class="na">setAliases</span><span class="p">([</span><span class="s1">':bar:'</span><span class="p">,</span> <span class="s1">':baz:'</span><span class="p">])</span>
+        <span class="o">-&gt;</span><span class="na">setSmileyPath</span><span class="p">(</span><span class="s1">'images/smilies/foo.png'</span><span class="p">)</span>
+<span class="p">))();</span>
+</code></pre></div></td></tr></table></div>
+<p><code>setImageFile()</code> and <code>setImageFile2x()</code> move an existing file, such as an upload, into the directory of the smilies and set the matching path.</p>
+<h3 id="title">Title<a class="headerlink" href="#title" title="Permanent link">#</a></h3>
+<p>The title of smilies is stored in the localized storage (<code>wcf1_smiley_l10n</code>) instead of language items.
+The column <code>smileyTitle</code> of <code>wcf1_smiley</code> and the language items <code>wcf.smiley.title{smileyID}</code> have been removed.
+Use <code>Smiley::getTitle()</code> to output the title and <code>Smiley::getL10nValues()</code> to read the values of all languages.
+<code>wcf\data\smiley\I18nSmileyList</code> has been replaced by <code>wcf\data\smiley\L10nSmileyList</code>, which provides the localized title as the column <code>smileyTitle</code> for sorting.</p>
+<p>Smilies that are delivered by a package using the name of a language item as their title remain linked to it, see the <a href="../../../package/pip/smiley/">smiley PIP</a>.</p>
 <h2 id="polls">Polls<a class="headerlink" href="#polls" title="Permanent link">#</a></h2>
 <p>Polls are no longer bound to a content object, they are standalone objects that are embedded into messages through the <code>[poll=ID][/poll]</code> BBCode.
 A standalone poll has no object type (<code>objectTypeID</code> is <code>NULL</code>) and is owned by the user who created it (<code>userID</code> and <code>username</code>).
