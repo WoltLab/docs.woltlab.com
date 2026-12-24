@@ -1730,3 +1730,14 @@ Its parameter `notifications` holds the same data as the return value of the for
 /** @var array<int, array{isNew: bool, object: \wcf\data\user\notification\UserNotification}> $notifications */
 $notifications = $parameters['notifications'];
 ```
+
+## BBCode Media Providers
+
+The ACP creates, updates and deletes media providers through `wcf\data\bbcode\media\provider\BBCodeMediaProviderBuilder` and the commands `CreateBBCodeMediaProvider`, `UpdateBBCodeMediaProvider` and `DeleteBBCodeMediaProvider` in `wcf\command\bbcode\media\provider` instead of `wcf\data\bbcode\media\provider\BBCodeMediaProviderAction`.
+Event listeners for the `initializeAction` and `finalizeAction` events of `BBCodeMediaProviderAction` are no longer executed for the actions `create`, `update` and `delete`, use the PSR-14 events `BBCodeMediaProviderCreated`, `BBCodeMediaProviderUpdated`, `BBCodeMediaProviderDeleting` and `BBCodeMediaProviderDeleted` in `wcf\event\bbcode\media\provider` instead.
+Listeners for the action `toggle` are no longer executed either, use the events `BBCodeMediaProviderEnabled` and `BBCodeMediaProviderDisabled` in the same namespace instead.
+Conversely, the deprecated methods `BBCodeMediaProviderAction::create()`, `BBCodeMediaProviderAction::update()` and `BBCodeMediaProviderAction::delete()` do not fire the new events.
+
+`wcf\acp\form\BBCodeMediaProviderAddForm` and `wcf\acp\form\BBCodeMediaProviderEditForm` are based on `AbstractDatabaseObjectBuilderForm`.
+Form fields that are added through the `createForm` event must write their value into the builder using `saveValueCallback()`, otherwise the value is not saved.
+Use `loadValueCallback()` if the value cannot be read from the object property of the same name.

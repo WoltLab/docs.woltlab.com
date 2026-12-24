@@ -294,6 +294,8 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\data\user\infraction\suspension\UserInfractionSuspensionEditor`, use `wcf\data\user\infraction\suspension\UserInfractionSuspensionBuilder` instead
 - `wcf\data\smiley\SmileyAction`, use `wcf\data\smiley\SmileyBuilder` with the commands in `wcf\command\smiley` instead
 - `wcf\data\smiley\SmileyEditor`, use `wcf\data\smiley\SmileyBuilder` instead
+- `wcf\data\bbcode\media\provider\BBCodeMediaProviderAction`, use `wcf\data\bbcode\media\provider\BBCodeMediaProviderBuilder` with the commands in `wcf\command\bbcode\media\provider` instead
+- `wcf\data\bbcode\media\provider\BBCodeMediaProviderEditor`, use `wcf\data\bbcode\media\provider\BBCodeMediaProviderBuilder` instead
 
 #### Methods
 
@@ -1130,6 +1132,7 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\acp\form\SmileyAddForm::$uploadedFilename`, the form uses the form builder API
 - `wcf\acp\form\SmileyAddForm::$uploadedFilename2x`, the form uses the form builder API
 - `wcf\acp\form\SmileyAddForm::$smiley`, use `wcf\acp\form\SmileyAddForm::$formObject` instead
+- `wcf\acp\form\BBCodeMediaProviderAddForm::$objectActionClass`
 
 #### Constants
 
