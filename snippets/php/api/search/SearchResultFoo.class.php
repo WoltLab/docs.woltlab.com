@@ -45,7 +45,7 @@ class SearchResultFoo extends DatabaseObjectDecorator implements ISearchResultOb
         ];
 
         if ($query) {
-            $parameters['highlight'] = \urlencode($query);
+            $parameters['highlight'] = $query;
         }
 
         return LinkHandler::getInstance()->getLink('Foo', $parameters);
