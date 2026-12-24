@@ -1752,3 +1752,21 @@ Conversely, the deprecated methods `PackageUpdateServerAction::create()`, `Packa
 `wcf\acp\form\PackageUpdateServerAddForm` and `wcf\acp\form\PackageUpdateServerEditForm` are based on `AbstractDatabaseObjectBuilderForm`.
 Form fields that are added through the `createForm` event must write their value into the builder using `saveValueCallback()`, otherwise the value is not saved.
 Use `loadValueCallback()` if the value cannot be read from the object property of the same name.
+
+## Templates
+
+Customized templates are created, updated and deleted through `wcf\data\template\TemplateBuilder` and the commands `CreateTemplate`, `UpdateTemplate` and `DeleteTemplate` in `wcf\command\template` instead of `wcf\data\template\TemplateAction` and `wcf\data\template\TemplateEditor`.
+The commands also take care of the template file and the compiled templates.
+Do not use `TemplateBuilder::delete()` directly, it does not delete the template file.
+
+Default templates are managed by the package system only.
+`TemplateBuilder`, the commands and the deprecated classes `TemplateAction` and `TemplateEditor` throw an exception instead of modifying, moving or deleting the file of a template that does not belong to a template group, or if the name of the template or the folder of its template group would lead to a default template.
+Use `Template::getCustomizedPath()` instead of `Template::getPath()` whenever the file of a customized template is modified.
+`wcf\data\template\group\TemplateGroupEditor::update()` throws an exception if the folder of a template group is changed to a folder that is not located below the `templates` folder or to a name without a trailing slash.
+
+Event listeners for the `initializeAction` and `finalizeAction` events of `TemplateAction` are no longer executed for the actions `create`, `update` and `delete`, use the PSR-14 events `TemplateCreated`, `TemplateUpdated`, `TemplateDeleting` and `TemplateDeleted` in `wcf\event\template` instead.
+Conversely, the deprecated methods `TemplateAction::create()`, `TemplateAction::update()` and `TemplateAction::delete()` do not fire the new events.
+
+`wcf\acp\form\TemplateAddForm` and `wcf\acp\form\TemplateEditForm` are based on `AbstractDatabaseObjectBuilderForm`.
+Form fields that are added through the `createForm` event must write their value into the builder using `saveValueCallback()`, otherwise the value is not saved.
+Use `loadValueCallback()` if the value cannot be read from the object property of the same name.

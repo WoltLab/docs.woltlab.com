@@ -298,6 +298,8 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\data\bbcode\media\provider\BBCodeMediaProviderEditor`, use `wcf\data\bbcode\media\provider\BBCodeMediaProviderBuilder` instead
 - `wcf\data\package\update\server\PackageUpdateServerAction`, use `wcf\data\package\update\server\PackageUpdateServerBuilder` with the commands in `wcf\command\package\update\server` instead
 - `wcf\data\package\update\server\PackageUpdateServerEditor`, use `wcf\data\package\update\server\PackageUpdateServerBuilder` instead
+- `wcf\data\template\TemplateAction`, use `wcf\data\template\TemplateBuilder` with the commands in `wcf\command\template` instead
+- `wcf\data\template\TemplateEditor`, use `wcf\data\template\TemplateBuilder` with the commands in `wcf\command\template` instead
 
 #### Methods
 
@@ -1136,6 +1138,7 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\acp\form\SmileyAddForm::$smiley`, use `wcf\acp\form\SmileyAddForm::$formObject` instead
 - `wcf\acp\form\BBCodeMediaProviderAddForm::$objectActionClass`
 - `wcf\acp\form\PackageUpdateServerAddForm::$objectActionClass`
+- `wcf\acp\form\TemplateAddForm::$objectActionClass`
 
 #### Constants
 
