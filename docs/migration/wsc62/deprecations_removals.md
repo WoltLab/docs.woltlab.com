@@ -292,6 +292,8 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\data\user\infraction\warning\UserInfractionWarningEditor`, use `wcf\data\user\infraction\warning\UserInfractionWarningBuilder` instead
 - `wcf\data\user\infraction\suspension\UserInfractionSuspensionAction`, use `wcf\data\user\infraction\suspension\UserInfractionSuspensionBuilder` with the commands in `wcf\command\user\infraction\suspension` instead
 - `wcf\data\user\infraction\suspension\UserInfractionSuspensionEditor`, use `wcf\data\user\infraction\suspension\UserInfractionSuspensionBuilder` instead
+- `wcf\data\smiley\SmileyAction`, use `wcf\data\smiley\SmileyBuilder` with the commands in `wcf\command\smiley` instead
+- `wcf\data\smiley\SmileyEditor`, use `wcf\data\smiley\SmileyBuilder` instead
 
 #### Methods
 
@@ -418,6 +420,7 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\system\package\PackageInstallationDispatcher::selectOptionalPackages()`
 - `wcf\system\package\PackageInstallationNodeBuilder::buildOptionalNodes()`
 - `wcf\acp\form\WarningAddForm::getExpiresDataProcessor()`
+- `wcf\data\search\keyword\SearchKeywordAction::registerSearch()`, use `wcf\command\search\keyword\RegisterSearchKeyword` instead ([WoltLab/WCF#6769](https://github.com/WoltLab/WCF/issues/6769))
 
 #### Properties
 
@@ -686,6 +689,7 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\data\infraction\suspension\I18nInfractionSuspensionList`, use `wcf\data\infraction\suspension\L10nInfractionSuspensionList` instead
 - `wcf\data\user\infraction\warning\I18nUserInfractionWarningList`, use `wcf\data\user\infraction\warning\UserInfractionWarningList` instead
 - `wcf\data\user\infraction\warning\ViewableUserInfractionWarningList`
+- `wcf\data\smiley\I18nSmileyList`, use `wcf\data\smiley\L10nSmileyList` instead
 
 #### Methods
 
@@ -1100,6 +1104,32 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\data\infraction\suspension\InfractionSuspension::$title`, use `wcf\data\infraction\suspension\InfractionSuspension::getTitle()` or `wcf\data\infraction\suspension\InfractionSuspension::getL10nValues()` instead
 - `wcf\acp\form\WarningAddForm::$objectActionClass`
 - `wcf\acp\form\SuspensionAddForm::$objectActionClass`
+- `wcf\acp\form\UserActivityPointOptionForm::$points`, the form uses the form builder API
+- `wcf\acp\form\UserActivityPointOptionForm::$objectTypes`, the form uses the form builder API
+- `wcf\acp\form\StyleImportForm::$source`, the form uses the form builder API
+- `wcf\acp\form\StyleGlobalValuesForm::$styles`, the form uses the form builder API
+- `wcf\acp\form\StyleGlobalValuesForm::$stylesScrollOffset`, the form uses the form builder API
+- `wcf\acp\form\StyleGlobalValuesForm::$styleTestFileDir`, the form uses the form builder API
+- `wcf\acp\form\StyleExportForm::$canExportImages`, the form uses the form builder API
+- `wcf\acp\form\StyleExportForm::$canExportTemplates`, the form uses the form builder API
+- `wcf\acp\form\StyleExportForm::$exportAsPackage`, the form uses the form builder API
+- `wcf\acp\form\StyleExportForm::$exportTemplates`, the form uses the form builder API
+- `wcf\acp\form\StyleExportForm::$style`, use `wcf\acp\form\StyleExportForm::$formObject` instead
+- `wcf\data\smiley\Smiley::$smileyTitle`, use `wcf\data\smiley\Smiley::getTitle()` or `wcf\data\smiley\Smiley::getL10nValues()` instead
+- `wcf\acp\form\SmileyAddForm::$smileyCode`, the form uses the form builder API
+- `wcf\acp\form\SmileyAddForm::$showOrder`, the form uses the form builder API
+- `wcf\acp\form\SmileyAddForm::$categoryID`, the form uses the form builder API
+- `wcf\acp\form\SmileyAddForm::$smileyTitle`, the form uses the form builder API
+- `wcf\acp\form\SmileyAddForm::$aliases`, the form uses the form builder API
+- `wcf\acp\form\SmileyAddForm::$emoji`, the form uses the form builder API
+- `wcf\acp\form\SmileyAddForm::$smileyPath`, the form uses the form builder API
+- `wcf\acp\form\SmileyAddForm::$smileyPath2x`, the form uses the form builder API
+- `wcf\acp\form\SmileyAddForm::$categoryNodeTree`, the form uses the form builder API
+- `wcf\acp\form\SmileyAddForm::$fileUpload`, the form uses the form builder API
+- `wcf\acp\form\SmileyAddForm::$fileUpload2x`, the form uses the form builder API
+- `wcf\acp\form\SmileyAddForm::$uploadedFilename`, the form uses the form builder API
+- `wcf\acp\form\SmileyAddForm::$uploadedFilename2x`, the form uses the form builder API
+- `wcf\acp\form\SmileyAddForm::$smiley`, use `wcf\acp\form\SmileyAddForm::$formObject` instead
 
 #### Constants
 
@@ -1331,6 +1361,7 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `WCF.System.Dependency.Manager`, use `WoltLabSuite/Core/Event/Handler` instead
 - `WCF.Upload.Parallel`, use `WoltLabSuite/Core/Upload` instead
 - `WCF.Language.Chooser`, use `WoltLabSuite/Core/Language/Chooser` instead
+- `WoltLabSuite/Core/Ui/ItemList/Filter::$_fragment`
 
 ### Templates
 
@@ -1386,3 +1417,7 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `eventOptionFieldList`
 - `styleChooser`, the style changer is a dropdown that is rendered with the page
 - The PHP function `spl_object_hash()` in templates, use `spl_object_id()` instead
+- The template events `sourceFields` and `sections` of `styleImport`, use the `createForm` event of `wcf\acp\form\StyleImportForm` instead
+- The template event `sections` of `styleGlobalValues`, use the `createForm` event of `wcf\acp\form\StyleGlobalValuesForm` instead
+- The template events `componentFields`, `exportAsPackageFields` and `sections` of `styleExport`, use the `createForm` event of `wcf\acp\form\StyleExportForm` instead
+- The template events `dataFields`, `smileyFileFields`, `smileyFile2xFields` and `sections` of `smileyAdd`, use the `createForm` event of `wcf\acp\form\SmileyAddForm` instead

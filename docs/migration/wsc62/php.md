@@ -1203,6 +1203,48 @@ A trophy without any active filters matches no users.
 
 The legacy conditions of trophies that are not awarded automatically were never evaluated and are deleted during the update of WoltLab Suite Core.
 
+## Smilies
+
+### Builders and Commands
+
+`wcf\data\smiley\SmileyEditor` and `wcf\data\smiley\SmileyAction` are deprecated, smilies are created and modified through the [database object builder](../../php/database-object-builder.md) `wcf\data\smiley\SmileyBuilder` and the commands `CreateSmiley`, `UpdateSmiley`, `DeleteSmiley` and `SetSmileyShowOrder` in the `wcf\command\smiley` namespace.
+The commands fire the PSR-14 events `SmileyCreated`, `SmileyUpdated`, `SmileyDeleting` and `SmileyDeleted` in the `wcf\event\smiley` namespace.
+
+```php
+// Previously
+$action = new SmileyAction([], 'create', [
+    'data' => [
+        'smileyTitle' => 'Foo',
+        'smileyCode' => ':foo:',
+        'aliases' => ":bar:\n:baz:",
+        'smileyPath' => 'images/smilies/foo.png',
+        'packageID' => $packageID,
+    ],
+]);
+$smiley = $action->executeAction()['returnValues'];
+
+// Since 6.3
+$smiley = (new CreateSmiley(
+    SmileyBuilder::forCreate()
+        ->setPackageID($packageID)
+        ->setSmileyTitle([L10nStorage::MONOLINGUAL => 'Foo'])
+        ->setSmileyCode(':foo:')
+        ->setAliases([':bar:', ':baz:'])
+        ->setSmileyPath('images/smilies/foo.png')
+))();
+```
+
+`setImageFile()` and `setImageFile2x()` move an existing file, such as an upload, into the directory of the smilies and set the matching path.
+
+### Title
+
+The title of smilies is stored in the localized storage (`wcf1_smiley_l10n`) instead of language items.
+The column `smileyTitle` of `wcf1_smiley` and the language items `wcf.smiley.title{smileyID}` have been removed.
+Use `Smiley::getTitle()` to output the title and `Smiley::getL10nValues()` to read the values of all languages.
+`wcf\data\smiley\I18nSmileyList` has been replaced by `wcf\data\smiley\L10nSmileyList`, which provides the localized title as the column `smileyTitle` for sorting.
+
+Smilies that are delivered by a package using the name of a language item as their title remain linked to it, see the [smiley PIP](../../package/pip/smiley.md).
+
 ## Polls
 
 Polls are no longer bound to a content object, they are standalone objects that are embedded into messages through the `[poll=ID][/poll]` BBCode.
