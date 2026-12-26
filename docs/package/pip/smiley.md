@@ -12,7 +12,7 @@ Short human readable description of the smiley.
 
 Since WoltLab Suite 6.3, the title may also be the name of a language item to provide a localized title, for example `com.example.foo.smiley.bar`.
 The value is recognized as the name of a language item if it consists of at least three segments that are separated by dots.
-The title of the smiley is updated whenever the language item changes, unless the title has been modified by an administrator.
+The title of the smiley is synchronized with the language item whenever a package is installed or updated or a language is added, unless the title has been modified by an administrator.
 
 ### `<path(2x)?>`
 

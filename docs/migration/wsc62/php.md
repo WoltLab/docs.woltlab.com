@@ -1731,6 +1731,58 @@ Its parameter `notifications` holds the same data as the return value of the for
 $notifications = $parameters['notifications'];
 ```
 
+## BBCodes
+
+### Builders and Commands
+
+`wcf\data\bbcode\BBCodeEditor` and `wcf\data\bbcode\BBCodeAction` are deprecated, BBCodes are created and modified through the [database object builder](../../php/database-object-builder.md) `wcf\data\bbcode\BBCodeBuilder` and the commands `CreateBBCode`, `UpdateBBCode` and `DeleteBBCode` in the `wcf\command\bbcode` namespace.
+The commands fire the PSR-14 events `BBCodeCreated`, `BBCodeUpdated`, `BBCodeDeleting` and `BBCodeDeleted` in the `wcf\event\bbcode` namespace.
+
+Event listeners for the `initializeAction` and `finalizeAction` events of `BBCodeAction` are no longer executed when BBCodes are created, updated or deleted in the ACP.
+Conversely, the deprecated methods `BBCodeAction::create()`, `BBCodeAction::update()` and `BBCodeAction::delete()` do not fire the new events.
+
+```php
+$bbcode = (new CreateBBCode(
+    BBCodeBuilder::forCreate()
+        ->setPackageID($packageID)
+        ->setBbcodeTag('foo')
+        ->setHtmlOpen('span')
+        ->setHtmlClose('span')
+        ->setShowButton(true)
+        ->setButtonLabel([L10nStorage::MONOLINGUAL => 'Foo'])
+        ->setWysiwygIcon('star;false')
+        ->setAttributes([
+            [
+                'attributeHtml' => 'data-foo="%s"',
+                'validationPattern' => '^\d+$',
+                'required' => true,
+                'useText' => false,
+            ],
+        ])
+))();
+```
+
+`setAttributes()` replaces all existing attributes of the BBCode.
+
+### Button Label
+
+The button label of BBCodes is stored in the localized storage (`wcf1_bbcode_l10n`) instead of language items.
+The column `buttonLabel` of `wcf1_bbcode` and the language items `wcf.editor.button.button{bbcodeID}` have been removed.
+Use `BBCode::getButtonLabel()` to output the label and `BBCode::getL10nValues()` to read the values of all languages.
+
+BBCodes that are delivered by a package using the name of a language item as their button label remain linked to it, see the [BBCode PIP](../../package/pip/bbcode.md).
+
+### Base Class
+
+`wcf\data\bbcode\BBCode` extends `wcf\data\CollectionDatabaseObject` and no longer extends `wcf\data\ProcessibleDatabaseObject`.
+`BBCode::getProcessor()` is still available and behaves as before.
+
+### Forms
+
+`wcf\acp\form\BBCodeAddForm` and `wcf\acp\form\BBCodeEditForm` are based on `AbstractDatabaseObjectBuilderForm`.
+Form fields that are added through the `createForm` event must write their value into the builder using `saveValueCallback()`, otherwise the value is not saved.
+Use `loadValueCallback()` if the value cannot be read from the object property of the same name.
+
 ## BBCode Media Providers
 
 The ACP creates, updates and deletes media providers through `wcf\data\bbcode\media\provider\BBCodeMediaProviderBuilder` and the commands `CreateBBCodeMediaProvider`, `UpdateBBCodeMediaProvider` and `DeleteBBCodeMediaProvider` in `wcf\command\bbcode\media\provider` instead of `wcf\data\bbcode\media\provider\BBCodeMediaProviderAction`.

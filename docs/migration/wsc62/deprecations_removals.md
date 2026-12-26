@@ -304,6 +304,8 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\data\page\PageEditor`, use `wcf\data\page\PageBuilder` with the commands in `wcf\command\page` instead
 - `wcf\data\page\content\PageContentAction`, use `wcf\data\page\content\PageContentBuilder` instead
 - `wcf\data\page\content\PageContentEditor`, use `wcf\data\page\content\PageContentBuilder` instead
+- `wcf\data\bbcode\BBCodeAction`, use `wcf\data\bbcode\BBCodeBuilder` with the commands in `wcf\command\bbcode` instead
+- `wcf\data\bbcode\BBCodeEditor`, use `wcf\data\bbcode\BBCodeBuilder` instead
 
 #### Methods
 
@@ -1044,6 +1046,8 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\acp\form\PageAddForm::validateParentPageID()`, the form uses the form builder API
 - `wcf\acp\form\PageAddForm::validateTitle()`, the form uses the form builder API
 - `wcf\acp\form\PageEditForm::validateOverrideApplicationPackageID()`, the form uses the form builder API
+- `wcf\acp\form\BBCodeAddForm::readButtonLabelFormParameter()`, the form uses the form builder API
+- `wcf\acp\form\BBCodeAddForm::validateBBCodeTagUsage()`, the form uses the form builder API
 
 #### Properties
 
@@ -1182,6 +1186,19 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\acp\form\PageEditForm::$overrideApplicationPackageID`, the form uses the form builder API
 - `wcf\acp\form\PageEditForm::$page`, use `wcf\acp\form\PageEditForm::$formObject` instead
 - `wcf\acp\form\PageEditForm::$supportsCustomUrl`
+- `wcf\data\bbcode\BBCode::$buttonLabel`, use `wcf\data\bbcode\BBCode::getButtonLabel()` or `wcf\data\bbcode\BBCode::getL10nValues()` instead
+- `wcf\acp\form\BBCodeAddForm::$attributes`, the form uses the form builder API
+- `wcf\acp\form\BBCodeAddForm::$bbcodeTag`, the form uses the form builder API
+- `wcf\acp\form\BBCodeAddForm::$buttonLabel`, the form uses the form builder API
+- `wcf\acp\form\BBCodeAddForm::$className`, the form uses the form builder API
+- `wcf\acp\form\BBCodeAddForm::$htmlClose`, the form uses the form builder API
+- `wcf\acp\form\BBCodeAddForm::$htmlOpen`, the form uses the form builder API
+- `wcf\acp\form\BBCodeAddForm::$isBlockElement`, the form uses the form builder API
+- `wcf\acp\form\BBCodeAddForm::$isSourceCode`, the form uses the form builder API
+- `wcf\acp\form\BBCodeAddForm::$showButton`, the form uses the form builder API
+- `wcf\acp\form\BBCodeAddForm::$wysiwygIcon`, the form uses the form builder API
+- `wcf\acp\form\BBCodeEditForm::$bbcode`, use `wcf\acp\form\BBCodeEditForm::$formObject` instead
+- `wcf\system\package\plugin\BBCodePackageInstallationPlugin::$attributes`
 
 #### Constants
 

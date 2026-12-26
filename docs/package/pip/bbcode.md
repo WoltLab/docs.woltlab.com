@@ -41,6 +41,10 @@ Name of the Font Awesome icon class or path to a `gif`, `jpg`, `jpeg`, `png`, or
 
 Explanatory text to show when hovering the icon.
 
+The label may also be the name of a language item to provide a localized label, for example `wcf.editor.button.example`.
+Since WoltLab Suite 6.3, the value is recognized as the name of a language item if it consists of at least three segments that are separated by dots.
+The label of the button is synchronized with the language item whenever a package is installed or updated or a language is added, unless the label has been modified by an administrator.
+
 ### `<sourcecode>`
 
 !!! warning "Do not set this to `1` if you don't specify a PHP class for processing. You must perform XSS sanitizing yourself!"
