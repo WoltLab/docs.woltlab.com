@@ -1805,6 +1805,15 @@ Conversely, the deprecated methods `PackageUpdateServerAction::create()`, `Packa
 Form fields that are added through the `createForm` event must write their value into the builder using `saveValueCallback()`, otherwise the value is not saved.
 Use `loadValueCallback()` if the value cannot be read from the object property of the same name.
 
+## Searching for Packages
+
+The ACP searches for installable packages and refreshes the package lists through the RPC endpoints `GET /core/packages/search` and `POST /core/packages/refresh` instead of `wcf\data\package\update\PackageUpdateAction`.
+Event listeners for the `initializeAction`, `validateAction` and `finalizeAction` events of `PackageUpdateAction` are no longer executed for the actions `search` and `refreshDatabase`.
+Use `wcf\system\package\InstallablePackageResolver::search()` to search for installable packages in PHP.
+
+The search result is rendered by the templates `shared_packageSearchResultList` and `shared_packageSearchResultListItems`, which replace the ACP templates `packageSearchResultList` and `packageSearchResultListItems`.
+Template listeners for the event `headColumns` must use the new template name and the environment `user` instead of `admin`.
+
 ## Templates
 
 Customized templates are created, updated and deleted through `wcf\data\template\TemplateBuilder` and the commands `CreateTemplate`, `UpdateTemplate` and `DeleteTemplate` in `wcf\command\template` instead of `wcf\data\template\TemplateAction` and `wcf\data\template\TemplateEditor`.

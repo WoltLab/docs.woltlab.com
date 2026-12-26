@@ -309,6 +309,7 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\data\bbcode\BBCodeAction`, use `wcf\data\bbcode\BBCodeBuilder` with the commands in `wcf\command\bbcode` instead
 - `wcf\data\bbcode\BBCodeEditor`, use `wcf\data\bbcode\BBCodeBuilder` instead
 - `wcf\data\bbcode\MessagePreviewAction`, use the RPC endpoint `wcf\system\endpoint\controller\core\messages\RenderMessagePreview` instead
+- `wcf\data\package\update\PackageUpdateEditor`, use `wcf\data\package\update\PackageUpdateBuilder` instead
 
 #### Methods
 
@@ -438,6 +439,10 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\data\search\keyword\SearchKeywordAction::registerSearch()`, use `wcf\command\search\keyword\RegisterSearchKeyword` instead ([WoltLab/WCF#6769](https://github.com/WoltLab/WCF/issues/6769))
 - `wcf\data\page\PageAction::create()`, use `wcf\command\page\CreatePage` instead
 - `wcf\data\page\PageAction::update()`, use `wcf\command\page\UpdatePage` instead
+- `wcf\data\package\update\PackageUpdateAction::search()`, use `wcf\system\package\InstallablePackageResolver::search()` instead
+- `wcf\data\package\update\PackageUpdateAction::canInstall()`, use `wcf\system\package\InstallablePackageResolver::resolve()` instead
+- `wcf\data\package\update\PackageUpdateAction::getResultList()`, use `wcf\system\package\InstallablePackageResolver::resolve()` instead
+- `wcf\data\package\update\PackageUpdateAction::refreshDatabase()`, use `wcf\system\package\PackageUpdateDispatcher::refreshPackageDatabase()` instead
 
 #### Properties
 
@@ -1489,3 +1494,5 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `eventOptionFieldList`
 - `styleChooser`, the style changer is a dropdown that is rendered with the page
 - The PHP function `spl_object_hash()` in templates, use `spl_object_id()` instead
+- `packageSearchResultList`, use `shared_packageSearchResultList` instead
+- `packageSearchResultListItems`, use `shared_packageSearchResultListItems` instead
