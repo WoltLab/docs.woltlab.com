@@ -1469,9 +1469,3 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `eventOptionFieldList`
 - `styleChooser`, the style changer is a dropdown that is rendered with the page
 - The PHP function `spl_object_hash()` in templates, use `spl_object_id()` instead
-- The template events `sourceFields` and `sections` of `styleImport`, use the `createForm` event of `wcf\acp\form\StyleImportForm` instead
-- The template event `sections` of `styleGlobalValues`, use the `createForm` event of `wcf\acp\form\StyleGlobalValuesForm` instead
-- The template events `componentFields`, `exportAsPackageFields` and `sections` of `styleExport`, use the `createForm` event of `wcf\acp\form\StyleExportForm` instead
-- The template events `dataFields`, `smileyFileFields`, `smileyFile2xFields` and `sections` of `smileyAdd`, use the `createForm` event of `wcf\acp\form\SmileyAddForm` instead
-- `__pageAddContent` in the ACP, the form uses the form builder API
-- All template events of `pageAdd` except for `contentHeaderNavigation`, use the `createForm` event of `wcf\acp\form\PageAddForm` instead
