@@ -5050,10 +5050,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#searching-for-packages" class="md-nav__link">
+  <a href="#package-search-installation-and-update" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Searching for Packages
+        Package Search, Installation and Update
       
     </span>
   </a>
@@ -8034,10 +8034,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#searching-for-packages" class="md-nav__link">
+  <a href="#package-search-installation-and-update" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Searching for Packages
+        Package Search, Installation and Update
       
     </span>
   </a>
@@ -10393,12 +10393,42 @@ Conversely, the deprecated methods <code>PackageUpdateServerAction::create()</co
 <p><code>wcf\acp\form\PackageUpdateServerAddForm</code> and <code>wcf\acp\form\PackageUpdateServerEditForm</code> are based on <code>AbstractDatabaseObjectBuilderForm</code>.
 Form fields that are added through the <code>createForm</code> event must write their value into the builder using <code>saveValueCallback()</code>, otherwise the value is not saved.
 Use <code>loadValueCallback()</code> if the value cannot be read from the object property of the same name.</p>
-<h2 id="searching-for-packages">Searching for Packages<a class="headerlink" href="#searching-for-packages" title="Permanent link">#</a></h2>
-<p>The ACP searches for installable packages and refreshes the package lists through the RPC endpoints <code>GET /core/packages/search</code> and <code>POST /core/packages/refresh</code> instead of <code>wcf\data\package\update\PackageUpdateAction</code>.
-Event listeners for the <code>initializeAction</code>, <code>validateAction</code> and <code>finalizeAction</code> events of <code>PackageUpdateAction</code> are no longer executed for the actions <code>search</code> and <code>refreshDatabase</code>.
+<h2 id="package-search-installation-and-update">Package Search, Installation and Update<a class="headerlink" href="#package-search-installation-and-update" title="Permanent link">#</a></h2>
+<p>The ACP uses RPC endpoints instead of <code>wcf\data\package\update\PackageUpdateAction</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Endpoint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>search</code></td>
+<td><code>GET /core/packages/search</code></td>
+</tr>
+<tr>
+<td><code>refreshDatabase</code></td>
+<td><code>POST /core/packages/refresh</code></td>
+</tr>
+<tr>
+<td><code>prepareInstallation</code></td>
+<td><code>POST /core/packages/prepare</code> with the <code>action</code> <code>install</code></td>
+</tr>
+<tr>
+<td><code>prepareUpdate</code></td>
+<td><code>POST /core/packages/prepare</code> with the <code>action</code> <code>update</code></td>
+</tr>
+</tbody>
+</table>
+<p>Event listeners for the <code>initializeAction</code>, <code>validateAction</code> and <code>finalizeAction</code> events of <code>PackageUpdateAction</code> are no longer executed for these actions.
 Use <code>wcf\system\package\InstallablePackageResolver::search()</code> to search for installable packages in PHP.</p>
-<p>The search result is rendered by the templates <code>shared_packageSearchResultList</code> and <code>shared_packageSearchResultListItems</code>, which replace the ACP templates <code>packageSearchResultList</code> and <code>packageSearchResultListItems</code>.
-Template listeners for the event <code>headColumns</code> must use the new template name and the environment <code>user</code> instead of <code>admin</code>.</p>
+<p>Permanently storing the credentials for a package server that rejected a download requires the permission <code>admin.configuration.package.canEditServer</code>.
+This also applies to the deprecated actions <code>prepareInstallation</code> and <code>prepareUpdate</code>.</p>
+<p><code>wcf\system\package\PackageUpdateDispatcher::getPackageUpdateVersions()</code> throws <code>wcf\system\package\exception\UnknownPackage</code>, a child class of <code>SystemException</code>, if the package is not available.
+<code>wcf\system\package\PackageInstallationScheduler::buildPackageInstallationStack()</code> throws a <code>NamedUserException</code> instead of a <code>SystemException</code> if the download of a package fails or if the package does not contain valid installation instructions.</p>
+<p>The templates used by these actions are no longer ACP templates, their names are prefixed with <code>shared_</code>.
+Template listeners for the event <code>headColumns</code> of <code>packageSearchResultList</code> must use the template name <code>shared_packageSearchResultList</code> and the environment <code>user</code> instead of <code>admin</code>.</p>
 <h2 id="templates">Templates<a class="headerlink" href="#templates" title="Permanent link">#</a></h2>
 <p>Customized templates are created, updated and deleted through <code>wcf\data\template\TemplateBuilder</code> and the commands <code>CreateTemplate</code>, <code>UpdateTemplate</code> and <code>DeleteTemplate</code> in <code>wcf\command\template</code> instead of <code>wcf\data\template\TemplateAction</code> and <code>wcf\data\template\TemplateEditor</code>.
 The commands also take care of the template file and the compiled templates.
