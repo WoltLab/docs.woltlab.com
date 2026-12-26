@@ -4967,6 +4967,67 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#bbcodes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BBCodes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="BBCodes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#builders-and-commands_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Builders and Commands
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#button-label" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Button Label
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#base-class" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Base Class
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#forms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Forms
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#bbcode-media-providers" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7879,6 +7940,67 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#bbcodes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BBCodes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="BBCodes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#builders-and-commands_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Builders and Commands
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#button-label" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Button Label
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#base-class" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Base Class
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#forms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Forms
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#bbcode-media-providers" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -10178,6 +10300,61 @@ Its parameter <code>notifications</code> holds the same data as the return value
 <span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="sd">/** @var array&lt;int, array{isNew: bool, object: \wcf\data\user\notification\UserNotification}&gt; $notifications */</span>
 <span class="nv">$notifications</span> <span class="o">=</span> <span class="nv">$parameters</span><span class="p">[</span><span class="s1">'notifications'</span><span class="p">];</span>
 </code></pre></div></td></tr></table></div>
+<h2 id="bbcodes">BBCodes<a class="headerlink" href="#bbcodes" title="Permanent link">#</a></h2>
+<h3 id="builders-and-commands_3">Builders and Commands<a class="headerlink" href="#builders-and-commands_3" title="Permanent link">#</a></h3>
+<p><code>wcf\data\bbcode\BBCodeEditor</code> and <code>wcf\data\bbcode\BBCodeAction</code> are deprecated, BBCodes are created and modified through the <a href="../../../php/database-object-builder/">database object builder</a> <code>wcf\data\bbcode\BBCodeBuilder</code> and the commands <code>CreateBBCode</code>, <code>UpdateBBCode</code> and <code>DeleteBBCode</code> in the <code>wcf\command\bbcode</code> namespace.
+The commands fire the PSR-14 events <code>BBCodeCreated</code>, <code>BBCodeUpdated</code>, <code>BBCodeDeleting</code> and <code>BBCodeDeleted</code> in the <code>wcf\event\bbcode</code> namespace.</p>
+<p>Event listeners for the <code>initializeAction</code> and <code>finalizeAction</code> events of <code>BBCodeAction</code> are no longer executed when BBCodes are created, updated or deleted in the ACP.
+Conversely, the deprecated methods <code>BBCodeAction::create()</code>, <code>BBCodeAction::update()</code> and <code>BBCodeAction::delete()</code> do not fire the new events.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nv">$bbcode</span> <span class="o">=</span> <span class="p">(</span><span class="k">new</span> <span class="nx">CreateBBCode</span><span class="p">(</span>
+    <span class="nx">BBCodeBuilder</span><span class="o">::</span><span class="na">forCreate</span><span class="p">()</span>
+        <span class="o">-&gt;</span><span class="na">setPackageID</span><span class="p">(</span><span class="nv">$packageID</span><span class="p">)</span>
+        <span class="o">-&gt;</span><span class="na">setBbcodeTag</span><span class="p">(</span><span class="s1">'foo'</span><span class="p">)</span>
+        <span class="o">-&gt;</span><span class="na">setHtmlOpen</span><span class="p">(</span><span class="s1">'span'</span><span class="p">)</span>
+        <span class="o">-&gt;</span><span class="na">setHtmlClose</span><span class="p">(</span><span class="s1">'span'</span><span class="p">)</span>
+        <span class="o">-&gt;</span><span class="na">setShowButton</span><span class="p">(</span><span class="k">true</span><span class="p">)</span>
+        <span class="o">-&gt;</span><span class="na">setButtonLabel</span><span class="p">([</span><span class="nx">L10nStorage</span><span class="o">::</span><span class="na">MONOLINGUAL</span> <span class="o">=&gt;</span> <span class="s1">'Foo'</span><span class="p">])</span>
+        <span class="o">-&gt;</span><span class="na">setWysiwygIcon</span><span class="p">(</span><span class="s1">'star;false'</span><span class="p">)</span>
+        <span class="o">-&gt;</span><span class="na">setAttributes</span><span class="p">([</span>
+            <span class="p">[</span>
+                <span class="s1">'attributeHtml'</span> <span class="o">=&gt;</span> <span class="s1">'data-foo="%s"'</span><span class="p">,</span>
+                <span class="s1">'validationPattern'</span> <span class="o">=&gt;</span> <span class="s1">'^\d+$'</span><span class="p">,</span>
+                <span class="s1">'required'</span> <span class="o">=&gt;</span> <span class="k">true</span><span class="p">,</span>
+                <span class="s1">'useText'</span> <span class="o">=&gt;</span> <span class="k">false</span><span class="p">,</span>
+            <span class="p">],</span>
+        <span class="p">])</span>
+<span class="p">))();</span>
+</code></pre></div></td></tr></table></div>
+<p><code>setAttributes()</code> replaces all existing attributes of the BBCode.</p>
+<h3 id="button-label">Button Label<a class="headerlink" href="#button-label" title="Permanent link">#</a></h3>
+<p>The button label of BBCodes is stored in the localized storage (<code>wcf1_bbcode_l10n</code>) instead of language items.
+The column <code>buttonLabel</code> of <code>wcf1_bbcode</code> and the language items <code>wcf.editor.button.button{bbcodeID}</code> have been removed.
+Use <code>BBCode::getButtonLabel()</code> to output the label and <code>BBCode::getL10nValues()</code> to read the values of all languages.</p>
+<p>BBCodes that are delivered by a package using the name of a language item as their button label remain linked to it, see the <a href="../../../package/pip/bbcode/">BBCode PIP</a>.</p>
+<h3 id="base-class">Base Class<a class="headerlink" href="#base-class" title="Permanent link">#</a></h3>
+<p><code>wcf\data\bbcode\BBCode</code> extends <code>wcf\data\CollectionDatabaseObject</code> and no longer extends <code>wcf\data\ProcessibleDatabaseObject</code>.
+<code>BBCode::getProcessor()</code> is still available and behaves as before.</p>
+<h3 id="forms">Forms<a class="headerlink" href="#forms" title="Permanent link">#</a></h3>
+<p><code>wcf\acp\form\BBCodeAddForm</code> and <code>wcf\acp\form\BBCodeEditForm</code> are based on <code>AbstractDatabaseObjectBuilderForm</code>.
+Form fields that are added through the <code>createForm</code> event must write their value into the builder using <code>saveValueCallback()</code>, otherwise the value is not saved.
+Use <code>loadValueCallback()</code> if the value cannot be read from the object property of the same name.</p>
 <h2 id="bbcode-media-providers">BBCode Media Providers<a class="headerlink" href="#bbcode-media-providers" title="Permanent link">#</a></h2>
 <p>The ACP creates, updates and deletes media providers through <code>wcf\data\bbcode\media\provider\BBCodeMediaProviderBuilder</code> and the commands <code>CreateBBCodeMediaProvider</code>, <code>UpdateBBCodeMediaProvider</code> and <code>DeleteBBCodeMediaProvider</code> in <code>wcf\command\bbcode\media\provider</code> instead of <code>wcf\data\bbcode\media\provider\BBCodeMediaProviderAction</code>.
 Event listeners for the <code>initializeAction</code> and <code>finalizeAction</code> events of <code>BBCodeMediaProviderAction</code> are no longer executed for the actions <code>create</code>, <code>update</code> and <code>delete</code>, use the PSR-14 events <code>BBCodeMediaProviderCreated</code>, <code>BBCodeMediaProviderUpdated</code>, <code>BBCodeMediaProviderDeleting</code> and <code>BBCodeMediaProviderDeleted</code> in <code>wcf\event\bbcode\media\provider</code> instead.
@@ -10227,7 +10404,7 @@ Use <code>loadValueCallback()</code> if the value cannot be read from the object
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    2026-12-24
+    2026-12-26
   </span>
 
     
