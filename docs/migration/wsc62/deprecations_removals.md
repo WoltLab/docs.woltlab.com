@@ -304,6 +304,8 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\data\page\PageEditor`, use `wcf\data\page\PageBuilder` with the commands in `wcf\command\page` instead
 - `wcf\data\page\content\PageContentAction`, use `wcf\data\page\content\PageContentBuilder` instead
 - `wcf\data\page\content\PageContentEditor`, use `wcf\data\page\content\PageContentBuilder` instead
+- `wcf\data\package\update\version\PackageUpdateVersionAction`, use `wcf\data\package\update\version\PackageUpdateVersionBuilder` instead
+- `wcf\data\package\update\version\PackageUpdateVersionEditor`, use `wcf\data\package\update\version\PackageUpdateVersionBuilder` instead
 - `wcf\data\bbcode\BBCodeAction`, use `wcf\data\bbcode\BBCodeBuilder` with the commands in `wcf\command\bbcode` instead
 - `wcf\data\bbcode\BBCodeEditor`, use `wcf\data\bbcode\BBCodeBuilder` instead
 
