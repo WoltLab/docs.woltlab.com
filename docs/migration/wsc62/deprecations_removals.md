@@ -308,6 +308,7 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\data\package\update\version\PackageUpdateVersionEditor`, use `wcf\data\package\update\version\PackageUpdateVersionBuilder` instead
 - `wcf\data\bbcode\BBCodeAction`, use `wcf\data\bbcode\BBCodeBuilder` with the commands in `wcf\command\bbcode` instead
 - `wcf\data\bbcode\BBCodeEditor`, use `wcf\data\bbcode\BBCodeBuilder` instead
+- `wcf\data\bbcode\MessagePreviewAction`, use the RPC endpoint `wcf\system\endpoint\controller\core\messages\RenderMessagePreview` instead
 
 #### Methods
 
