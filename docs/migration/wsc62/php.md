@@ -1805,14 +1805,28 @@ Conversely, the deprecated methods `PackageUpdateServerAction::create()`, `Packa
 Form fields that are added through the `createForm` event must write their value into the builder using `saveValueCallback()`, otherwise the value is not saved.
 Use `loadValueCallback()` if the value cannot be read from the object property of the same name.
 
-## Searching for Packages
+## Package Search, Installation and Update
 
-The ACP searches for installable packages and refreshes the package lists through the RPC endpoints `GET /core/packages/search` and `POST /core/packages/refresh` instead of `wcf\data\package\update\PackageUpdateAction`.
-Event listeners for the `initializeAction`, `validateAction` and `finalizeAction` events of `PackageUpdateAction` are no longer executed for the actions `search` and `refreshDatabase`.
+The ACP uses RPC endpoints instead of `wcf\data\package\update\PackageUpdateAction`:
+
+| Action | Endpoint |
+|---|---|
+| `search` | `GET /core/packages/search` |
+| `refreshDatabase` | `POST /core/packages/refresh` |
+| `prepareInstallation` | `POST /core/packages/prepare` with the `action` `install` |
+| `prepareUpdate` | `POST /core/packages/prepare` with the `action` `update` |
+
+Event listeners for the `initializeAction`, `validateAction` and `finalizeAction` events of `PackageUpdateAction` are no longer executed for these actions.
 Use `wcf\system\package\InstallablePackageResolver::search()` to search for installable packages in PHP.
 
-The search result is rendered by the templates `shared_packageSearchResultList` and `shared_packageSearchResultListItems`, which replace the ACP templates `packageSearchResultList` and `packageSearchResultListItems`.
-Template listeners for the event `headColumns` must use the new template name and the environment `user` instead of `admin`.
+Permanently storing the credentials for a package server that rejected a download requires the permission `admin.configuration.package.canEditServer`.
+This also applies to the deprecated actions `prepareInstallation` and `prepareUpdate`.
+
+`wcf\system\package\PackageUpdateDispatcher::getPackageUpdateVersions()` throws `wcf\system\package\exception\UnknownPackage`, a child class of `SystemException`, if the package is not available.
+`wcf\system\package\PackageInstallationScheduler::buildPackageInstallationStack()` throws a `NamedUserException` instead of a `SystemException` if the download of a package fails or if the package does not contain valid installation instructions.
+
+The templates used by these actions are no longer ACP templates, their names are prefixed with `shared_`.
+Template listeners for the event `headColumns` of `packageSearchResultList` must use the template name `shared_packageSearchResultList` and the environment `user` instead of `admin`.
 
 ## Templates
 
