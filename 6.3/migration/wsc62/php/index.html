@@ -4269,6 +4269,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#acp-authentication-for-rpc-endpoints-and-views" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ACP Authentication for RPC Endpoints and Views
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ACP Authentication for RPC Endpoints and Views">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rejected-requests-in-interactions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rejected Requests in Interactions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#auto-discovery-of-rpc-endpoints" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7253,6 +7281,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#acp-authentication-for-rpc-endpoints-and-views" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ACP Authentication for RPC Endpoints and Views
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ACP Authentication for RPC Endpoints and Views">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rejected-requests-in-interactions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rejected Requests in Interactions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#auto-discovery-of-rpc-endpoints" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8496,6 +8552,22 @@ Until then they keep returning <code>true</code>, but throw a <code>BadMethodCal
 <div class="admonition warning">
 <p class="admonition-title">Do not call <code>parent::isAccessible()</code> when the parent class does not implement it itself, the deprecated default implementation throws in debug mode. Views that extend another concrete view, for example <code>ArticleListView</code>, may continue to delegate to their parent.</p>
 </div>
+<h2 id="acp-authentication-for-rpc-endpoints-and-views">ACP Authentication for RPC Endpoints and Views<a class="headerlink" href="#acp-authentication-for-rpc-endpoints-and-views" title="Permanent link">#</a></h2>
+<p>RPC endpoints that replaced actions of the ACP only checked the permissions of the user, but not the reauthentication that is required to access the ACP (<a href="https://github.com/WoltLab/WCF/issues/6810">WoltLab/WCF#6810</a>).
+The endpoints and views that are used exclusively by the ACP now use the new attribute <code>wcf\system\endpoint\RequiresAcpAuthentication</code>.
+This includes the grid views and node tree views in the <code>admin</code> namespaces of WoltLab Suite Core and its apps.</p>
+<p>Existing endpoints and views of third-party packages continue to work without any changes, because the attribute is opt-in.
+It is strongly recommended to add it to all endpoints and views that are used exclusively by the ACP, see <a href="../../../php/api/rpc_api/#restricting-endpoints-to-the-acp">Restricting Endpoints to the ACP</a>.
+Previous versions of WoltLab Suite ignore the attribute, it can be added to packages that support WoltLab Suite 6.2 too.</p>
+<p>Packages are affected if they call one of the restricted endpoints from the frontend, for example <code>DELETE /core/users/{id}</code> or <code>POST /core/cronjobs/{id}/execute</code>.
+These requests are now rejected with the error code <code>permission_denied</code> if the user has no access to the ACP, or <code>acp_reauthentication_required</code> if they are not authenticated for the ACP.
+Provide your own endpoint with the appropriate permission checks if the functionality is required in the frontend.</p>
+<p>Endpoints that are used by both the frontend and the ACP are not restricted, for example those for articles, media and enabling, disabling or unbanning users.</p>
+<h3 id="rejected-requests-in-interactions">Rejected Requests in Interactions<a class="headerlink" href="#rejected-requests-in-interactions" title="Permanent link">#</a></h3>
+<p>Toggles, bulk interactions, <code>WoltLabSuite/Core/Component/ChangeShowOrder</code> and <code>WoltLabSuite/Core/Component/NodeTreeView</code> previously ignored rejected requests and appeared to be successful.
+They now report the error, toggles additionally return to their previous state.
+Bulk interactions stop and report the error only if the ACP authentication has expired.
+Any other error is still not reported, but the entry of the affected object is no longer removed.</p>
 <h2 id="auto-discovery-of-rpc-endpoints">Auto-Discovery of RPC Endpoints<a class="headerlink" href="#auto-discovery-of-rpc-endpoints" title="Permanent link">#</a></h2>
 <p><a href="../../../php/api/rpc_api/">RPC endpoints</a> are now discovered automatically (<a href="https://github.com/WoltLab/WCF/pull/6608">WoltLab/WCF#6608</a>).
 Every class in <code>lib/system/endpoint/controller/</code> of the Core that uses the matching namespace <code>wcf\system\endpoint\controller\…</code> and implements <code>wcf\system\endpoint\IController</code> is registered without any further action.
@@ -10462,7 +10534,7 @@ Use <code>loadValueCallback()</code> if the value cannot be read from the object
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    2026-12-26
+    2026-12-27
   </span>
 
     
