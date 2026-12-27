@@ -313,6 +313,9 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\data\package\update\PackageUpdateEditor`, use `wcf\data\package\update\PackageUpdateBuilder` instead
 - `wcf\data\package\installation\plugin\PackageInstallationPluginAction`, use `wcf\data\package\installation\plugin\PackageInstallationPluginBuilder` instead
 - `wcf\data\package\installation\plugin\PackageInstallationPluginEditor`, use `wcf\data\package\installation\plugin\PackageInstallationPluginBuilder` instead
+- `wbb\system\cache\builder\BoardCacheBuilder`, use `wbb\data\board\BoardCache` instead, or `wbb\data\board\BoardBuilder::resetCache()` to reset the cache
+- `wcf\system\cache\builder\BBCodeCacheBuilder`, use `wcf\data\bbcode\BBCodeCache` instead
+- `wcf\system\cache\builder\ApplicationCacheBuilder`, use `wcf\system\cache\eager\ApplicationCache` instead
 
 #### Methods
 

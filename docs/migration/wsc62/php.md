@@ -1868,3 +1868,7 @@ Conversely, the deprecated methods `TemplateAction::create()`, `TemplateAction::
 `wcf\acp\form\TemplateAddForm` and `wcf\acp\form\TemplateEditForm` are based on `AbstractDatabaseObjectBuilderForm`.
 Form fields that are added through the `createForm` event must write their value into the builder using `saveValueCallback()`, otherwise the value is not saved.
 Use `loadValueCallback()` if the value cannot be read from the object property of the same name.
+
+## HTML Output Processing
+
+`wcf\system\html\output\node\HtmlOutputNodeNormalizer::normalize()` expects a `\DOMDocument` instead of a `\DOMXPath` instance.
