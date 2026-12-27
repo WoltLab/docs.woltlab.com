@@ -316,6 +316,8 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wbb\system\cache\builder\BoardCacheBuilder`, use `wbb\data\board\BoardCache` instead, or `wbb\data\board\BoardBuilder::resetCache()` to reset the cache
 - `wcf\system\cache\builder\BBCodeCacheBuilder`, use `wcf\data\bbcode\BBCodeCache` instead
 - `wcf\system\cache\builder\ApplicationCacheBuilder`, use `wcf\system\cache\eager\ApplicationCache` instead
+- `wcf\data\service\worker\ServiceWorkerAction`, use `wcf\data\service\worker\ServiceWorkerBuilder` with the commands in `wcf\command\service\worker` instead
+- `wcf\data\service\worker\ServiceWorkerEditor`, use `wcf\data\service\worker\ServiceWorkerBuilder` with the commands in `wcf\command\service\worker` instead
 
 #### Methods
 
