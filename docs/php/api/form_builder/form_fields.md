@@ -897,9 +897,13 @@ SingleMediaSelectionFormField::create('example')
 ### `TagFormField`
 
 `TagFormField` is a form field to enter tags.
-The class implements `IAttributeFormField` and `IObjectTypeFormNode`.
-Arrays passed to `TagFormField::values()` can contain tag names as strings and `Tag` objects.
+The class implements `IAttributeFormField`, `ICensorshipFormField`, `IMultipleFormField`, and `IObjectTypeFormNode`.
+Arrays passed to `TagFormField::value()` can contain tag names as strings and `Tag` objects.
 The default label of instances of this class is `wcf.tagging.tags` and their default description is `wcf.tagging.tags.description`.
+
+The number of tags can be limited using `minimumMultiples($minimum)` and `maximumMultiples($maximum)`, by default there is no limit.
+`restricted($restricted = true)` and `isRestricted()` can be used to only offer existing tags instead of accepting arbitrary values.
+This only affects the input element, a custom validator has to be used to check whether the submitted tags exist.
 
 `TagFormField` objects register a [custom form field data processor](validation_data.md#customformfielddataprocessor) to add the array with entered tag names into the `$parameters` array directly using the object property as the array key.
 
