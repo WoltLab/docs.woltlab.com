@@ -142,6 +142,53 @@ final class ValidateUsername implements IController
 }
 ```
 
+### Restricting Endpoints to the ACP
+
+API requests are always processed as frontend requests, even if they are sent by a page of the ACP.
+Checking the permissions alone therefore does not protect an endpoint in the same way as a page in the ACP, because it does not enforce the reauthentication that is required to access the ACP.
+
+Endpoints that are used exclusively by the ACP should use the `wcf\system\endpoint\RequiresAcpAuthentication` class attribute, which is available since WoltLab Suite 6.3:
+
+```php
+#[DeleteRequest('/core/bars/{id:\d+}')]
+#[RequiresAcpAuthentication]
+final class DeleteBar implements IController
+{
+    // …
+}
+```
+
+The request is rejected with a `403 Permission Denied` response before the endpoint is invoked:
+
+| Code                            | Reason                                                                    |
+| ------------------------------- | ------------------------------------------------------------------------- |
+| `permission_denied`             | The user is a guest or lacks the permission `admin.general.canUseAcp`.    |
+| `acp_reauthentication_required` | The user has access to the ACP, but no recent authentication for the ACP. |
+
+The attribute does not replace the permission checks of the endpoint itself.
+
+`fromInfallibleApiRequest()` and `ApiResult.unwrap()` inform the user that a reauthentication is required, see the [TypeScript API for the RPC API](../../javascript/components_rpc_api.md).
+
+!!! warning "Do not use the attribute for endpoints that are used by the frontend too. An interaction provider in the `admin` namespace can be used by a view in the frontend, therefore check all usages of the endpoint first."
+
+#### Restricting Views to the ACP
+
+[Grid views](grid_views.md), [list views](list_views.md) and [node tree views](node_tree_views.md) are requested through generic endpoints that serve both the frontend and the ACP.
+The attribute is supported by the views themselves and is evaluated whenever the view is requested through the API.
+Rendering a view as part of a page is not affected, because pages in the ACP already require the authentication.
+
+```php
+#[RequiresAcpAuthentication]
+final class BarGridView extends AbstractGridView
+{
+    // …
+}
+```
+
+The attribute is not inherited, it must be repeated for classes that extend an endpoint or a view with this attribute.
+
+Custom endpoints that receive the name of a class can call `RequiresAcpAuthentication::enforce($className)` to evaluate the attribute of that class.
+
 ### Auto-Discovery of Endpoints
 
 Since WoltLab Suite 6.3, endpoints are discovered automatically and do not need to be registered.

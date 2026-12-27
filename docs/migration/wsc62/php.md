@@ -349,6 +349,29 @@ Until then they keep returning `true`, but throw a `BadMethodCallException` if b
 
 !!! warning "Do not call `parent::isAccessible()` when the parent class does not implement it itself, the deprecated default implementation throws in debug mode. Views that extend another concrete view, for example `ArticleListView`, may continue to delegate to their parent."
 
+## ACP Authentication for RPC Endpoints and Views
+
+RPC endpoints that replaced actions of the ACP only checked the permissions of the user, but not the reauthentication that is required to access the ACP ([WoltLab/WCF#6810](https://github.com/WoltLab/WCF/issues/6810)).
+The endpoints and views that are used exclusively by the ACP now use the new attribute `wcf\system\endpoint\RequiresAcpAuthentication`.
+This includes the grid views and node tree views in the `admin` namespaces of WoltLab Suite Core and its apps.
+
+Existing endpoints and views of third-party packages continue to work without any changes, because the attribute is opt-in.
+It is strongly recommended to add it to all endpoints and views that are used exclusively by the ACP, see [Restricting Endpoints to the ACP](../../php/api/rpc_api.md#restricting-endpoints-to-the-acp).
+Previous versions of WoltLab Suite ignore the attribute, it can be added to packages that support WoltLab Suite 6.2 too.
+
+Packages are affected if they call one of the restricted endpoints from the frontend, for example `DELETE /core/users/{id}` or `POST /core/cronjobs/{id}/execute`.
+These requests are now rejected with the error code `permission_denied` if the user has no access to the ACP, or `acp_reauthentication_required` if they are not authenticated for the ACP.
+Provide your own endpoint with the appropriate permission checks if the functionality is required in the frontend.
+
+Endpoints that are used by both the frontend and the ACP are not restricted, for example those for articles, media and enabling, disabling or unbanning users.
+
+### Rejected Requests in Interactions
+
+Toggles, bulk interactions, `WoltLabSuite/Core/Component/ChangeShowOrder` and `WoltLabSuite/Core/Component/NodeTreeView` previously ignored rejected requests and appeared to be successful.
+They now report the error, toggles additionally return to their previous state.
+Bulk interactions stop and report the error only if the ACP authentication has expired.
+Any other error is still not reported, but the entry of the affected object is no longer removed.
+
 ## Auto-Discovery of RPC Endpoints
 
 [RPC endpoints](../../php/api/rpc_api.md) are now discovered automatically ([WoltLab/WCF#6608](https://github.com/WoltLab/WCF/pull/6608)).
@@ -1845,3 +1868,7 @@ Conversely, the deprecated methods `TemplateAction::create()`, `TemplateAction::
 `wcf\acp\form\TemplateAddForm` and `wcf\acp\form\TemplateEditForm` are based on `AbstractDatabaseObjectBuilderForm`.
 Form fields that are added through the `createForm` event must write their value into the builder using `saveValueCallback()`, otherwise the value is not saved.
 Use `loadValueCallback()` if the value cannot be read from the object property of the same name.
+
+## HTML Output Processing
+
+`wcf\system\html\output\node\HtmlOutputNodeNormalizer::normalize()` expects a `\DOMDocument` instead of a `\DOMXPath` instance.
