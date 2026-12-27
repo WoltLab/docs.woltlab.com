@@ -77,6 +77,8 @@ The following methods can be overridden:
 - `getNodeIcon(IObjectTreeNode $node): string` returns the icon of the given node, or an empty string if the node has no icon.
 - `getParameters(): array` returns additional parameters which uniquely identify this view instance (see [Additional Parameters](#additional-parameters)).
 
+Views that are used exclusively by the ACP should be [restricted to the ACP](rpc_api.md#restricting-views-to-the-acp).
+
 ### AbstractNodeTreeViewPage
 
 A node tree view can be displayed on a page by inheriting from `AbstractNodeTreeViewPage`.

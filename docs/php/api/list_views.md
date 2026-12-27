@@ -62,6 +62,8 @@ Example `exampleListItems.tpl`:
 {/foreach}
 ```
 
+Views that are used exclusively by the ACP should be [restricted to the ACP](rpc_api.md#restricting-views-to-the-acp).
+
 ### AbstractListViewPage
 
 A list view can be displayed on a page by inheriting from `AbstractListViewPage`.
