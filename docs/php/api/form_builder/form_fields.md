@@ -689,6 +689,7 @@ __The field supports other settings:__
 - `bigPreview($bigPreview = true)` and `isBigPreview()` can be used to set and check if the big preview is enabled. The big preview can only be enabled if single file upload is enabled and the file processor only supports images.
 - `context(array $context)` and `getContext()` can be used to set and get the context of the file processor.
 - `singleFileUpload($singleFileUpload = true)` and `isSingleFileUpload()` can be used to set and check if only one file can be uploaded.
+- `sortable($sortable = true)` and `isSortable()` can be used to set and check if the files can be sorted by drag and drop. The file IDs in the field value are in the order chosen by the user. Sorting cannot be combined with single file upload. (Since WoltLab Suite 6.3)
 
 #### Single File Upload
 
