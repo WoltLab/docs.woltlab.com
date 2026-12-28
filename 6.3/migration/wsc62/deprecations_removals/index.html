@@ -6851,6 +6851,19 @@
 <li><code>wcf\system\cache\builder\ApplicationCacheBuilder</code>, use <code>wcf\system\cache\eager\ApplicationCache</code> instead</li>
 <li><code>wcf\data\service\worker\ServiceWorkerAction</code>, use <code>wcf\data\service\worker\ServiceWorkerBuilder</code> with the commands in <code>wcf\command\service\worker</code> instead</li>
 <li><code>wcf\data\service\worker\ServiceWorkerEditor</code>, use <code>wcf\data\service\worker\ServiceWorkerBuilder</code> with the commands in <code>wcf\command\service\worker</code> instead</li>
+<li><code>wcf\system\condition\UserAvatarCondition</code>, use <code>wcf\system\object\filter\user\UserAvatarObjectFilter</code> instead</li>
+<li><code>wcf\system\condition\UserCoverPhotoCondition</code>, use <code>wcf\system\object\filter\user\UserCoverPhotoObjectFilter</code> instead</li>
+<li><code>wcf\system\condition\UserEmailCondition</code>, use <code>wcf\system\object\filter\user\UserEmailObjectFilter</code> instead</li>
+<li><code>wcf\system\condition\UserIntegerPropertyCondition</code>, use <code>wcf\system\object\filter\user\UserIntegerPropertyObjectFilter</code> instead</li>
+<li><code>wcf\system\condition\UserLanguageCondition</code>, use <code>wcf\system\object\filter\user\UserLanguageObjectFilter</code> instead</li>
+<li><code>wcf\system\condition\UserRegistrationDateCondition</code>, use <code>wcf\system\object\filter\user\UserRegistrationDateObjectFilter</code> instead</li>
+<li><code>wcf\system\condition\UserRegistrationDateIntervalCondition</code>, use <code>wcf\system\object\filter\user\UserRegistrationDaysObjectFilter</code> instead</li>
+<li><code>wcf\system\condition\UserSignatureCondition</code>, use <code>wcf\system\object\filter\user\UserSignatureObjectFilter</code> instead</li>
+<li><code>wcf\system\condition\UserStateCondition</code>, use <code>wcf\system\object\filter\user\UserActivatedObjectFilter</code>, <code>wcf\system\object\filter\user\UserBannedObjectFilter</code> or <code>wcf\system\object\filter\user\UserEmailConfirmedObjectFilter</code> instead</li>
+<li><code>wcf\system\condition\UserTimestampPropertyCondition</code>, use <code>wcf\system\object\filter\user\UserLastActivityTimeObjectFilter</code> instead</li>
+<li><code>wcf\system\condition\UserTrophyCondition</code>, use <code>wcf\system\object\filter\user\UserTrophyObjectFilter</code> or <code>wcf\system\object\filter\user\UserNoTrophyObjectFilter</code> instead</li>
+<li><code>wcf\system\condition\UserUsernameCondition</code>, use <code>wcf\system\object\filter\user\UserUsernameObjectFilter</code> instead</li>
+<li><code>wcf\system\bulk\processing\user\UserBulkProcessableObjectType</code></li>
 <li><code>wcf\data\acp\template\ACPTemplateAction</code>, use <code>wcf\data\acp\template\ACPTemplateBuilder</code> instead</li>
 <li><code>wcf\data\acp\template\ACPTemplateEditor</code>, use <code>wcf\data\acp\template\ACPTemplateBuilder</code> instead</li>
 </ul>
@@ -7027,6 +7040,7 @@
 <li><code>com.woltlab.wcf.condition.userSearch</code>, use the event <code>wcf\event\gridView\admin\UserGridViewInitialized</code> to add filters to the user list instead</li>
 <li><code>com.woltlab.wcf.condition.trophy</code>, use the event <code>wcf\event\trophy\TrophyObjectFilterCollecting</code> to add filters to the conditions of trophies instead</li>
 <li><code>com.woltlab.wcf.poll</code>, use standalone polls that are embedded through the <code>[poll]</code> BBCode instead</li>
+<li><code>com.woltlab.wcf.bulkProcessing.user.condition</code>, use <code>wcf\event\user\bulk\processing\UserBulkProcessingObjectFilterCollecting</code> instead</li>
 </ul>
 <h4 id="options">Options<a class="headerlink" href="#options" title="Permanent link">#</a></h4>
 <ul>
@@ -7600,6 +7614,7 @@
 <li><code>wcf\acp\form\PageEditForm::validateOverrideApplicationPackageID()</code>, the form uses the form builder API</li>
 <li><code>wcf\acp\form\BBCodeAddForm::readButtonLabelFormParameter()</code>, the form uses the form builder API</li>
 <li><code>wcf\acp\form\BBCodeAddForm::validateBBCodeTagUsage()</code>, the form uses the form builder API</li>
+<li><code>wcf\system\worker\MailWorker::sendMail()</code></li>
 </ul>
 <h4 id="properties_1">Properties<a class="headerlink" href="#properties_1" title="Permanent link">#</a></h4>
 <ul>
@@ -7751,6 +7766,7 @@
 <li><code>wcf\acp\form\BBCodeAddForm::$wysiwygIcon</code>, the form uses the form builder API</li>
 <li><code>wcf\acp\form\BBCodeEditForm::$bbcode</code>, use <code>wcf\acp\form\BBCodeEditForm::$formObject</code> instead</li>
 <li><code>wcf\system\package\plugin\BBCodePackageInstallationPlugin::$attributes</code></li>
+<li><code>wcf\system\bulk\processing\user\SendMailUserBulkProcessingAction::$mailID</code></li>
 </ul>
 <h4 id="constants_1">Constants<a class="headerlink" href="#constants_1" title="Permanent link">#</a></h4>
 <ul>
@@ -7791,6 +7807,7 @@
 <li><code>com.woltlab.gallery.displayMode</code> (<code>com.woltlab.gallery.box.imageList.condition</code>)</li>
 <li><code>com.woltlab.gallery.activityPointEvent.video</code> and <code>com.woltlab.gallery.activityPointEvent.videoLink</code> (<code>com.woltlab.wcf.user.activityPointEvent</code>)</li>
 <li><code>com.woltlab.gallery.videos</code> (<code>com.woltlab.wcf.condition.userGroupAssignment</code>, <code>com.woltlab.wcf.condition.notice</code> and <code>com.woltlab.wcf.condition.userSearch</code>)</li>
+<li><code>com.woltlab.wcf.bulkProcessing.user</code> (<code>com.woltlab.wcf.bulkProcessableObject</code>)</li>
 </ul>
 <h3 id="javascript_1">JavaScript<a class="headerlink" href="#javascript_1" title="Permanent link">#</a></h3>
 <ul>
@@ -8044,6 +8061,9 @@
 <li><code>packageUpdateUnauthorized</code>, use <code>shared_packageUpdateUnauthorized</code> instead</li>
 <li><code>packageUpdateUnauthorizedPaidUpgrade</code>, use <code>shared_packageUpdateUnauthorizedPaidUpgrade</code> instead</li>
 <li><code>packageUpdateUnauthorizedPurchaseRequired</code>, use <code>shared_packageUpdateUnauthorizedPurchaseRequired</code> instead</li>
+<li><code>exportMailAddressUserBulkProcessing</code></li>
+<li><code>sendMailUserBulkProcessing</code></li>
+<li><code>userGroupListUserBulkProcessing</code></li>
 </ul>
 
 
