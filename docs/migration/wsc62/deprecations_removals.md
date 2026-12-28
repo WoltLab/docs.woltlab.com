@@ -318,6 +318,8 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\system\cache\builder\ApplicationCacheBuilder`, use `wcf\system\cache\eager\ApplicationCache` instead
 - `wcf\data\service\worker\ServiceWorkerAction`, use `wcf\data\service\worker\ServiceWorkerBuilder` with the commands in `wcf\command\service\worker` instead
 - `wcf\data\service\worker\ServiceWorkerEditor`, use `wcf\data\service\worker\ServiceWorkerBuilder` with the commands in `wcf\command\service\worker` instead
+- `wcf\data\acp\template\ACPTemplateAction`, use `wcf\data\acp\template\ACPTemplateBuilder` instead
+- `wcf\data\acp\template\ACPTemplateEditor`, use `wcf\data\acp\template\ACPTemplateBuilder` instead
 
 #### Methods
 
