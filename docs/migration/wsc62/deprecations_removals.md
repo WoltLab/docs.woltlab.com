@@ -471,6 +471,7 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\data\package\update\PackageUpdateAction::prepareInstallation()`, use the RPC endpoint `wcf\system\endpoint\controller\core\packages\PreparePackages` instead
 - `wcf\data\package\update\PackageUpdateAction::prepareUpdate()`, use the RPC endpoint `wcf\system\endpoint\controller\core\packages\PreparePackages` instead
 - `wcf\data\package\update\PackageUpdateAction::createQueue()`, use the RPC endpoint `wcf\system\endpoint\controller\core\packages\PreparePackages` instead
+- `wcf\data\object\type\ObjectTypeCache::getDefinitionsByCategory()`
 
 #### Properties
 
@@ -493,6 +494,7 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wbb\data\post\Post::$poll`, use `wbb\data\post\Post::getPoll()` instead
 - `wbb\data\post\Post::$thread`, use `wbb\data\post\Post::getThread()` instead
 - `wcf\system\package\PackageArchive::$optionals`
+- `wcf\data\object\type\definition\ObjectTypeDefinition::$categoryName`, including the `<categoryname>` element of the `objectTypeDefinition` PIP
 
 #### Constants
 
