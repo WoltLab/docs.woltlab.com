@@ -5128,6 +5128,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#object-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Object Types
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#templates" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8190,6 +8201,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#object-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Object Types
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#templates" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -10720,6 +10742,29 @@ This also applies to the deprecated actions <code>prepareInstallation</code> and
 <code>wcf\system\package\PackageInstallationScheduler::buildPackageInstallationStack()</code> throws a <code>NamedUserException</code> instead of a <code>SystemException</code> if the download of a package fails or if the package does not contain valid installation instructions.</p>
 <p>The templates used by these actions are no longer ACP templates, their names are prefixed with <code>shared_</code>.
 Template listeners for the event <code>headColumns</code> of <code>packageSearchResultList</code> must use the template name <code>shared_packageSearchResultList</code> and the environment <code>user</code> instead of <code>admin</code>.</p>
+<h2 id="object-types">Object Types<a class="headerlink" href="#object-types" title="Permanent link">#</a></h2>
+<p><code>wcf\data\object\type\ObjectTypeAction</code> and <code>wcf\data\object\type\ObjectTypeEditor</code> are deprecated.
+Object types that are managed at runtime, instead of through the <code>objectType</code> PIP, are created, updated and deleted through the <a href="../../../php/database-object-builder/">database object builder</a> <code>wcf\data\object\type\ObjectTypeBuilder</code> and the commands <code>CreateObjectType</code>, <code>UpdateObjectType</code> and <code>DeleteObjectType</code> in the <code>wcf\command\object\type</code> namespace:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nv">$objectType</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">CreateObjectType</span><span class="p">(</span>
+    <span class="nx">ObjectTypeBuilder</span><span class="o">::</span><span class="na">forCreate</span><span class="p">()</span>
+        <span class="o">-&gt;</span><span class="na">setDefinitionID</span><span class="p">(</span><span class="nv">$definitionID</span><span class="p">)</span>
+        <span class="o">-&gt;</span><span class="na">setPackageID</span><span class="p">(</span><span class="nv">$packageID</span><span class="p">)</span>
+        <span class="o">-&gt;</span><span class="na">setObjectType</span><span class="p">(</span><span class="s1">'com.example.foo.bar'</span><span class="p">)</span>
+        <span class="o">-&gt;</span><span class="na">setClassName</span><span class="p">(</span><span class="nx">FooCategoryType</span><span class="o">::</span><span class="na">class</span><span class="p">)</span>
+        <span class="o">-&gt;</span><span class="na">setAdditionalData</span><span class="p">([</span><span class="s1">'foo'</span> <span class="o">=&gt;</span> <span class="s1">'bar'</span><span class="p">])</span>
+<span class="p">)();</span>
+</code></pre></div></td></tr></table></div>
+<p><code>setAdditionalData()</code> expects an array, the value must not be serialized.</p>
+<p>Changes become visible in <code>wcf\data\object\type\ObjectTypeCache</code> with the next request.
+Call <code>ObjectTypeCache::getInstance()-&gt;reload()</code> if the object types must be read again within the same request.</p>
+<p>Event listeners for the <code>initializeAction</code> and <code>finalizeAction</code> events of <code>ObjectTypeAction</code> are no longer executed for the actions <code>create</code>, <code>update</code> and <code>delete</code>. There is no replacement, the commands do not fire any events.</p>
 <h2 id="templates">Templates<a class="headerlink" href="#templates" title="Permanent link">#</a></h2>
 <p>Customized templates are created, updated and deleted through <code>wcf\data\template\TemplateBuilder</code> and the commands <code>CreateTemplate</code>, <code>UpdateTemplate</code> and <code>DeleteTemplate</code> in <code>wcf\command\template</code> instead of <code>wcf\data\template\TemplateAction</code> and <code>wcf\data\template\TemplateEditor</code>.
 The commands also take care of the template file and the compiled templates.
