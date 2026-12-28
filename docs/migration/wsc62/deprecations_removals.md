@@ -335,6 +335,8 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\data\acp\template\ACPTemplateEditor`, use `wcf\data\acp\template\ACPTemplateBuilder` instead
 - `wcf\data\object\type\definition\ObjectTypeDefinitionAction`, use `wcf\data\object\type\definition\ObjectTypeDefinitionBuilder` instead
 - `wcf\data\object\type\definition\ObjectTypeDefinitionEditor`, use `wcf\data\object\type\definition\ObjectTypeDefinitionBuilder` instead
+- `wcf\data\object\type\ObjectTypeAction`, use `wcf\data\object\type\ObjectTypeBuilder` and the commands in the `wcf\command\object\type` namespace instead
+- `wcf\data\object\type\ObjectTypeEditor`, use `wcf\data\object\type\ObjectTypeBuilder` and the commands in the `wcf\command\object\type` namespace instead
 
 #### Methods
 

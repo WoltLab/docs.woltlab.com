@@ -1937,6 +1937,29 @@ This also applies to the deprecated actions `prepareInstallation` and `prepareUp
 The templates used by these actions are no longer ACP templates, their names are prefixed with `shared_`.
 Template listeners for the event `headColumns` of `packageSearchResultList` must use the template name `shared_packageSearchResultList` and the environment `user` instead of `admin`.
 
+## Object Types
+
+`wcf\data\object\type\ObjectTypeAction` and `wcf\data\object\type\ObjectTypeEditor` are deprecated.
+Object types that are managed at runtime, instead of through the `objectType` PIP, are created, updated and deleted through the [database object builder](../../php/database-object-builder.md) `wcf\data\object\type\ObjectTypeBuilder` and the commands `CreateObjectType`, `UpdateObjectType` and `DeleteObjectType` in the `wcf\command\object\type` namespace:
+
+```php
+$objectType = new CreateObjectType(
+    ObjectTypeBuilder::forCreate()
+        ->setDefinitionID($definitionID)
+        ->setPackageID($packageID)
+        ->setObjectType('com.example.foo.bar')
+        ->setClassName(FooCategoryType::class)
+        ->setAdditionalData(['foo' => 'bar'])
+)();
+```
+
+`setAdditionalData()` expects an array, the value must not be serialized.
+
+Changes become visible in `wcf\data\object\type\ObjectTypeCache` with the next request.
+Call `ObjectTypeCache::getInstance()->reload()` if the object types must be read again within the same request.
+
+Event listeners for the `initializeAction` and `finalizeAction` events of `ObjectTypeAction` are no longer executed for the actions `create`, `update` and `delete`. There is no replacement, the commands do not fire any events.
+
 ## Templates
 
 Customized templates are created, updated and deleted through `wcf\data\template\TemplateBuilder` and the commands `CreateTemplate`, `UpdateTemplate` and `DeleteTemplate` in `wcf\command\template` instead of `wcf\data\template\TemplateAction` and `wcf\data\template\TemplateEditor`.
