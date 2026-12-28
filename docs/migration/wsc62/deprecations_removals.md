@@ -331,6 +331,8 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\system\condition\UserTrophyCondition`, use `wcf\system\object\filter\user\UserTrophyObjectFilter` or `wcf\system\object\filter\user\UserNoTrophyObjectFilter` instead
 - `wcf\system\condition\UserUsernameCondition`, use `wcf\system\object\filter\user\UserUsernameObjectFilter` instead
 - `wcf\system\bulk\processing\user\UserBulkProcessableObjectType`
+- `wcf\data\acp\template\ACPTemplateAction`, use `wcf\data\acp\template\ACPTemplateBuilder` instead
+- `wcf\data\acp\template\ACPTemplateEditor`, use `wcf\data\acp\template\ACPTemplateBuilder` instead
 
 #### Methods
 
