@@ -1040,7 +1040,7 @@ User options of the `profile` category tree are automatically available as filte
 
 - the filters of the user list in the ACP, which also provides a hidden column for each option,
 - the filters of the members list for options that are `searchable` and visible to other users than the owner,
-- the [object filters](../../php/api/object_filters.md) of ads, notices, automatic user group assignments and trophies (`wcf\system\object\filter\user\UserOptionObjectFilter`).
+- the [object filters](../../php/api/object_filters.md) of ads, notices, automatic user group assignments, trophies and the bulk processing of users (`wcf\system\object\filter\user\UserOptionObjectFilter`).
 
 No additional code is required, the filter is provided by the form option of the user option.
 
@@ -1055,7 +1055,7 @@ The conditions of ads, notices, automatic user group assignments and trophies ha
 The configured filters are stored as JSON in the new `conditions` column of `wcf1_ad`, `wcf1_notice`, `wcf1_user_group_assignment` and `wcf1_trophy` instead of `wcf1_condition`.
 
 The object type definitions `com.woltlab.wcf.condition.ad`, `com.woltlab.wcf.condition.notice`, `com.woltlab.wcf.condition.userGroupAssignment` and `com.woltlab.wcf.condition.trophy` are deprecated and only kept for the migration of existing conditions, object types of these definitions are no longer evaluated.
-The conditions of boxes and of the bulk processing of users are not affected.
+The conditions of boxes are not affected, see [User Bulk Processing](#user-bulk-processing) for the conditions of the bulk processing of users.
 
 ### Registering Filters
 
@@ -1171,6 +1171,92 @@ The legacy object types are then removed through the `<delete>` section of the `
     </type>
 </delete>
 ```
+
+## User Bulk Processing
+
+The bulk processing of users in the ACP uses [object filters](../../php/api/object_filters.md) and the form builder.
+Submitting the form no longer executes the action, it opens a page that shows the number of affected users and requires a confirmation.
+At least one filter is required.
+
+`wcf\acp\form\UserBulkProcessingForm` extends `wcf\form\AbstractFormBuilderForm` instead of `wcf\acp\form\AbstractBulkProcessingForm`, which is still available for the bulk processing of other objects.
+
+### Conditions
+
+Object types of the definition `com.woltlab.wcf.bulkProcessing.user.condition` are no longer evaluated, the definition is deprecated.
+Register the filters through the event `wcf\event\user\bulk\processing\UserBulkProcessingObjectFilterCollecting` instead, which accepts filters implementing `IObjectListFilter`:
+
+```php
+EventHandler::getInstance()->register(
+    \wcf\event\user\bulk\processing\UserBulkProcessingObjectFilterCollecting::class,
+    static function (\wcf\event\user\bulk\processing\UserBulkProcessingObjectFilterCollecting $event) {
+        $event->register(new \wcf\system\object\filter\user\UserIntegerPropertyObjectFilter('fooPoints', 'foo.user.condition.fooPoints'));
+    }
+);
+```
+
+The conditions are not stored, therefore no migration of existing conditions is required.
+Delete the obsolete object types using the `<delete>` instruction of the `objectType` PIP.
+
+### Actions
+
+Actions are still registered as object types of the definition `com.woltlab.wcf.bulkProcessing.user.action`.
+Actions with additional parameters should implement `wcf\system\bulk\processing\IFormBuilderBulkProcessingAction`, which provides the parameters as form nodes:
+
+```php
+final class FooUserBulkProcessingAction extends AbstractUserBulkProcessingAction implements IFormBuilderBulkProcessingAction
+{
+    private int $amount = 0;
+
+    #[\Override]
+    public function getFormNodes(): array
+    {
+        return [
+            IntegerFormField::create('fooAmount')
+                ->label('foo.acp.user.bulkProcessing.amount')
+                ->required(),
+        ];
+    }
+
+    #[\Override]
+    public function readFormData(IFormDocument $form): void
+    {
+        $this->amount = $form->getFormField('fooAmount')->getSaveValue();
+    }
+
+    #[\Override]
+    public function canRunInWorker(): bool
+    {
+        return true;
+    }
+
+    #[\Override]
+    public function getAdditionalParameters(): array
+    {
+        return ['amount' => $this->amount];
+    }
+
+    #[\Override]
+    public function loadAdditionalParameters(array $data): void
+    {
+        $this->amount = $data['amount'];
+    }
+
+    #[\Override]
+    public function executeAction(DatabaseObjectList $objectList)
+    {
+        // …
+    }
+}
+```
+
+Actions that only implement `IBulkProcessingAction` are still supported, the output of `getHTML()` is embedded into the form.
+`executeAction()` can be called multiple times for a single job, each call receives a part of the affected users.
+
+`IBulkProcessingAction::getWorkerLimit()` returns the number of objects that are processed by a single request of the worker, `AbstractBulkProcessingAction` returns `100`.
+Actions whose method `isAvailable()` returns `false` are no longer offered, this also applies to the bulk processing of other objects.
+
+`AbstractUserGroupsUserBulkProcessingAction::executeUserAction()` receives a `wcf\data\user\User` instead of a `wcf\data\user\UserEditor`.
+`wcf\system\bulk\processing\user\AbstractUserBulkProcessingAction::addAccessibleUsersCondition()` limits the user list to the users whose user groups are accessible for the active user.
 
 ## Trophies
 

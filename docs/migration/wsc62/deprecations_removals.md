@@ -318,6 +318,19 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\system\cache\builder\ApplicationCacheBuilder`, use `wcf\system\cache\eager\ApplicationCache` instead
 - `wcf\data\service\worker\ServiceWorkerAction`, use `wcf\data\service\worker\ServiceWorkerBuilder` with the commands in `wcf\command\service\worker` instead
 - `wcf\data\service\worker\ServiceWorkerEditor`, use `wcf\data\service\worker\ServiceWorkerBuilder` with the commands in `wcf\command\service\worker` instead
+- `wcf\system\condition\UserAvatarCondition`, use `wcf\system\object\filter\user\UserAvatarObjectFilter` instead
+- `wcf\system\condition\UserCoverPhotoCondition`, use `wcf\system\object\filter\user\UserCoverPhotoObjectFilter` instead
+- `wcf\system\condition\UserEmailCondition`, use `wcf\system\object\filter\user\UserEmailObjectFilter` instead
+- `wcf\system\condition\UserIntegerPropertyCondition`, use `wcf\system\object\filter\user\UserIntegerPropertyObjectFilter` instead
+- `wcf\system\condition\UserLanguageCondition`, use `wcf\system\object\filter\user\UserLanguageObjectFilter` instead
+- `wcf\system\condition\UserRegistrationDateCondition`, use `wcf\system\object\filter\user\UserRegistrationDateObjectFilter` instead
+- `wcf\system\condition\UserRegistrationDateIntervalCondition`, use `wcf\system\object\filter\user\UserRegistrationDaysObjectFilter` instead
+- `wcf\system\condition\UserSignatureCondition`, use `wcf\system\object\filter\user\UserSignatureObjectFilter` instead
+- `wcf\system\condition\UserStateCondition`, use `wcf\system\object\filter\user\UserActivatedObjectFilter`, `wcf\system\object\filter\user\UserBannedObjectFilter` or `wcf\system\object\filter\user\UserEmailConfirmedObjectFilter` instead
+- `wcf\system\condition\UserTimestampPropertyCondition`, use `wcf\system\object\filter\user\UserLastActivityTimeObjectFilter` instead
+- `wcf\system\condition\UserTrophyCondition`, use `wcf\system\object\filter\user\UserTrophyObjectFilter` or `wcf\system\object\filter\user\UserNoTrophyObjectFilter` instead
+- `wcf\system\condition\UserUsernameCondition`, use `wcf\system\object\filter\user\UserUsernameObjectFilter` instead
+- `wcf\system\bulk\processing\user\UserBulkProcessableObjectType`
 
 #### Methods
 
@@ -492,6 +505,7 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `com.woltlab.wcf.condition.userSearch`, use the event `wcf\event\gridView\admin\UserGridViewInitialized` to add filters to the user list instead
 - `com.woltlab.wcf.condition.trophy`, use the event `wcf\event\trophy\TrophyObjectFilterCollecting` to add filters to the conditions of trophies instead
 - `com.woltlab.wcf.poll`, use standalone polls that are embedded through the `[poll]` BBCode instead
+- `com.woltlab.wcf.bulkProcessing.user.condition`, use `wcf\event\user\bulk\processing\UserBulkProcessingObjectFilterCollecting` instead
 
 #### Options
 
@@ -1067,6 +1081,7 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\acp\form\PageEditForm::validateOverrideApplicationPackageID()`, the form uses the form builder API
 - `wcf\acp\form\BBCodeAddForm::readButtonLabelFormParameter()`, the form uses the form builder API
 - `wcf\acp\form\BBCodeAddForm::validateBBCodeTagUsage()`, the form uses the form builder API
+- `wcf\system\worker\MailWorker::sendMail()`
 
 #### Properties
 
@@ -1218,6 +1233,7 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\acp\form\BBCodeAddForm::$wysiwygIcon`, the form uses the form builder API
 - `wcf\acp\form\BBCodeEditForm::$bbcode`, use `wcf\acp\form\BBCodeEditForm::$formObject` instead
 - `wcf\system\package\plugin\BBCodePackageInstallationPlugin::$attributes`
+- `wcf\system\bulk\processing\user\SendMailUserBulkProcessingAction::$mailID`
 
 #### Constants
 
@@ -1258,6 +1274,7 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `com.woltlab.gallery.displayMode` (`com.woltlab.gallery.box.imageList.condition`)
 - `com.woltlab.gallery.activityPointEvent.video` and `com.woltlab.gallery.activityPointEvent.videoLink` (`com.woltlab.wcf.user.activityPointEvent`)
 - `com.woltlab.gallery.videos` (`com.woltlab.wcf.condition.userGroupAssignment`, `com.woltlab.wcf.condition.notice` and `com.woltlab.wcf.condition.userSearch`)
+- `com.woltlab.wcf.bulkProcessing.user` (`com.woltlab.wcf.bulkProcessableObject`)
 
 ### JavaScript
 
@@ -1511,3 +1528,6 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `packageUpdateUnauthorized`, use `shared_packageUpdateUnauthorized` instead
 - `packageUpdateUnauthorizedPaidUpgrade`, use `shared_packageUpdateUnauthorizedPaidUpgrade` instead
 - `packageUpdateUnauthorizedPurchaseRequired`, use `shared_packageUpdateUnauthorizedPurchaseRequired` instead
+- `exportMailAddressUserBulkProcessing`
+- `sendMailUserBulkProcessing`
+- `userGroupListUserBulkProcessing`

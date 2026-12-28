@@ -1,7 +1,7 @@
 # Object Filters
 
 Object filters are configurable conditions that decide whether an object matches a set of criteria.
-They are used for the conditions of ads, notices, automatic user group assignments and trophies, where they decide which users a notice or ad is shown to, which users are assigned to a user group or which users receive a trophy.
+They are used for the conditions of ads, notices, automatic user group assignments, trophies and the bulk processing of users, where they decide which users a notice or ad is shown to, which users are assigned to a user group, which users receive a trophy or which users are affected by a bulk processing action.
 
 The API consists of three parts:
 
@@ -66,7 +66,7 @@ All filters of the bundled builders test `wcf\data\user\User` objects, filters t
 ## `IObjectListFilter`
 
 Filters that implement `wcf\system\object\filter\IObjectListFilter` can additionally be expressed as an SQL condition, which allows them to be applied to a whole `DatabaseObjectList` at once.
-The builders of trophies and automatic user group assignments find the matching users this way, therefore they only accept list filters.
+The builders of trophies, automatic user group assignments and the bulk processing of users find the matching users this way, therefore they only accept list filters.
 
 ```php
 interface IObjectListFilter extends IObjectFilter
@@ -108,7 +108,7 @@ Some details of the base classes:
 ## Example
 
 The following filter matches users depending on the value of a custom column `fooVerified` of `wcf1_user`.
-It implements `IObjectListFilter` to be usable for trophies and automatic user group assignments as well.
+It implements `IObjectListFilter` to be usable for trophies, automatic user group assignments and the bulk processing of users as well.
 
 ```php
 <?php
@@ -196,6 +196,7 @@ Registering a filter with the identifier of an existing filter replaces that fil
 | `wcf\system\object\filter\builder\AdObjectFilterBuilder` | `com.woltlab.wcf.ad` | `wcf\event\ad\AdObjectFilterCollecting` | `IObjectFilter` |
 | `wcf\system\object\filter\builder\NoticeObjectFilterBuilder` | `com.woltlab.wcf.notice` | `wcf\event\notice\NoticeObjectFilterCollecting` | `IObjectFilter` |
 | `wcf\system\object\filter\builder\TrophyObjectFilterBuilder` | `com.woltlab.wcf.trophy` | `wcf\event\trophy\TrophyObjectFilterCollecting` | `IObjectListFilter` |
+| `wcf\system\object\filter\builder\UserBulkProcessingObjectFilterBuilder` | `com.woltlab.wcf.userBulkProcessing` | `wcf\event\user\bulk\processing\UserBulkProcessingObjectFilterCollecting` | `IObjectListFilter` |
 | `wcf\system\object\filter\builder\UserGroupAssignmentObjectFilterBuilder` | `com.woltlab.wcf.userGroupAssignment` | `wcf\event\user\group\assignment\UserGroupAssignmentObjectFilterCollecting` | `IObjectListFilter` |
 
 The listeners are registered in the bootstrap script of the package (`files/lib/bootstrap/com.example.foo.php`):
@@ -210,6 +211,7 @@ return static function (): void {
         \wcf\event\ad\AdObjectFilterCollecting
         |\wcf\event\notice\NoticeObjectFilterCollecting
         |\wcf\event\trophy\TrophyObjectFilterCollecting
+        |\wcf\event\user\bulk\processing\UserBulkProcessingObjectFilterCollecting
         |\wcf\event\user\group\assignment\UserGroupAssignmentObjectFilterCollecting $event
     ): void {
         $event->register(new \foo\system\object\filter\UserVerifiedObjectFilter());
@@ -220,6 +222,7 @@ return static function (): void {
     $eventHandler->register(\wcf\event\ad\AdObjectFilterCollecting::class, $registerUserFilters);
     $eventHandler->register(\wcf\event\notice\NoticeObjectFilterCollecting::class, $registerUserFilters);
     $eventHandler->register(\wcf\event\trophy\TrophyObjectFilterCollecting::class, $registerUserFilters);
+    $eventHandler->register(\wcf\event\user\bulk\processing\UserBulkProcessingObjectFilterCollecting::class, $registerUserFilters);
     $eventHandler->register(\wcf\event\user\group\assignment\UserGroupAssignmentObjectFilterCollecting::class, $registerUserFilters);
 };
 ```
@@ -348,7 +351,7 @@ The handler returns `false` if no filters are active, i.e. if the stored value i
 
 Decide what an object without filters means for your use case and handle it in the builder.
 Notices and ads without filters are visible to everyone, therefore their builders store `null` for an empty list and return `true` for `null` before calling the handler.
-Automatic user group assignments and trophies without filters match no users.
+Automatic user group assignments, trophies and the bulk processing of users without filters match no users.
 
 Reuse the same builder instance when evaluating the filters of multiple objects, e.g. in a loop, because each instance creates its filters only once.
 
