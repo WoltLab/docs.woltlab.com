@@ -333,6 +333,8 @@ With version 6.3, we have deprecated certain components and removed several othe
 - `wcf\system\bulk\processing\user\UserBulkProcessableObjectType`
 - `wcf\data\acp\template\ACPTemplateAction`, use `wcf\data\acp\template\ACPTemplateBuilder` instead
 - `wcf\data\acp\template\ACPTemplateEditor`, use `wcf\data\acp\template\ACPTemplateBuilder` instead
+- `wcf\data\object\type\definition\ObjectTypeDefinitionAction`, use `wcf\data\object\type\definition\ObjectTypeDefinitionBuilder` instead
+- `wcf\data\object\type\definition\ObjectTypeDefinitionEditor`, use `wcf\data\object\type\definition\ObjectTypeDefinitionBuilder` instead
 
 #### Methods
 
